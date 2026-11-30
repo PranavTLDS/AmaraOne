@@ -38,6 +38,7 @@ body {
   background: var(--cream);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  overflow-x: clip;
 }
 img, video { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }

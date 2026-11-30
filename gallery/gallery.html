@@ -7,6 +7,13 @@
   <title>Gallery — Sandhatri Amara One</title>
   <meta name="description"
     content="A visual study of AMARA ONE—from the grand arrival and clubhouse life to the precise linear architecture rising above Mangalagiri.">
+  <link rel="canonical" href="https://sandhatrigroup.com/gallery/gallery">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sandhatrigroup.com/gallery/gallery">
+  <meta property="og:title" content="Gallery — Sandhatri Amara One">
+  <meta property="og:description" content="A visual study of AMARA ONE—from the grand arrival and clubhouse life to the precise linear architecture rising above Mangalagiri.">
+  <meta property="og:image" content="https://framerusercontent.com/images/cIxkf3O9z9qkAhqQawVunaos10.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/img/cIxkf3O9z9qkAhqQawVunaos10.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2073,9 +2080,17 @@
       display: flex;
     }
 
+    .framer-mobile-toggle[aria-expanded="true"] span:first-child {
+      transform: translateY(3.5px) rotate(45deg);
+    }
+
+    .framer-mobile-toggle[aria-expanded="true"] span:last-child {
+      transform: translateY(-3.5px) rotate(-45deg);
+    }
+
     .framer-mobile-drawer .framer-nav-link {
       width: 100%;
-      justify-content: flex-start;
+      justify-content: center;
       padding: 10px 12px;
       font-size: 16px;
     }
@@ -2100,8 +2115,8 @@
 
     /* Match navbar size and full-screen hero of the other pages */
     .framer-navbar-wrap {
-      top: 24px;
-      width: 929px;
+      top: 23px;
+      width: 936px;
     }
 
     .framer-nav-row {
@@ -2121,14 +2136,21 @@
       width: 100%;
     }
 
+    /* phone: same size and position as the navbar on the other pages (364 x 62, 27px from the top) */
     @media (max-width: 809.98px) {
       .framer-navbar-wrap {
-        width: calc(100vw - 32px);
-        top: 14px;
+        width: 364px;
+        max-width: calc(100vw - 24px);
+        top: 27px;
       }
 
       .framer-nav-row {
-        height: 52px;
+        height: 60px;
+        padding: 0 16px;
+      }
+
+      .page-hero {
+        padding-top: 116px !important;
       }
     }
 
@@ -2337,18 +2359,18 @@
   <div class="framer-navbar-wrap">
     <div class="framer-nav-pill">
       <div class="framer-nav-row">
-        <a class="framer-nav-logo" href="../index.html" aria-label="Sandhatri Group — Home">
+        <a class="framer-nav-logo" href="/" aria-label="Sandhatri Group — Home">
           <img src="/assets/img/6YqLCM4ZDtb1rXCGKeIhmkNrek.webp" alt="Sandhatri Group">
         </a>
         <nav class="framer-nav-links" aria-label="Main">
-          <a class="framer-nav-link" href="../index.html">Home</a>
-          <a class="framer-nav-link" href="../about.html">About</a>
-          <a class="framer-nav-link" href="../amenities.html">Amenities</a>
-          <a class="framer-nav-link" href="../interior.html">Model Flat</a>
-          <a class="framer-nav-link active" href="gallery.html">Gallery</a>
-          <a class="framer-nav-link" href="../contact.html">Contact</a>
+          <a class="framer-nav-link" href="/">Home</a>
+          <a class="framer-nav-link" href="/about">About</a>
+          <a class="framer-nav-link" href="/amenities">Amenities</a>
+          <a class="framer-nav-link" href="/interior">Model Flat</a>
+          <a class="framer-nav-link active" href="/gallery/gallery">Gallery</a>
+          <a class="framer-nav-link" href="/contact">Contact</a>
         </nav>
-        <a class="framer-nav-cta" href="../contact.html">
+        <a class="framer-nav-cta" href="/contact">
           <span>Book a Visit</span>
           <span class="framer-nav-chip">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
@@ -2357,20 +2379,20 @@
             </svg>
           </span>
         </a>
-        <button class="framer-mobile-toggle" aria-label="Toggle Menu"
-          onclick="document.querySelector('.framer-mobile-drawer').classList.toggle('open')">
+        <button class="framer-mobile-toggle" aria-label="Toggle Menu" aria-expanded="false"
+          onclick="this.setAttribute('aria-expanded', document.querySelector('.framer-mobile-drawer').classList.toggle('open'))">
           <span></span>
           <span></span>
         </button>
       </div>
       <div class="framer-mobile-drawer">
-        <a class="framer-nav-link" href="../index.html">Home</a>
-        <a class="framer-nav-link" href="../about.html">About</a>
-        <a class="framer-nav-link" href="../amenities.html">Amenities</a>
-        <a class="framer-nav-link" href="../interior.html">Model Flat</a>
-        <a class="framer-nav-link active" href="gallery.html">Gallery</a>
-        <a class="framer-nav-link" href="../contact.html">Contact</a>
-        <a class="framer-nav-cta" href="../contact.html">
+        <a class="framer-nav-link" href="/">Home</a>
+        <a class="framer-nav-link" href="/about">About</a>
+        <a class="framer-nav-link" href="/amenities">Amenities</a>
+        <a class="framer-nav-link" href="/interior">Model Flat</a>
+        <a class="framer-nav-link active" href="/gallery/gallery">Gallery</a>
+        <a class="framer-nav-link" href="/contact">Contact</a>
+        <a class="framer-nav-cta" href="/contact">
           <span>Book a Visit</span>
           <span class="framer-nav-chip">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
@@ -2391,11 +2413,11 @@
           <h1 class="h1">Gallery</h1>
           <p class="lead">A visual study of AMARA ONE—from the grand arrival and clubhouse life to the precise linear
             architecture rising above Mangalagiri.</p>
-          <a class="btn" href="#artofarrival">Explore the collection <span class="arrow"><span class="arrow"><svg
+          <a class="btn" href="#artofarrival">Explore the collection <span class="arrow"><svg
                   width="13" height="13" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"
                   stroke-linecap="round">
                   <path d="M3 9 9 3M4 3h5v5" />
-                </svg></span></span></a>
+                </svg></span></a>
         </div>
         <div class="collage reveal reveal-d1">
           <div class="collage__col">
@@ -2432,11 +2454,11 @@
             <p class="lead">A welcoming entrance lounge and reception experience that brings warmth, clarity, and the
               Sandhatri Group signature to every first impression.</p>
           </div>
-          <a class="btn" href="../contact.html">Schedule a private tour <span class="arrow"><span class="arrow"><svg
+          <a class="btn" href="/contact">Schedule a private tour <span class="arrow"><svg
                   width="13" height="13" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"
                   stroke-linecap="round">
                   <path d="M3 9 9 3M4 3h5v5" />
-                </svg></span></span></a>
+                </svg></span></a>
         </div>
         <div class="grid-2">
           <div class="tile reveal"><img src="/assets/img/irHqJhbH7pyCMsc4zDspF8Scdc.webp" alt="Entrance lounge"
@@ -2472,11 +2494,11 @@
           <h2 class="h2">Beyond the Residence</h2>
           <p class="lead">Where refined design meets effortless living. A world of considered spaces, elevated
             experiences, and quiet luxury.</p>
-          <a class="btn" href="../contact.html">Schedule a private tour <span class="arrow"><span class="arrow"><svg
+          <a class="btn" href="/contact">Schedule a private tour <span class="arrow"><svg
                   width="13" height="13" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"
                   stroke-linecap="round">
                   <path d="M3 9 9 3M4 3h5v5" />
-                </svg></span></span></a>
+                </svg></span></a>
         </div>
         <div class="room-imgs reveal reveal-d1">
           <div class="img-round"><img src="/assets/img/aUhKfhUQo7pLmjM6Oha6g7wKuE.webp" alt="" loading="lazy"></div>
@@ -2512,25 +2534,25 @@
           <h2 class="h2">Let’s find the <em>right place</em> for you</h2>
           <p>Availability changes quickly. Speak with our consultant today.</p>
         </div>
-        <a class="btn btn--glass" href="../contact.html">Schedule a private tour <span
-            class="arrow"><!-- @include arrow --></span></a>
+        <a class="btn btn--glass" href="/contact">Schedule a private tour <span
+            class="arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9 9 3M4 3h5v5"/></svg></span></a>
       </div>
       <div class="footer__menus">
         <div>
           <h4>Quick Links</h4>
-          <a href="../index.html">Home</a>
-          <a href="../about.html">About Us</a>
-          <a href="../amenities.html">Amenities</a>
-          <a href="../interior.html">Model Flat</a>
-          <a href="gallery.html">Gallery</a>
-          <a href="../contact.html">Contact Us</a>
+          <a href="/">Home</a>
+          <a href="/about">About Us</a>
+          <a href="/amenities">Amenities</a>
+          <a href="/interior">Model Flat</a>
+          <a href="/gallery/gallery">Gallery</a>
+          <a href="/contact">Contact Us</a>
         </div>
         <div>
           <h4>Follow Us</h4>
-          <a href="#" target="_blank" rel="noopener">Instagram</a>
-          <a href="#" target="_blank" rel="noopener">Linkedin</a>
-          <a href="#" target="_blank" rel="noopener">Facebook</a>
-          <a href="#" target="_blank" rel="noopener">X Social</a>
+          <a href="#">Instagram</a>
+          <a href="#">LinkedIn</a>
+          <a href="#">Facebook</a>
+          <a href="#">X Social</a>
         </div>
         <div>
           <h4>Contact</h4>
@@ -2541,7 +2563,7 @@
       </div>
       <div class="footer__bottom">
         <div>
-          <a class="footer__logo" href="../index.html"><img src="/assets/img/hQIUEIkw8RmYHV5BHga6FvQj94.webp"
+          <a class="footer__logo" href="/"><img src="/assets/img/hQIUEIkw8RmYHV5BHga6FvQj94.webp"
               alt="Sandhatri Group" loading="lazy"></a>
           <p class="footer__copy">Copyright© 2026. Sandhatri Group. All Rights Reserved.</p>
         </div>
@@ -2552,55 +2574,6 @@
     </div>
   </footer>
   <script src="/assets/js/main.js"></script>
-</body>
-
-</html>
-
-
-<script>
-  // Reveal on scroll
-  (function () {
-    const reveals = document.querySelectorAll('.reveal');
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.add('in');
-        }
-      });
-    }, { threshold: 0.1 });
-    reveals.forEach(el => io.observe(el));
-
-    // Form submission
-    const form = document.querySelector('.enquiry-form');
-    if (form) {
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        const name = form.querySelector('[name="fullName"]').value;
-        const mobile = form.querySelector('[name="mobile"]').value;
-        const email = form.querySelector('[name="email"]').value;
-        const interest = form.querySelector('[name="interest"]').value;
-        const date = form.querySelector('[name="visitDate"]').value;
-        const time = form.querySelector('[name="visitTime"]').value;
-
-        let msg = 'Hello Sandhatri Group, I am interested in AMARA ONE.\n' +
-          'Name: ' + name + '\n' +
-          'Phone: ' + mobile + '\n' +
-          'Email: ' + email + '\n' +
-          'Interest: ' + interest;
-        if (date) msg += '\nPreferred Date: ' + date;
-        if (time) msg += '\nPreferred Time: ' + time;
-
-        window.open('https://wa.me/919676801658?text=' + encodeURIComponent(msg), '_blank');
-
-        const note = form.querySelector('.form-note');
-        if (note) {
-          note.textContent = 'Thank you! Redirecting to WhatsApp to complete your enquiry...';
-          note.style.color = '#c8a96a';
-        }
-      });
-    }
-  })();
-</script>
 </body>
 
 </html>

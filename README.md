@@ -1,27 +1,42 @@
 # AMARA ONE — Sandhatri Group
 
-Static rebuild of the AMARA ONE Framer site (Home, About, Model Flat/Interior, Amenities, Gallery, Contact).
+Website for AMARA ONE (https://sandhatrigroup.com), served as static files by a Cloudflare Worker.
+Every push to `main` deploys automatically (`.github/workflows/deploy.yml`).
 
-## Edit
-- Page content: `src/pages/*.html`
-- Shared header, enquiry form and footer: `src/partials/*.html`
-- Styles: `assets/css/style.css` · Scripts: `assets/js/main.js`
+## How the site is put together
 
-After editing anything in `src/`, rebuild the root HTML files:
+| URL | File | What it is |
+| --- | --- | --- |
+| `/`, `/about`, `/amenities`, `/interior`, `/contact` | `index.html`, `about.html`, … | **Framer exports.** They load their scripts, images and videos from `framerusercontent.com`, and the enquiry form submits through Framer. |
+| `/gallery/gallery` | `gallery/gallery.html` (`gallery/index.html` is an identical copy for `/gallery/`) | Hand-built page. Uses `assets/img/` and `assets/js/main.js`. |
+| `/gallery` | `gallery.html` | Redirects to `/gallery/gallery`. |
+| any unknown URL | `404.html` | Not-found page. |
+
+### Editing the Framer pages
+Framer re-renders these pages in the browser from its hosted bundle, so **text edited directly in the HTML is overwritten** as soon as the page loads. Attributes (links, `alt`, `<title>`/meta tags) do stick.
+
+- Proper fix for copy changes: edit the Framer project, re-export, and replace the HTML files (then re-apply the `framer-fixes.js` script tag and the `gallery/gallery.html` links — see below).
+- Quick fixes: `assets/js/framer-fixes.js` patches page titles, phone/email links and a few typos after Framer has rendered. Add entries there.
+
+Each Framer page has three custom additions in `<head>` that must be kept if the pages are re-exported:
+1. `<script data-gallery-nav>` stops Framer's router from intercepting links to `gallery/gallery.html`.
+2. `<script src="/assets/js/framer-fixes.js">`.
+3. `<link rel="stylesheet" href="/assets/css/mobile.css">` (just before `</head>`): phone-layout fixes and navbar centring. Its selectors use the Framer class names of the current export, so re-check them after a re-export.
+4. Home page only: `<script src="/assets/js/process-car.js" defer>`, smooth "Our Process" progress line (replaces Framer's uneven fill) with a car riding it, on phone, tablet and desktop.
+
+The Framer site (`15Ou9E49sTIfepKAj8CJf6`) must stay published: if it is deleted, these pages lose their scripts, images and form handling.
+
+### `src/` and `build.py`
+`src/` is an earlier hand-coded rebuild of the whole site (with `assets/css/style.css`). It is **not** what is live. `python3 build.py` only rebuilds `gallery.html` and skips the Framer pages; `--force` would replace the live pages with the `src/` versions.
+
+## Preview locally
+
+The Framer pages link to extension-less URLs (`./about`), so use Wrangler to get the same routing as production:
 
 ```bash
-python3 build.py
+npx wrangler@4 dev
 ```
 
-## Preview
-
-```bash
-python3 -m http.server 8080
-```
-
-Then open http://localhost:8080.
-
-## Notes
-- The enquiry form opens the visitor's email client addressed to sandhatrijv@gmail.com. To store submissions instead, point the form at a backend or a form service (Formspree, Netlify Forms, etc.).
-- The hero videos in `assets/video/` are the original Framer files (85–140 MB each). Compress them before deploying.
-- Social links in the footer are `#` placeholders, the same as on the live site.
+## To do
+- Social links (Instagram, LinkedIn, Facebook, X) in the footers are placeholders.
+- Home page copy: the "Our Process" and "Gallery" sections reuse the amenities paragraph — fix in Framer.
