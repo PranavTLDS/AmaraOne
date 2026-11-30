@@ -11,8 +11,18 @@ from functools import partial
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
 class Handler(http.server.SimpleHTTPRequestHandler):
+    def redirect_clean(self, path, sep, query):
+        """/about.html -> /about, /index.html -> /, /gallery/index.html -> /gallery (like Cloudflare)."""
+        if path.endswith(".html") and path != "/404.html":
+            new = path[:-5]
+            if new.endswith("/index") or new == "/index": new = new[:-5] or "/"
+            self.send_response(301); self.send_header("Location", (new or "/") + sep + query); self.send_header("Content-Length", "0"); self.end_headers()
+            return True
+        return False
+
     def send_head(self):
         path, sep, query = self.path.partition("?")
+        if self.redirect_clean(path, sep, query): return None
         local = os.path.join(ROOT, path.lstrip("/"))
         if os.path.isdir(local) and not path.endswith("/") and os.path.exists(local + ".html"):
             self.path = path + ".html" + sep + query          # /gallery -> gallery.html

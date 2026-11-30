@@ -170,7 +170,7 @@
     ticking = false;
     const y = scrollY, max = document.documentElement.scrollHeight - vh();
     bar.style.transform = `scaleX(${max > 0 ? clamp(y / max).toFixed(4) : 0})`;
-    if (!reduce && y < vh() * 1.3) {
+    if (!reduce && heroMedia && heroContent && y < vh() * 1.3) {
       heroMedia.style.transform = `translate3d(0, ${(y * 0.22).toFixed(1)}px, 0) scale(${(1 + y / 4200).toFixed(4)})`;
       heroContent.style.transform = `translate3d(0, ${(y * -0.1).toFixed(1)}px, 0)`;
       heroContent.style.opacity = String(clamp(1 - y / (vh() * 0.75)).toFixed(3));

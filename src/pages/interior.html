@@ -1,140 +1,104 @@
-<!-- @title: Interior — Sandhatri Amara One -->
+<!-- @title: Model Flat — Sandhatri Amara One -->
 <!-- @description: A residence composed in light, texture, and stillness. Explore the AMARA ONE model flat interiors. -->
+<!-- @scripts: <script src="assets/js/motion.js?v={{v}}" defer></script><script src="assets/js/depth.js?v={{v}}" defer></script> -->
 <!-- @include head -->
 <!-- @include header -->
 
-<main>
-  <section class="int-hero">
-    <div class="slides">
-      <img src="assets/img/LzenF4lQ7rXXrqj0Jtz3oOV5M.webp" alt="">
-      <img src="assets/img/dtraoArZLHYpL7TqVsY7SaKY6xQ.webp" alt="">
-      <img src="assets/img/eOVqKxLERxnKDm4kftKZO4Go.webp" alt="">
-      <img src="assets/img/XlE7lv8SYqaPa0gWqWaoGOmL1gk.webp" alt="">
-      <img src="assets/img/EFyhGJOrrTHlp3jUx1NHvyEqg0.webp" alt="">
-      <img src="assets/img/wHEQ3cRqrAtPDaCBuS5Ek8neS4.webp" alt="">
+<main id="main">
+  <section class="hero hero--strips">
+    <div class="strips" aria-hidden="true">
+      <div class="strips__track">
+        <div class="strip"><img src="assets/img/LzenF4lQ7rXXrqj0Jtz3oOV5M.webp" alt="" width="2048" height="1152"></div>
+        <div class="strip"><img src="assets/img/dtraoArZLHYpL7TqVsY7SaKY6xQ.webp" alt="" width="2048" height="1152"></div>
+        <div class="strip"><img src="assets/img/eOVqKxLERxnKDm4kftKZO4Go.webp" alt="" width="2048" height="1152"></div>
+        <div class="strip"><img src="assets/img/XlE7lv8SYqaPa0gWqWaoGOmL1gk.webp" alt="" width="2048" height="1152"></div>
+        <div class="strip"><img src="assets/img/EFyhGJOrrTHlp3jUx1NHvyEqg0.webp" alt="" width="2048" height="1152"></div>
+        <div class="strip"><img src="assets/img/wHEQ3cRqrAtPDaCBuS5Ek8neS4.webp" alt="" width="2048" height="1152"></div>
+        <div class="strip" aria-hidden="true"><img src="assets/img/LzenF4lQ7rXXrqj0Jtz3oOV5M.webp" alt="" width="2048" height="1152" loading="lazy"></div>
+        <div class="strip" aria-hidden="true"><img src="assets/img/dtraoArZLHYpL7TqVsY7SaKY6xQ.webp" alt="" width="2048" height="1152" loading="lazy"></div>
+        <div class="strip" aria-hidden="true"><img src="assets/img/eOVqKxLERxnKDm4kftKZO4Go.webp" alt="" width="2048" height="1152" loading="lazy"></div>
+        <div class="strip" aria-hidden="true"><img src="assets/img/XlE7lv8SYqaPa0gWqWaoGOmL1gk.webp" alt="" width="2048" height="1152" loading="lazy"></div>
+        <div class="strip" aria-hidden="true"><img src="assets/img/EFyhGJOrrTHlp3jUx1NHvyEqg0.webp" alt="" width="2048" height="1152" loading="lazy"></div>
+        <div class="strip" aria-hidden="true"><img src="assets/img/wHEQ3cRqrAtPDaCBuS5Ek8neS4.webp" alt="" width="2048" height="1152" loading="lazy"></div>
+      </div>
     </div>
+    <div class="strips__text">
+      <p class="strips__eyebrow">AMARA ONE / INTERIORS</p>
+      <h1 class="strips__tag">A residence composed in light, texture, and stillness.</h1>
+    </div>
+  </section>
+
+  <section class="section legacy" id="intro">
     <div class="container">
-      <p class="eyebrow reveal" style="color:var(--gold-3)">AMARA ONE / INTERIORS</p>
-      <h1 class="h1 reveal reveal-d1">A residence composed in light, texture, and stillness.</h1>
-    </div>
-  </section>
-
-  <!-- Intro -->
-  <section class="section room">
-    <div class="container split">
-      <div class="reveal">
-        <p class="eyebrow">The AMARA ONE Interior</p>
-        <h2 class="h2">Every space has a feeling.</h2>
-        <p class="lead">At AMARA ONE, interiors are designed to feel effortless. Warm textures, natural materials, refined proportions and carefully considered details come together to create spaces that are sophisticated yet deeply comfortable.</p>
+      <div class="legacy__head">
+        <p class="eyebrow" data-reveal>The AMARA ONE interior</p>
+        <p class="manifesto__text" data-fill>Every space has a feeling. Warm textures, natural materials, refined proportions and carefully considered details come together in homes that are sophisticated yet deeply comfortable.</p>
+        <a class="btn" href="contact.html#enquiry" data-reveal>Schedule a private tour <span class="btn__arrow"><!-- @include arrow --></span></a>
       </div>
-      <div class="img-round reveal reveal-d1" style="aspect-ratio:4/3"><img src="assets/img/wHEQ3cRqrAtPDaCBuS5Ek8neS4.webp" alt="Living room" loading="lazy"></div>
     </div>
   </section>
 
-  <!-- Living / Dining / Kitchen -->
-  <section class="section room">
+  <section class="expand" data-expand aria-label="The living room">
+    <div class="expand__pin">
+      <div class="expand__head">
+        <p class="eyebrow">Step inside</p>
+        <h2 class="display-2">A home that feels<br><em>effortless.</em></h2>
+      </div>
+      <figure class="expand__img"><img src="assets/img/wHEQ3cRqrAtPDaCBuS5Ek8neS4.webp" alt="The living room of the model flat" width="2048" height="1152"></figure>
+      <div class="expand__copy">
+        <p class="eyebrow eyebrow--light">The living room</p>
+        <p class="expand__lead">Generous proportions, tactile finishes and sculptural furniture — welcoming from the moment you enter.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section lvl lvl--rooms" id="rooms" data-levels>
     <div class="container">
-      <div class="split reverse">
-        <div class="reveal">
-          <p class="eyebrow">01 / Living</p>
-          <h2 class="h2">Made for moments that matter.</h2>
-          <p class="lead">Generous proportions, tactile finishes and sculptural furniture create living spaces that feel welcoming from the moment you enter.</p>
-          <a class="btn" href="contact.html">Schedule a private tour <span class="arrow"><!-- @include arrow --></span></a>
-        </div>
-        <div class="room-imgs reveal reveal-d1">
-          <div class="img-round"><img src="assets/img/guryf2btyxvJJPPpnKELzVkklM.webp" alt="Living area" loading="lazy"></div>
-          <div class="img-round"><img src="assets/img/EFyhGJOrrTHlp3jUx1NHvyEqg0.webp" alt="Dining" loading="lazy"></div>
-          <div class="img-round"><img src="assets/img/Bw8249q2Eh2s51179nC7nhILAc.webp" alt="Living and dining" loading="lazy"></div>
-        </div>
-      </div>
-      <div class="split">
-        <div class="reveal">
-          <p class="eyebrow">02 / Dining</p>
-          <h2 class="h2">Gather beautifully.</h2>
-          <p class="lead">Designed for long conversations, quiet breakfasts and evenings shared together, the dining spaces balance natural light, warm timber and refined contemporary detailing.</p>
-        </div>
-        <div class="img-round reveal reveal-d1" style="aspect-ratio:16/10"><img src="assets/img/EFyhGJOrrTHlp3jUx1NHvyEqg0.webp" alt="Dining area" loading="lazy"></div>
-      </div>
-      <div class="split reverse">
-        <div class="reveal">
-          <p class="eyebrow">03 / Kitchen</p>
-          <h2 class="h2">Precision meets warmth.</h2>
-          <p class="lead">A refined kitchen designed around everyday rituals. Clean lines, tactile surfaces, integrated appliances and warm ambient lighting create a space that is as functional as it is beautiful.</p>
-        </div>
-        <div class="img-round reveal reveal-d1" style="aspect-ratio:16/10"><img src="assets/img/XlE7lv8SYqaPa0gWqWaoGOmL1gk.webp" alt="Kitchen" loading="lazy"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Bedrooms -->
-  <section class="section room">
-    <div class="container">
-      <div class="center reveal" style="max-width:720px;margin:0 auto 80px">
-        <h2 class="h2" style="color:var(--brown)">Private spaces. Quietly personal.</h2>
-        <p class="lead" style="margin-top:20px">Bedrooms at AMARA ONE are designed as retreats — layered with soft textures, natural tones, warm lighting and carefully balanced architectural details.</p>
-        <a class="btn" href="contact.html" style="margin-top:28px">Schedule a private tour <span class="arrow"><!-- @include arrow --></span></a>
-      </div>
-      <div class="split">
-        <div class="reveal">
-          <p class="eyebrow">04 / Master Bedroom</p>
-          <h2 class="h2">A quieter kind of luxury.</h2>
-          <p class="lead">Soft textures, refined materials and carefully controlled natural light create a calm retreat designed for rest and renewal.</p>
-        </div>
-        <div class="img-round reveal reveal-d1" style="aspect-ratio:16/10"><img src="assets/img/PAA7ikQ4GlFcxATrBKHnoBz0EhI.webp" alt="Master bedroom" loading="lazy"></div>
-      </div>
-      <div class="split reverse">
-        <div class="reveal">
-          <p class="eyebrow">05 / Kids Bedroom</p>
-          <h2 class="h2">Designed to grow with them.</h2>
-          <p class="lead">Comfortable, playful and refined, the children’s bedroom balances imagination with timeless materials and thoughtful functionality.</p>
-        </div>
-        <div class="img-round reveal reveal-d1" style="aspect-ratio:16/10"><img src="assets/img/dtraoArZLHYpL7TqVsY7SaKY6xQ.webp" alt="Kids bedroom" loading="lazy"></div>
-      </div>
-      <div class="split">
-        <div class="reveal">
-          <p class="eyebrow">06 / Guest Bedroom</p>
-          <h2 class="h2">Make every stay feel at home.</h2>
-          <p class="lead">Warm materials, considered proportions and understated detailing create a welcoming retreat for guests.</p>
-          <a class="btn" href="contact.html">Schedule a private tour <span class="arrow"><!-- @include arrow --></span></a>
-        </div>
-        <div class="img-round reveal reveal-d1" style="aspect-ratio:16/10"><img src="assets/img/TFtcZzsYg15rlnFnZWxqEzJxM.webp" alt="Guest bedroom" loading="lazy"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Designed in layers -->
-  <section class="section layers">
-    <div class="container split">
-      <div class="reveal">
-        <h2 class="h2">Designed in layers.</h2>
-        <a class="btn btn--glass" href="contact.html">Schedule a private tour <span class="arrow"><!-- @include arrow --></span></a>
-      </div>
-      <ul class="layer-list reveal reveal-d1">
-        <li><strong>NATURAL MATERIALS</strong><span>Warm stone, timber and tactile surfaces.</span></li>
-        <li><strong>SOFT LIGHT</strong><span>Layered lighting designed around everyday living.</span></li>
-        <li><strong>TIMELESS PALETTE</strong><span>Warm neutrals balanced with deep natural tones.</span></li>
-        <li><strong>CONSIDERED DETAILS</strong><span>Every finish chosen to create harmony.</span></li>
-        <li><strong>ARCHITECTURAL CALM</strong><span>Clean lines and generous proportions.</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- Big type + CTA -->
-  <section class="section big-type">
-    <div class="container">
-      <p class="eyebrow reveal">Interiors that feel like home.</p>
-      <h2 class="reveal reveal-d1">AMARA ONE</h2>
-      <div class="cta-card reveal">
+      <div class="sec-head">
         <div>
-          <a class="text-link" href="contact.html" style="align-self:flex-start;color:var(--gold-3)">Make that Home yours</a>
-          <h2 class="h2">Step inside AMARA ONE.</h2>
-          <p>Explore a home designed around comfort, character and considered living.</p>
-          <div class="links">
-            <a class="text-link" href="index.html">Explore AMARA ONE</a>
-            <a class="text-link" href="https://maps.app.goo.gl/vZHztfCYB1mAu66L8" target="_blank" rel="noopener">View Location</a>
-          </div>
+          <p class="eyebrow" data-reveal>Room by room</p>
+          <h2 class="display-2" data-split>Six rooms, <em>one calm.</em></h2>
         </div>
-        <div><img class="orn" src="assets/img/r1uFxx4uDYRvqXbMfPbkwJc0BkQ.webp" alt="" aria-hidden="true"></div>
+        <p class="lead" data-reveal>Living, dining, kitchen and three bedrooms — each composed with the same quiet attention.</p>
+      </div>
+      <div class="lvl__grid">
+        <div class="lvl__media">
+          <div class="lvl__frame">
+            <img class="on" src="assets/img/guryf2btyxvJJPPpnKELzVkklM.webp" alt="Living" loading="lazy" width="2048" height="1152">
+            <img src="assets/img/EFyhGJOrrTHlp3jUx1NHvyEqg0.webp" alt="Dining" loading="lazy" width="2048" height="1152">
+            <img src="assets/img/XlE7lv8SYqaPa0gWqWaoGOmL1gk.webp" alt="Kitchen" loading="lazy" width="2048" height="1152">
+            <img src="assets/img/PAA7ikQ4GlFcxATrBKHnoBz0EhI.webp" alt="Master bedroom" loading="lazy" width="2048" height="1152">
+            <img src="assets/img/dtraoArZLHYpL7TqVsY7SaKY6xQ.webp" alt="Kids bedroom" loading="lazy" width="2048" height="1152">
+            <img src="assets/img/TFtcZzsYg15rlnFnZWxqEzJxM.webp" alt="Guest bedroom" loading="lazy" width="2048" height="1152">
+            <span class="lvl__tag" aria-hidden="true" data-lvl-tag>Living</span>
+          </div>
+          <div class="lvl__dots" data-lvl-dots aria-hidden="true"></div>
+        </div>
+        <ol class="lvl__list" data-swipe>
+          <li class="lvl__item is-on"><span class="lvl__n">01</span><p class="eyebrow">Living</p><h3>Made for moments that matter.</h3><p>Generous proportions, tactile finishes and sculptural furniture create living spaces that feel welcoming from the moment you enter.</p><ul class="lvl__chips"><li>Sculptural furniture</li><li>Tactile finishes</li></ul></li>
+          <li class="lvl__item"><span class="lvl__n">02</span><p class="eyebrow">Dining</p><h3>Gather beautifully.</h3><p>Designed for long conversations, quiet breakfasts and evenings shared together — natural light, warm timber and refined contemporary detailing.</p><ul class="lvl__chips"><li>Natural light</li><li>Warm timber</li></ul></li>
+          <li class="lvl__item"><span class="lvl__n">03</span><p class="eyebrow">Kitchen</p><h3>Precision meets warmth.</h3><p>Clean lines, tactile surfaces, integrated appliances and warm ambient lighting — as functional as it is beautiful.</p><ul class="lvl__chips"><li>Integrated appliances</li><li>Ambient lighting</li></ul></li>
+          <li class="lvl__item"><span class="lvl__n">04</span><p class="eyebrow">Master bedroom</p><h3>A quieter kind of luxury.</h3><p>Soft textures, refined materials and carefully controlled natural light create a calm retreat for rest and renewal.</p><ul class="lvl__chips"><li>Soft textures</li><li>Controlled light</li></ul></li>
+          <li class="lvl__item"><span class="lvl__n">05</span><p class="eyebrow">Kids bedroom</p><h3>Designed to grow with them.</h3><p>Comfortable, playful and refined — imagination balanced with timeless materials and thoughtful function.</p><ul class="lvl__chips"><li>Playful, refined</li><li>Timeless materials</li></ul></li>
+          <li class="lvl__item"><span class="lvl__n">06</span><p class="eyebrow">Guest bedroom</p><h3>Every stay, at home.</h3><p>Warm materials, considered proportions and understated detailing create a welcoming retreat for guests.</p><ul class="lvl__chips"><li>Warm materials</li><li>Understated detail</li></ul></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section depth-sec">
+    <div class="container">
+      <div class="center">
+        <p class="eyebrow" data-reveal>Details that matter</p>
+        <h2 class="display-2" data-split>Move closer. <em>Feel the depth.</em></h2>
+      </div>
+      <div class="depth-grid" data-lightbox data-stagger>
+        <a class="depth-tile" data-depth href="assets/img/Bw8249q2Eh2s51179nC7nhILAc.webp"><img src="assets/img/Bw8249q2Eh2s51179nC7nhILAc.webp" alt="Living and dining" loading="lazy" width="2048" height="1152"></a>
+        <a class="depth-tile" data-depth href="assets/img/LzenF4lQ7rXXrqj0Jtz3oOV5M.webp"><img src="assets/img/LzenF4lQ7rXXrqj0Jtz3oOV5M.webp" alt="Living detail" loading="lazy" width="2048" height="1152"></a>
+        <a class="depth-tile" data-depth href="assets/img/eOVqKxLERxnKDm4kftKZO4Go.webp"><img src="assets/img/eOVqKxLERxnKDm4kftKZO4Go.webp" alt="Residence interior" loading="lazy" width="2048" height="1152"></a>
+        <a class="depth-tile" data-depth href="assets/img/wHEQ3cRqrAtPDaCBuS5Ek8neS4.webp"><img src="assets/img/wHEQ3cRqrAtPDaCBuS5Ek8neS4.webp" alt="Living space" loading="lazy" width="2048" height="1152"></a>
+        <a class="depth-tile" data-depth href="assets/img/guryf2btyxvJJPPpnKELzVkklM.webp"><img src="assets/img/guryf2btyxvJJPPpnKELzVkklM.webp" alt="Living room" loading="lazy" width="2048" height="1152"></a>
+        <a class="depth-tile" data-depth href="assets/img/EFyhGJOrrTHlp3jUx1NHvyEqg0.webp"><img src="assets/img/EFyhGJOrrTHlp3jUx1NHvyEqg0.webp" alt="Dining" loading="lazy" width="2048" height="1152"></a>
       </div>
     </div>
   </section>

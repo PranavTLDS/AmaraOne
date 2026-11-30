@@ -1,6 +1,6 @@
 <!-- @title: AMARA ONE — A Legacy That Redefines Luxury -->
 <!-- @description: Timeless residences crafted for visionaries who seek exceptional living. AMARA ONE by Sandhatri Group, Haailand Road, Mangalagiri. -->
-<!-- @scripts: <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css"><script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script><script src="assets/js/map.js?v={{v}}" defer></script><script src="assets/js/process.js?v={{v}}" defer></script> -->
+<!-- @scripts: <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css"><script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script><script src="assets/js/map-kit.js?v={{v}}" defer></script><script src="assets/js/map.js?v={{v}}" defer></script><script src="assets/js/process.js?v={{v}}" defer></script> -->
 <!-- @include head -->
 <!-- @include header -->
 
@@ -61,27 +61,49 @@
       <div class="amenity-grid" data-stagger data-swipe>
         <a class="amenity amenity--xl" href="amenities.html">
           <figure><img src="assets/img/3mz42IGBiF6GQTm3tJofMuFno4.webp" alt="Premium swimming pool" loading="lazy" width="2048" height="1152"></figure>
-          <div class="amenity__info"><span>01</span><h3>Premium Swimming Pool</h3><p>A serene waterside retreat for leisure, recovery and everyday escape.</p></div>
+          <div class="amenity__top"><span class="amenity__tag">01 · Wellness</span><span class="amenity__arrow" aria-hidden="true"><!-- @include arrow --></span></div>
+          <div class="amenity__info"><h3>Premium Swimming Pool</h3><p>A serene waterside retreat for leisure, recovery and everyday escape.</p></div>
         </a>
         <a class="amenity" href="amenities.html">
           <figure><img src="assets/img/WiPDHioNvHawxjmPGSjbak23VE.webp" alt="State-of-the-art gym" loading="lazy" width="2048" height="1152"></figure>
-          <div class="amenity__info"><span>02</span><h3>State-of-the-Art Gym</h3><p>A fully equipped space for focused, complete workouts.</p></div>
+          <div class="amenity__top"><span class="amenity__tag">02 · Fitness</span><span class="amenity__arrow" aria-hidden="true"><!-- @include arrow --></span></div>
+          <div class="amenity__info"><h3>State-of-the-Art Gym</h3><p>A fully equipped space for focused, complete workouts.</p></div>
         </a>
         <a class="amenity" href="amenities.html">
           <figure><img src="assets/img/HV1tVME2Tku7dIccqsJnAWcAvA4.webp" alt="Grand entrance lounge" loading="lazy" width="2048" height="1152"></figure>
-          <div class="amenity__info"><span>03</span><h3>Grand Entrance Lounge</h3><p>A reception experience that sets the tone on arrival.</p></div>
+          <div class="amenity__top"><span class="amenity__tag">03 · Arrival</span><span class="amenity__arrow" aria-hidden="true"><!-- @include arrow --></span></div>
+          <div class="amenity__info"><h3>Grand Entrance Lounge</h3><p>A reception experience that sets the tone on arrival.</p></div>
         </a>
         <a class="amenity" href="amenities.html">
           <figure><img src="assets/img/Zc6zzTzFKV5NevwD034hVF6aV04.webp" alt="Banquet hall and auditorium" loading="lazy" width="2048" height="1152"></figure>
-          <div class="amenity__info"><span>04</span><h3>Banquet &amp; Auditorium</h3><p>A generous venue for celebrations and gatherings.</p></div>
+          <div class="amenity__top"><span class="amenity__tag">04 · Celebration</span><span class="amenity__arrow" aria-hidden="true"><!-- @include arrow --></span></div>
+          <div class="amenity__info"><h3>Banquet &amp; Auditorium</h3><p>A generous venue for celebrations and gatherings.</p></div>
         </a>
         <a class="amenity" href="amenities.html">
           <figure><img src="assets/img/omLBg8znKX389SiXenJ2WGKvd8.webp" alt="Indoor games and lounge" loading="lazy" width="2048" height="1152"></figure>
-          <div class="amenity__info"><span>05</span><h3>Indoor Games &amp; Lounge</h3><p>Billiards, conversation and unhurried time.</p></div>
+          <div class="amenity__top"><span class="amenity__tag">05 · Social</span><span class="amenity__arrow" aria-hidden="true"><!-- @include arrow --></span></div>
+          <div class="amenity__info"><h3>Indoor Games &amp; Lounge</h3><p>Billiards, conversation and unhurried time.</p></div>
         </a>
         <a class="amenity amenity--wide" href="amenities.html">
           <figure><img src="assets/img/OzHhKvMP2rT5B9ajSvcZMm7KuDI.webp" alt="Landscaped courtyard" loading="lazy" width="2048" height="1152"></figure>
-          <div class="amenity__info"><span>06</span><h3>Landscaped Courtyard</h3><p>The green heart of the clubhouse, connecting every lifestyle zone.</p></div>
+          <div class="amenity__top"><span class="amenity__tag">06 · Nature</span><span class="amenity__arrow" aria-hidden="true"><!-- @include arrow --></span></div>
+          <div class="amenity__info"><h3>Landscaped Courtyard</h3><p>The green heart of the clubhouse, connecting every lifestyle zone.</p></div>
+        </a>
+        <a class="amenity amenity--more" href="amenities.html">
+          <div class="amenity__more-head">
+            <span class="amenity__tag">16 Amenities · 30,000 sq.ft</span>
+            <h3>And ten more<br><em>curated spaces.</em></h3>
+          </div>
+          <ul class="amenity__chips" aria-label="Additional clubhouse spaces">
+            <li>Yoga Hall</li>
+            <li>Mini Theatre</li>
+            <li>Spa Room</li>
+            <li>Co-Working</li>
+            <li>Private Bar</li>
+            <li>VR Room</li>
+            <li>+4 more</li>
+          </ul>
+          <span class="amenity__more-cta">Explore all 16 spaces <span class="amenity__arrow" aria-hidden="true"><!-- @include arrow --></span></span>
         </a>
       </div>
     </div>
@@ -175,7 +197,7 @@
           <h2 class="classic-h2">Spaces of Amara One</h2>
           <p class="classic-lead">A dedicated lifestyle and clubhouse floor where active recreation, private gatherings, wellness, and quiet leisure flow around a landscaped central courtyard.</p>
         </div>
-        <a class="pill" href="gallery/gallery.html">Walk through Amara One <span class="pill__arrow"><!-- @include arrow --></span></a>
+        <a class="pill" href="gallery/index.html">Walk through Amara One <span class="pill__arrow"><!-- @include arrow --></span></a>
       </div>
       <div class="gc-wrap">
         <div class="gc-grid" data-lightbox data-swipe>

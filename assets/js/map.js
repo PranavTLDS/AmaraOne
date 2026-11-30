@@ -119,7 +119,8 @@
   new maplibregl.Marker({ element: homeEl, anchor: "center" }).setLngLat([HOME.lng, HOME.lat]).addTo(map);
   map.addControl(new maplibregl.ScaleControl({ maxWidth: 90, unit: "metric" }), "bottom-right");
 
-  let markers = [], active = -1, drawRaf, lines = [], flowRaf, chip, ready = false;
+  const K = window.AmaraMapKit;
+  let markers = [], active = -1, drawRaf, lines = [], chip, ready = false;
   let tilted = true, orbiting = false, orbitRaf, touring = false, tourTimer;
 
   const pinSVG = '<svg viewBox="0 0 36 46"><path d="M18 45s15-15.2 15-27A15 15 0 0 0 3 18c0 11.8 15 27 15 27Z" fill="#e3c896" stroke="#14110d" stroke-width="1.5"/></svg>';
@@ -165,30 +166,23 @@
     selectPlace((Math.max(active, 0) + +b.dataset.step + n) % n);
   });
 
-  /* ---------- active route: flowing dashes + midpoint chip ---------- */
-  const DASH = [[0, 4, 3], [0.5, 4, 2.5], [1, 4, 2], [1.5, 4, 1.5], [2, 4, 1], [2.5, 4, 0.5], [3, 4, 0], [0, 0.5, 3, 3.5], [0, 1, 3, 3], [0, 1.5, 3, 2.5], [0, 2, 3, 2], [0, 2.5, 3, 1.5], [0, 3, 3, 1], [0, 3.5, 3, 0.5]];
+  /* ---------- active route: highlighted road + midpoint chip ---------- */
   const setActiveRoute = (i) => {
-    cancelAnimationFrame(flowRaf);
     chip?.remove(); chip = null;
-    if (!map.getLayer("route-active")) return;
-    map.setPaintProperty("routes", "line-opacity", i < 0 ? 1 : 0.28);
-    map.setPaintProperty("routes-glow", "line-opacity", i < 0 ? 0.45 : 0.12);
-    if (i < 0) { map.getSource("route-active").setData(fc([])); return; }
+    if (!map.getLayer("route-active-line")) return;
+    const dim = i < 0;
+    map.setPaintProperty("routes-line", "line-opacity", dim ? 0.95 : 0.3);
+    map.setPaintProperty("routes-casing", "line-opacity", dim ? 0.6 : 0.2);
+    map.setPaintProperty("routes-dash", "line-opacity", dim ? 0.55 : 0.15);
+    if (dim) { map.getSource("route-active").setData(K.fc([])); return; }
     const c = lines[i];
-    map.getSource("route-active").setData(fc([lineF(c)]));
+    if (!c) { map.getSource("route-active").setData(K.fc([])); return; }
+    map.getSource("route-active").setData(K.fc([K.lineF(c)]));
     const p = current.places[i], mid = c[Math.floor(c.length / 2)];
     const el = document.createElement("div");
     el.className = "route-chip";
     el.innerHTML = `<b>${p.time}</b> ${p.unit} · ${km(HOME, p).toFixed(1)} km`;
     chip = new maplibregl.Marker({ element: el, anchor: "center" }).setLngLat(mid).addTo(map);
-    if (reduce) return;
-    let step = -1;
-    const flow = (t) => {
-      const s = Math.floor(t / 60) % DASH.length;
-      if (s !== step) { step = s; map.setPaintProperty("route-active", "line-dasharray", DASH[s]); }
-      flowRaf = requestAnimationFrame(flow);
-    };
-    flowRaf = requestAnimationFrame(flow);
   };
 
   /* ---------- camera ---------- */
@@ -236,10 +230,7 @@
     markers.forEach((m) => { const el = m.getElement(); el.classList.add("is-leaving"); setTimeout(() => m.remove(), 280); });
     renderList(cat);
     markers = cat.places.map((p, i) => {
-      const el = document.createElement("div");
-      el.className = "pin";
-      el.style.setProperty("--d", `${450 + i * 150}ms`);
-      el.innerHTML = `<span class="pin__pulse"></span><span class="pin__body">${pinSVG}<span class="pin__n">${i + 1}</span></span><span class="pin__label">${p.name} · ${p.time} ${p.unit}</span>`;
+      const el = K.pinEl(cat.id, `${p.name} · ${p.time} ${p.unit}`, 450 + i * 150);
       el.setAttribute("role", "button"); el.tabIndex = 0;
       el.setAttribute("aria-label", `${i + 1}. ${p.name}, ${p.time} ${p.unit} from AMARA ONE`);
       el.addEventListener("click", (e) => { e.stopPropagation(); stopAll(); selectPlace(i); });
@@ -249,14 +240,18 @@
       return new maplibregl.Marker({ element: el, anchor: "bottom" }).setLngLat([p.lng, p.lat]).addTo(map);
     });
     cancelAnimationFrame(drawRaf);
-    lines = cat.places.map((p) => arc(HOME, p));
-    const t0 = performance.now(), dur = reduce ? 1 : 1800;
-    const tick = (t) => {
-      const k = Math.min(1, (t - t0 - 400) / dur);
-      setRoutes(Math.max(0, 1 - Math.pow(1 - k, 3)));
-      if (k < 1) drawRaf = requestAnimationFrame(tick);
-    };
-    drawRaf = requestAnimationFrame(tick);
+    lines = []; setRoutes(0);
+    K.routes(HOME, cat.places).then((rs) => {
+      if (current !== cat) return;
+      lines = rs;
+      const t0 = performance.now(), dur = reduce ? 1 : 1800;
+      const tick = (tt) => {
+        const kk = Math.min(1, (tt - t0) / dur);
+        setRoutes(1 - Math.pow(1 - kk, 3));
+        if (kk < 1) drawRaf = requestAnimationFrame(tick); else if (active >= 0) setActiveRoute(active);
+      };
+      drawRaf = requestAnimationFrame(tick);
+    });
     fitCategory(cat);
   };
 
@@ -362,13 +357,9 @@
       new maplibregl.Marker({ element: el, anchor: "center" }).setLngLat(circle(r, 4)[1]).addTo(map);
     });
 
-    // Route arcs (all), plus the selected route drawn on top with flowing dashes
-    map.addSource("routes", { type: "geojson", data: fc([]), lineMetrics: true });
-    map.addLayer({ id: "routes-glow", type: "line", source: "routes", layout: { "line-cap": "round" }, paint: { "line-color": "#f2c46d", "line-width": 12, "line-opacity": 0.45, "line-blur": 6, "line-opacity-transition": { duration: 400 } } });
-    map.addLayer({ id: "routes", type: "line", source: "routes", layout: { "line-cap": "round" }, paint: { "line-width": 3.5, "line-opacity-transition": { duration: 400 }, "line-gradient": ["interpolate", ["linear"], ["line-progress"], 0, "#ffffff", 0.5, "#ffe2a8", 1, "#f2b84b"] } });
-    map.addSource("route-active", { type: "geojson", data: fc([]) });
-    map.addLayer({ id: "route-active-base", type: "line", source: "route-active", layout: { "line-cap": "round" }, paint: { "line-color": "#14110d", "line-width": 7, "line-opacity": 0.55 } });
-    map.addLayer({ id: "route-active", type: "line", source: "route-active", paint: { "line-color": "#ffd98a", "line-width": 4.5, "line-dasharray": [0, 4, 3] } });
+    // Neat road-style routes (casing + light line + centre dash); the selected route is drawn thicker on top
+    K.addRoad(map, "routes", { width: 3.2 });
+    K.addRoad(map, "route-active", { width: 5.5 });
     // (No fill-extrusion here: with raster-dem terrain on, it stops the line layers from drawing.)
 
     ready = true;

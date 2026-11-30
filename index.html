@@ -14,25 +14,72 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261130124150">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261130170756">
+  <script>
+    (() => {
+      try {
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches || location.hash) return;
+        const nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+        if (!sessionStorage.getItem("amara_entered") || (nav && nav.type === "reload")) {
+          document.documentElement.classList.add("is-loading");
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body class="page-index">
+<div class="loader" id="amara-loader" aria-hidden="true">
+  <div class="loader__frame-box" id="loader-box">
+    <div class="loader__render-wrap">
+      <img class="loader__render" src="assets/img/amara-one-render.webp" alt="" width="1024" height="575" decoding="async" fetchpriority="high">
+    </div>
+    <img class="loader__sketch-src" id="loader-sketch-src" src="assets/img/amara-one-outlines.webp" alt="" width="1024" height="575" decoding="async" fetchpriority="high">
+    <canvas class="loader__canvas" id="loader-canvas"></canvas>
+    <div class="loader__sweep"></div>
+  </div>
+
+  <div class="loader__hud-shade"></div>
+  <div class="loader__grain"></div>
+
+  <div class="loader__shell">
+    <div class="loader__top">
+      <div class="loader__brand">
+        <img class="loader__brand-img" src="assets/img/6YqLCM4ZDtb1rXCGKeIhmkNrek.webp" alt="Sandhatri Group" width="1648" height="833" decoding="async" fetchpriority="high">
+      </div>
+      <div class="loader__readout">
+        <span class="loader__tag">Elevation</span>
+        <span class="loader__lvl" id="loader-lvl">L00</span>
+      </div>
+    </div>
+
+    <div class="loader__bottom">
+      <div class="loader__title">
+        <strong>AMARA ONE</strong>
+        <span>Haailand Road · Mangalagiri</span>
+      </div>
+      <button class="loader__skip" type="button" id="loader-skip">Skip →</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/loader-paths.js?v=20261130170756"></script>
+<script src="assets/js/loader.js?v=20261130170756"></script>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header" data-header>
   <div class="site-header__inner">
-    <a class="brand" href="index.html" aria-label="Sandhatri Group — Home"><img src="assets/img/6YqLCM4ZDtb1rXCGKeIhmkNrek.webp" alt="Sandhatri Group" width="1648" height="833"></a>
+    <a class="brand" href="/" aria-label="Sandhatri Group — Home"><img src="assets/img/6YqLCM4ZDtb1rXCGKeIhmkNrek.webp" alt="Sandhatri Group" width="1648" height="833"></a>
     <nav class="nav" aria-label="Main">
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="amenities.html">Amenities</a>
-      <a href="interior.html">Model Flat</a>
-      <a href="gallery/gallery.html">Gallery</a>
-      <a href="contact.html">Contact</a>
+      <a href="/">Home</a>
+      <a href="/about/">About</a>
+      <a href="/amenities/">Amenities</a>
+      <a href="/interior/">Model Flat</a>
+      <a href="/gallery/">Gallery</a>
+      <a href="/contact/">Contact</a>
     </nav>
     <div class="site-header__cta">
       <a class="phone-link" href="tel:+919676801658"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>+91 96768 01658</span></a>
-      <a class="btn btn--sm" href="contact.html#enquiry">Book a Visit <span class="btn__arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9 9 3M4 3h5v5"/></svg></span></a>
+      <a class="btn btn--sm" href="/contact/#enquiry">Book a Visit <span class="btn__arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9 9 3M4 3h5v5"/></svg></span></a>
     </div>
     <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
   </div>
@@ -40,17 +87,17 @@
 <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
   <div class="mobile-menu__bg"></div>
   <nav class="mobile-menu__nav" aria-label="Mobile">
-    <a href="index.html"><small>01</small>Home</a>
-    <a href="about.html"><small>02</small>About</a>
-    <a href="amenities.html"><small>03</small>Amenities</a>
-    <a href="interior.html"><small>04</small>Model Flat</a>
-    <a href="gallery/gallery.html"><small>05</small>Gallery</a>
-    <a href="contact.html"><small>06</small>Contact</a>
+    <a href="/"><small>01</small>Home</a>
+    <a href="/about/"><small>02</small>About</a>
+    <a href="/amenities/"><small>03</small>Amenities</a>
+    <a href="/interior/"><small>04</small>Model Flat</a>
+    <a href="/gallery/"><small>05</small>Gallery</a>
+    <a href="/contact/"><small>06</small>Contact</a>
   </nav>
   <div class="mobile-menu__foot">
     <a href="tel:+919676801658">+91 96768 01658</a>
     <a href="mailto:sandhatrijv@gmail.com">sandhatrijv@gmail.com</a>
-    <a class="btn btn--light" href="contact.html#enquiry">Book a private visit <span class="btn__arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9 9 3M4 3h5v5"/></svg></span></a>
+    <a class="btn btn--light" href="/contact/#enquiry">Book a private visit <span class="btn__arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9 9 3M4 3h5v5"/></svg></span></a>
   </div>
 </div>
 
@@ -70,7 +117,7 @@
       <p class="hero-classic__eyebrow" data-hero-in>AMARA ONE · THE LANDMARK COLLECTION</p>
       <h1 class="hero-classic__title" data-hero-in>A Legacy Shaped for Modern Living</h1>
       <p class="hero-classic__lead" data-hero-in>Set on strategically prominent Haailand Road, AMARA ONE brings robust engineering, meticulous spatial planning, and a refined sense of arrival into one remarkable residential destination.</p>
-      <div data-hero-in><a class="pill pill--glass" href="contact.html#enquiry">Schedule a private tour <span class="pill__arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9 9 3M4 3h5v5"/></svg></span></a></div>
+      <div data-hero-in><a class="pill pill--glass" href="/contact/#enquiry">Schedule a private tour <span class="pill__arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9 9 3M4 3h5v5"/></svg></span></a></div>
     </div>
   </section>
 
@@ -83,7 +130,7 @@
       </div>
       <div class="intro__body" data-reveal>
         <p class="lead">AMARA ONE is the Sandhatri Group’s most prestigious development to date — a landmark high-rise whose linear footprint and central open voids bring natural light, cross-ventilation and privacy to every home.</p>
-        <a class="link-arrow" href="about.html">Discover the story <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
+        <a class="link-arrow" href="/about/">Discover the story <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
       </div>
     </div>
     <div class="container">
@@ -106,33 +153,55 @@
         </div>
         <div>
           <p class="lead">A dedicated lifestyle floor where recreation, private gatherings, wellness and quiet leisure flow around a landscaped central courtyard.</p>
-          <a class="link-arrow" href="amenities.html">Experience the lifestyle <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
+          <a class="link-arrow" href="/amenities/">Experience the lifestyle <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
         </div>
       </div>
       <div class="amenity-grid" data-stagger data-swipe>
-        <a class="amenity amenity--xl" href="amenities.html">
+        <a class="amenity amenity--xl" href="/amenities/">
           <figure><img src="assets/img/3mz42IGBiF6GQTm3tJofMuFno4.webp" alt="Premium swimming pool" loading="lazy" width="2048" height="1152"></figure>
-          <div class="amenity__info"><span>01</span><h3>Premium Swimming Pool</h3><p>A serene waterside retreat for leisure, recovery and everyday escape.</p></div>
+          <div class="amenity__top"><span class="amenity__tag">01 · Wellness</span><span class="amenity__arrow" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9 9 3M4 3h5v5"/></svg></span></div>
+          <div class="amenity__info"><h3>Premium Swimming Pool</h3><p>A serene waterside retreat for leisure, recovery and everyday escape.</p></div>
         </a>
-        <a class="amenity" href="amenities.html">
+        <a class="amenity" href="/amenities/">
           <figure><img src="assets/img/WiPDHioNvHawxjmPGSjbak23VE.webp" alt="State-of-the-art gym" loading="lazy" width="2048" height="1152"></figure>
-          <div class="amenity__info"><span>02</span><h3>State-of-the-Art Gym</h3><p>A fully equipped space for focused, complete workouts.</p></div>
+          <div class="amenity__top"><span class="amenity__tag">02 · Fitness</span><span class="amenity__arrow" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9 9 3M4 3h5v5"/></svg></span></div>
+          <div class="amenity__info"><h3>State-of-the-Art Gym</h3><p>A fully equipped space for focused, complete workouts.</p></div>
         </a>
-        <a class="amenity" href="amenities.html">
+        <a class="amenity" href="/amenities/">
           <figure><img src="assets/img/HV1tVME2Tku7dIccqsJnAWcAvA4.webp" alt="Grand entrance lounge" loading="lazy" width="2048" height="1152"></figure>
-          <div class="amenity__info"><span>03</span><h3>Grand Entrance Lounge</h3><p>A reception experience that sets the tone on arrival.</p></div>
+          <div class="amenity__top"><span class="amenity__tag">03 · Arrival</span><span class="amenity__arrow" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9 9 3M4 3h5v5"/></svg></span></div>
+          <div class="amenity__info"><h3>Grand Entrance Lounge</h3><p>A reception experience that sets the tone on arrival.</p></div>
         </a>
-        <a class="amenity" href="amenities.html">
+        <a class="amenity" href="/amenities/">
           <figure><img src="assets/img/Zc6zzTzFKV5NevwD034hVF6aV04.webp" alt="Banquet hall and auditorium" loading="lazy" width="2048" height="1152"></figure>
-          <div class="amenity__info"><span>04</span><h3>Banquet &amp; Auditorium</h3><p>A generous venue for celebrations and gatherings.</p></div>
+          <div class="amenity__top"><span class="amenity__tag">04 · Celebration</span><span class="amenity__arrow" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9 9 3M4 3h5v5"/></svg></span></div>
+          <div class="amenity__info"><h3>Banquet &amp; Auditorium</h3><p>A generous venue for celebrations and gatherings.</p></div>
         </a>
-        <a class="amenity" href="amenities.html">
+        <a class="amenity" href="/amenities/">
           <figure><img src="assets/img/omLBg8znKX389SiXenJ2WGKvd8.webp" alt="Indoor games and lounge" loading="lazy" width="2048" height="1152"></figure>
-          <div class="amenity__info"><span>05</span><h3>Indoor Games &amp; Lounge</h3><p>Billiards, conversation and unhurried time.</p></div>
+          <div class="amenity__top"><span class="amenity__tag">05 · Social</span><span class="amenity__arrow" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9 9 3M4 3h5v5"/></svg></span></div>
+          <div class="amenity__info"><h3>Indoor Games &amp; Lounge</h3><p>Billiards, conversation and unhurried time.</p></div>
         </a>
-        <a class="amenity amenity--wide" href="amenities.html">
+        <a class="amenity amenity--wide" href="/amenities/">
           <figure><img src="assets/img/OzHhKvMP2rT5B9ajSvcZMm7KuDI.webp" alt="Landscaped courtyard" loading="lazy" width="2048" height="1152"></figure>
-          <div class="amenity__info"><span>06</span><h3>Landscaped Courtyard</h3><p>The green heart of the clubhouse, connecting every lifestyle zone.</p></div>
+          <div class="amenity__top"><span class="amenity__tag">06 · Nature</span><span class="amenity__arrow" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9 9 3M4 3h5v5"/></svg></span></div>
+          <div class="amenity__info"><h3>Landscaped Courtyard</h3><p>The green heart of the clubhouse, connecting every lifestyle zone.</p></div>
+        </a>
+        <a class="amenity amenity--more" href="/amenities/">
+          <div class="amenity__more-head">
+            <span class="amenity__tag">16 Amenities · 30,000 sq.ft</span>
+            <h3>And ten more<br><em>curated spaces.</em></h3>
+          </div>
+          <ul class="amenity__chips" aria-label="Additional clubhouse spaces">
+            <li>Yoga Hall</li>
+            <li>Mini Theatre</li>
+            <li>Spa Room</li>
+            <li>Co-Working</li>
+            <li>Private Bar</li>
+            <li>VR Room</li>
+            <li>+4 more</li>
+          </ul>
+          <span class="amenity__more-cta">Explore all 16 spaces <span class="amenity__arrow" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9 9 3M4 3h5v5"/></svg></span></span>
         </a>
       </div>
     </div>
@@ -187,7 +256,7 @@
           <h2 class="classic-h2">From Vision to Reality,<br><span class="gold">Thoughtfully Crafted</span></h2>
           <p class="classic-lead">Five disciplined stages — concept, planning, construction, interiors and delivery — each one reviewed and refined to the same standard of quality.</p>
         </div>
-        <a class="pill" href="amenities.html">Experience the lifestyle <span class="pill__arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9 9 3M4 3h5v5"/></svg></span></a>
+        <a class="pill" href="/amenities/">Experience the lifestyle <span class="pill__arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9 9 3M4 3h5v5"/></svg></span></a>
       </div>
       <div class="pc-track" data-process>
         <svg class="pc-svg" aria-hidden="true"><path class="pc-svg__bg"/><path class="pc-svg__fg"/></svg>
@@ -226,7 +295,7 @@
           <h2 class="classic-h2">Spaces of Amara One</h2>
           <p class="classic-lead">A dedicated lifestyle and clubhouse floor where active recreation, private gatherings, wellness, and quiet leisure flow around a landscaped central courtyard.</p>
         </div>
-        <a class="pill" href="gallery/gallery.html">Walk through Amara One <span class="pill__arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9 9 3M4 3h5v5"/></svg></span></a>
+        <a class="pill" href="/gallery/">Walk through Amara One <span class="pill__arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9 9 3M4 3h5v5"/></svg></span></a>
       </div>
       <div class="gc-wrap">
         <div class="gc-grid" data-lightbox data-swipe>
@@ -313,22 +382,22 @@
         <h2 class="display-2">Let’s find the <em>right place</em> for you.</h2>
         <p class="footer__sub">Availability changes quickly. Speak with our consultant today.</p>
       </div>
-      <a class="btn btn--light" href="contact.html#enquiry">Schedule a private tour <span class="btn__arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9 9 3M4 3h5v5"/></svg></span></a>
+      <a class="btn btn--light" href="/contact/#enquiry">Schedule a private tour <span class="btn__arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9 9 3M4 3h5v5"/></svg></span></a>
     </div>
 
     <div class="footer__grid">
       <div class="footer__brand">
-        <a href="index.html"><img src="assets/img/hQIUEIkw8RmYHV5BHga6FvQj94.webp" alt="Sandhatri Group" loading="lazy" width="1536" height="1024"></a>
+        <a href="/"><img src="assets/img/hQIUEIkw8RmYHV5BHga6FvQj94.webp" alt="Sandhatri Group" loading="lazy" width="1536" height="1024"></a>
         <p>Haailand Road, Chinakakani,<br>Mangalagiri, Andhra Pradesh</p>
       </div>
       <div>
         <h4>Explore</h4>
-        <a href="index.html">Home</a>
-        <a href="about.html">About Us</a>
-        <a href="amenities.html">Amenities</a>
-        <a href="interior.html">Model Flat</a>
-        <a href="gallery/gallery.html">Gallery</a>
-        <a href="contact.html">Contact Us</a>
+        <a href="/">Home</a>
+        <a href="/about/">About Us</a>
+        <a href="/amenities/">Amenities</a>
+        <a href="/interior/">Model Flat</a>
+        <a href="/gallery/">Gallery</a>
+        <a href="/contact/">Contact Us</a>
       </div>
       <div>
         <h4>Follow</h4>
@@ -355,8 +424,8 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/main.js?v=20261130124150" defer></script>
-<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css"><script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script><script src="assets/js/map.js?v=20261130124150" defer></script><script src="assets/js/process.js?v=20261130124150" defer></script>
+<script src="assets/js/main.js?v=20261130170756" defer></script>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css"><script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script><script src="assets/js/map-kit.js?v=20261130170756" defer></script><script src="assets/js/map.js?v=20261130170756" defer></script><script src="assets/js/process.js?v=20261130170756" defer></script>
 </body>
 </html>
 

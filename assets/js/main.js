@@ -30,9 +30,11 @@ menu?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => set
 addEventListener("keydown", (e) => e.key === "Escape" && setMenu(false));
 matchMedia("(min-width: 1025px)").addEventListener("change", (e) => e.matches && setMenu(false));
 
-const page = location.pathname.split("/").pop().replace(".html", "") || "index";
+const normPath = (p) => (p.replace(/#.*$/, "").replace(/\.html$/, "").replace(/\/index$/, "").replace(/\/$/, "") || "/");
+const here = normPath(location.pathname);
 document.querySelectorAll(".nav a, .mobile-menu__nav a").forEach((a) => {
-  if (a.getAttribute("href").replace(".html", "") === page) a.classList.add("is-active");
+  const link = normPath(new URL(a.getAttribute("href"), location.href).pathname);
+  if (link === here) { a.classList.add("is-active"); a.setAttribute("aria-current", "page"); }
 });
 
 /* Hero video: load the right source for the viewport, only once */
@@ -159,9 +161,49 @@ document.querySelectorAll("[data-filters]").forEach((bar) => {
   });
 });
 
-/* Enquiry form (static site: opens the visitor's mail client with the details) */
+/* Enquiry form. The site is static (no mail server), so after validation we show a "Review & send" card
+   with reliable one-tap channels: WhatsApp, Gmail compose and the default email app, plus copy. */
+const ENQUIRY_EMAIL = "sandhatrijv@gmail.com", ENQUIRY_WA = "919676801658";
 document.querySelectorAll(".enquiry-form").forEach((form) => {
   const note = form.querySelector(".form-note");
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const showDone = (d) => {
+    const lines = [
+      "Hello Sandhatri Group — I'd like to enquire about AMARA ONE.", "",
+      `Name: ${d.fullName}`, `Mobile: ${d.mobile}`, `Email: ${d.email}`,
+      `Interested in: ${d.interest || "-"}`, `Preferred date: ${d.visitDate || "-"}`, `Preferred time: ${d.visitTime || "-"}`,
+    ];
+    const text = lines.join("\n"), subject = "AMARA ONE enquiry — " + d.fullName;
+    const wa = `https://wa.me/${ENQUIRY_WA}?text=${encodeURIComponent(text)}`;
+    const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${ENQUIRY_EMAIL}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+    const mail = `mailto:${ENQUIRY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+    form.querySelector(".form-done")?.remove();
+    const done = document.createElement("div");
+    done.className = "form-done"; done.setAttribute("role", "region"); done.setAttribute("aria-label", "Review and send your enquiry");
+    done.innerHTML = `
+      <div class="form-done__check" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="23"/><path d="m16 27 7 7 14-15"/></svg></div>
+      <h3>Almost there, ${esc(d.fullName.split(" ")[0])}.</h3>
+      <p>Your details are ready. Choose how to send them to our team — it takes one tap.</p>
+      <dl class="form-done__sum">
+        <div><dt>Interested in</dt><dd>${esc(d.interest || "—")}</dd></div>
+        <div><dt>Preferred day</dt><dd>${esc(d.visitDate || "Any day")}</dd></div>
+        <div><dt>Preferred time</dt><dd>${esc(d.visitTime || "Any time")}</dd></div>
+        <div><dt>Contact</dt><dd>${esc(d.mobile)}</dd></div>
+      </dl>
+      <div class="form-done__actions">
+        <a class="btn btn--gold" href="${wa}" target="_blank" rel="noopener">Send on WhatsApp <span class="btn__arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9 9 3M4 3h5v5"/></svg></span></a>
+        <a class="btn btn--light" href="${gmail}" target="_blank" rel="noopener">Send via Gmail <span class="btn__arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9 9 3M4 3h5v5"/></svg></span></a>
+      </div>
+      <p class="form-done__alt"><a href="${mail}">Open my email app</a> · <button type="button" data-copy-enq>Copy details</button> · <button type="button" data-edit-enq>Edit details</button></p>`;
+    form.classList.add("is-done");
+    form.append(done);
+    done.querySelector("[data-copy-enq]").addEventListener("click", async (ev) => {
+      try { await navigator.clipboard.writeText(text); ev.target.textContent = "Copied ✓"; } catch { ev.target.textContent = "Copy failed"; }
+      setTimeout(() => (ev.target.textContent = "Copy details"), 1800);
+    });
+    done.querySelector("[data-edit-enq]").addEventListener("click", () => { form.classList.remove("is-done"); done.remove(); form.querySelector("#fullName")?.focus(); });
+    form.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+  };
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     if (form.website.value) return; // honeypot
@@ -172,14 +214,8 @@ document.querySelectorAll(".enquiry-form").forEach((form) => {
       if (bad && ok) { f.focus(); ok = false; }
     });
     if (!ok) { note.textContent = "Please complete the highlighted fields."; return; }
-    const d = Object.fromEntries(new FormData(form));
-    const body = [
-      `Name: ${d.fullName}`, `Mobile: ${d.mobile}`, `Email: ${d.email}`,
-      `Interested in: ${d.interest || "-"}`, `Preferred date: ${d.visitDate || "-"}`, `Preferred time: ${d.visitTime || "-"}`,
-    ].join("\n");
-    location.href = `mailto:sandhatrijv@gmail.com?subject=${encodeURIComponent("AMARA ONE enquiry — " + d.fullName)}&body=${encodeURIComponent(body)}`;
-    note.textContent = "Thank you — our consultant will be in touch shortly.";
-    form.reset();
+    note.textContent = "";
+    showDone(Object.fromEntries(new FormData(form)));
   });
   form.addEventListener("input", (e) => e.target.closest(".field")?.classList.remove("is-invalid"));
 });

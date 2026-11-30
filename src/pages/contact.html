@@ -1,39 +1,176 @@
 <!-- @title: Contact — Sandhatri Amara One -->
 <!-- @description: A private conversation is the first step toward a residence that feels entirely your own. Book a visit to AMARA ONE. -->
+<!-- @scripts: <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css"><script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script><script src="assets/js/map-kit.js?v={{v}}" defer></script><script src="assets/js/motion.js?v={{v}}" defer></script><script src="assets/js/contact.js?v={{v}}" defer></script> -->
 <!-- @include head -->
 <!-- @include header -->
 
 <main id="main">
-  <section class="hero hero--page">
-    <div class="hero__media">
+  <section class="hero hero--page hero--about">
+    <div class="hero__media" data-hero-media>
       <video class="hero__video" muted loop playsinline preload="none"
         poster="assets/media/ULwutJzYfr0GBubkScNk1bCzw.jpg"
         data-desktop="assets/media/ULwutJzYfr0GBubkScNk1bCzw.mp4"
         data-mobile="assets/media/Jw0rrvkTRV4IZVkcNF3gmsJROvo.mp4"
         data-mobile-poster="assets/media/Jw0rrvkTRV4IZVkcNF3gmsJROvo.jpg"></video>
     </div>
-    <div class="container hero__content">
+    <div class="container hero__content" data-hero-content>
       <nav class="crumbs" data-hero-in aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Contact</span></nav>
       <p class="eyebrow eyebrow--light" data-hero-in>Private Consultation</p>
-      <h1 class="display-1" data-hero-in>Let’s connect for your <em>perfect home.</em></h1>
+      <h1 class="display-1" data-split data-split-now>Let’s connect for your <em>perfect home.</em></h1>
       <p class="hero__lead" data-hero-in>A private conversation is the first step toward a residence that feels entirely your own.</p>
-      <div class="hero__actions" data-hero-in><a class="btn btn--light" href="#enquiry">Book a visit <span class="btn__arrow"><!-- @include arrow --></span></a></div>
+      <div class="hero__actions" data-hero-in><a class="btn btn--light" href="#planner">Plan my visit <span class="btn__arrow"><!-- @include arrow --></span></a></div>
     </div>
   </section>
 
-  <section class="section" style="padding:clamp(64px,8vw,110px) 0">
-    <div class="container contact-cards" data-stagger>
-      <div class="contact-card">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
-        <p class="eyebrow">Call us</p><a href="tel:+919676801658">+91 96768 01658</a><a href="tel:+919014851336">+91 90148 51336</a>
+  <!-- Reach us -->
+  <section class="section chan" id="reach">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow" data-reveal>Reach us</p>
+          <h2 class="display-2" data-split>Three ways <em>to begin.</em></h2>
+        </div>
+        <p class="lead" data-reveal>Call, write or walk the site. Tap “Copy” to keep any detail.</p>
       </div>
-      <div class="contact-card">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-        <p class="eyebrow">Write to us</p><a href="mailto:sandhatrijv@gmail.com">sandhatrijv@gmail.com</a>
+      <div class="contact-cards" data-stagger>
+        <div class="contact-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+          <p class="eyebrow">Call us</p>
+          <div class="copy-row"><a href="tel:+919676801658">+91 96768 01658</a><button type="button" class="copy-btn" data-copy="+91 96768 01658" aria-label="Copy phone number">Copy</button></div>
+          <div class="copy-row"><a href="tel:+919014851336">+91 90148 51336</a><button type="button" class="copy-btn" data-copy="+91 90148 51336" aria-label="Copy second phone number">Copy</button></div>
+        </div>
+        <div class="contact-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <p class="eyebrow">Write to us</p>
+          <div class="copy-row"><a href="mailto:sandhatrijv@gmail.com">sandhatrijv@gmail.com</a><button type="button" class="copy-btn" data-copy="sandhatrijv@gmail.com" aria-label="Copy email address">Copy</button></div>
+        </div>
+        <div class="contact-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          <p class="eyebrow">Visit the site</p>
+          <div class="copy-row"><a href="https://maps.app.goo.gl/vZHztfCYB1mAu66L8" target="_blank" rel="noopener">Haailand Road, Chinakakani, Mangalagiri, Andhra Pradesh ↗</a><button type="button" class="copy-btn" data-copy="AMARA ONE, Haailand Road, Chinakakani, Mangalagiri, Andhra Pradesh" aria-label="Copy address">Copy</button></div>
+        </div>
       </div>
-      <div class="contact-card">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-        <p class="eyebrow">Visit the site</p><a href="https://maps.app.goo.gl/vZHztfCYB1mAu66L8" target="_blank" rel="noopener">Haailand Road, Chinakakani, Mangalagiri, Andhra Pradesh ↗</a>
+    </div>
+  </section>
+
+  <!-- Visit planner -->
+  <section class="section planner" id="planner">
+    <div class="container planner__grid">
+      <div class="planner__main">
+        <p class="eyebrow" data-reveal>Plan your visit</p>
+        <h2 class="display-2" data-split>Pick a day. <em>We’ll do the rest.</em></h2>
+        <div class="pl-step">
+          <h3><span>1</span>I’m interested in</h3>
+          <div class="pl-chips" data-pl="interest" role="group" aria-label="Interest">
+            <button type="button" aria-pressed="true" data-v="Site visit">Site visit</button>
+            <button type="button" aria-pressed="false" data-v="Callback">Callback</button>
+            <button type="button" aria-pressed="false" data-v="Brochure">Brochure</button>
+            <button type="button" aria-pressed="false" data-v="Price &amp; availability">Pricing</button>
+            <button type="button" aria-pressed="false" data-v="Floor plans">Floor plans</button>
+          </div>
+        </div>
+        <div class="pl-step">
+          <h3><span>2</span>Choose a day</h3>
+          <div class="pl-days" data-pl="day" role="group" aria-label="Day"></div>
+        </div>
+        <div class="pl-step">
+          <h3><span>3</span>Choose a time</h3>
+          <div class="pl-chips" data-pl="time" role="group" aria-label="Time">
+            <button type="button" aria-pressed="false" data-v="Morning">Morning</button>
+            <button type="button" aria-pressed="false" data-v="Afternoon">Afternoon</button>
+            <button type="button" aria-pressed="false" data-v="Evening">Evening</button>
+          </div>
+        </div>
+      </div>
+      <aside class="planner__card" aria-live="polite">
+        <p class="eyebrow eyebrow--light">Your visit</p>
+        <div class="pl-ring" aria-hidden="true"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34"/><circle class="pl-ring__fg" cx="40" cy="40" r="34" pathLength="100"/></svg><b data-pl-pct>33%</b></div>
+        <ul class="pl-sum">
+          <li><span>Interest</span><b data-sum="interest">Site visit</b></li>
+          <li><span>Day</span><b data-sum="day">Choose a day</b></li>
+          <li><span>Time</span><b data-sum="time">Choose a time</b></li>
+        </ul>
+        <button type="button" class="btn btn--gold btn--block" data-pl-go disabled>Continue to enquiry <span class="btn__arrow"><!-- @include arrow --></span></button>
+        <p class="pl-note">Nothing is booked until our team confirms by phone.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Map -->
+  <section class="section dark cmap" id="find">
+    <div class="container">
+      <div class="sec-head sec-head--light">
+        <div>
+          <p class="eyebrow eyebrow--light" data-reveal>Find us</p>
+          <h2 class="display-2" data-split>From space to <em>our doorstep.</em></h2>
+        </div>
+        <p class="lead" data-reveal>Watch the flight down to AMARA ONE, explore the 3D satellite view, or switch to Google Maps for live directions.</p>
+      </div>
+
+      <div class="cmap__tabs" role="tablist" aria-label="Map view" data-reveal>
+        <button type="button" role="tab" aria-selected="true" data-view="cine">Cinematic 3D</button>
+        <button type="button" role="tab" aria-selected="false" data-view="google">Google Maps</button>
+      </div>
+
+      <div class="cmap__wrap" data-cmap data-reveal>
+        <div class="map" id="cmap" role="region" aria-label="Satellite map of AMARA ONE and nearby landmarks"></div>
+        <div class="cmap__google" hidden>
+          <iframe title="AMARA ONE on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
+            data-src="https://www.google.com/maps?q=Sandhatri%20Amara%20One%4016.4049069%2C80.5495044&hl=en&z=17&output=embed"></iframe>
+        </div>
+        <div class="map__shade" aria-hidden="true"></div>
+        <div class="cmap__hud" aria-hidden="true">
+          <b class="cmap__stage" data-hud-stage>Earth</b>
+          <span data-hud-coords>16.4049° N · 80.5495° E</span>
+          <span data-hud-alt>ALT 12,000 km</span>
+        </div>
+        <div class="map__controls">
+          <button type="button" class="map-ctl" data-cm="tilt" aria-pressed="true" aria-label="Toggle 3D view">3D</button>
+          <button type="button" class="map-ctl" data-cm="orbit" aria-pressed="false" aria-label="Orbit around AMARA ONE"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg></button>
+          <button type="button" class="map-ctl" data-cm="replay" aria-label="Replay the flight from space"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19 19 5M9 5h10v10"/></svg></button>
+          <button type="button" class="map-ctl" data-cm="home" aria-label="Recenter on AMARA ONE"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+        </div>
+        <div class="cmap__chips" role="group" aria-label="Nearby landmarks">
+          <button type="button" class="is-on" data-lm="home">AMARA ONE</button>
+          <button type="button" data-lm="nh16">NH16 · 1 min</button>
+          <button type="button" data-lm="haailand">Haailand · 1 min</button>
+          <button type="button" data-lm="hospital">NRI Hospital · 2 mins</button>
+          <button type="button" data-lm="rail">Railway · 10 mins</button>
+          <button type="button" data-lm="airport">Airport · 35 mins</button>
+        </div>
+        <div class="map__card" data-cm-card></div>
+        <noscript><p style="padding:24px">Haailand Road, Chinakakani, Mangalagiri — <a href="https://maps.app.goo.gl/vZHztfCYB1mAu66L8">open in Google Maps</a>.</p></noscript>
+      </div>
+
+      <div class="cmap__addr" data-reveal>
+        <div>
+          <p class="eyebrow eyebrow--light">The address</p>
+          <address>AMARA ONE · Sandhatri Group<br>Haailand Road, Chinakakani,<br>Mangalagiri, Andhra Pradesh</address>
+        </div>
+        <div class="cmap__addr-actions">
+          <a class="btn btn--light" href="https://maps.app.goo.gl/vZHztfCYB1mAu66L8" target="_blank" rel="noopener">Open in Google Maps <span class="btn__arrow"><!-- @include arrow --></span></a>
+          <a class="btn btn--ghost" href="https://www.google.com/maps/dir/?api=1&destination=16.4049069,80.5495044" target="_blank" rel="noopener">Get directions</a>
+          <button type="button" class="btn btn--ghost" data-copy="AMARA ONE, Haailand Road, Chinakakani, Mangalagiri, Andhra Pradesh">Copy address</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq" id="faq">
+    <div class="container faq__grid">
+      <div class="faq__intro">
+        <p class="eyebrow" data-reveal>Good to know</p>
+        <h2 class="display-2" data-split>Questions, <em>answered.</em></h2>
+        <p class="lead" data-reveal>Anything else? Our consultants are one call away.</p>
+        <a class="link-arrow" href="#enquiry" data-reveal>Ask us directly <!-- @include arrow --></a>
+      </div>
+      <div class="faq__list" data-faq>
+        <div class="faq__item is-open"><button type="button" class="faq__q" aria-expanded="true"><span>Where is AMARA ONE located?</span><i aria-hidden="true"></i></button><div class="faq__a"><div><p>On Haailand Road, Chinakakani, Mangalagiri, Andhra Pradesh — about a minute from NH16 and Haailand Theme Park &amp; Resort, and two minutes from NRI General Hospital.</p></div></div></div>
+        <div class="faq__item"><button type="button" class="faq__q" aria-expanded="false"><span>Which approvals does the project hold?</span><i aria-hidden="true"></i></button><div class="faq__a"><div><p>RERA registered (310726154037), CRDA approved (PER/1023/0036/2026), Fire NOC (30940/GNT/MSB/2026), Parivesh clearance (SIA/AP/INFRA2/578434/2026) and AAI height clearance (VIJA/SOUTH/B/022626/2496389).</p></div></div></div>
+        <div class="faq__item"><button type="button" class="faq__q" aria-expanded="false"><span>What is inside the clubhouse?</span><i aria-hidden="true"></i></button><div class="faq__a"><div><p>A 30,000 sq. ft lifestyle floor with a pool, gym, banquet hall and auditorium, indoor games lounge, mini theatre, yoga hall and a landscaped central courtyard.</p></div></div></div>
+        <div class="faq__item"><button type="button" class="faq__q" aria-expanded="false"><span>How many homes are on each floor?</span><i aria-hidden="true"></i></button><div class="faq__a"><div><p>Nine residences on every typical floor, arranged around a central circulation spine with open voids for natural light and cross-ventilation.</p></div></div></div>
+        <div class="faq__item"><button type="button" class="faq__q" aria-expanded="false"><span>Can I see the model flat?</span><i aria-hidden="true"></i></button><div class="faq__a"><div><p>Yes — by private appointment. Use the planner above to choose a day and time, and our team will confirm with you.</p></div></div></div>
       </div>
     </div>
   </section>

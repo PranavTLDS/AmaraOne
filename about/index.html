@@ -9,30 +9,77 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="About — Sandhatri Amara One">
   <meta property="og:description" content="AMARA ONE is the Sandhatri Group’s most prestigious development to date: a landmark high-rise residence on Haailand Road, Mangalagiri.">
-  <meta property="og:image" content="assets/img/cIxkf3O9z9qkAhqQawVunaos10.webp">
-  <link rel="icon" href="assets/img/cIxkf3O9z9qkAhqQawVunaos10.webp">
+  <meta property="og:image" content="/assets/img/cIxkf3O9z9qkAhqQawVunaos10.webp">
+  <link rel="icon" href="/assets/img/cIxkf3O9z9qkAhqQawVunaos10.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261130124150">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261130170756">
+  <script>
+    (() => {
+      try {
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches || location.hash) return;
+        const nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+        if (!sessionStorage.getItem("amara_entered") || (nav && nav.type === "reload")) {
+          document.documentElement.classList.add("is-loading");
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body class="page-about">
-<a class="skip" href="#main">Skip to content</a>
+<div class="loader" id="amara-loader" aria-hidden="true">
+  <div class="loader__frame-box" id="loader-box">
+    <div class="loader__render-wrap">
+      <img class="loader__render" src="/assets/img/amara-one-render.webp" alt="" width="1024" height="575" decoding="async" fetchpriority="high">
+    </div>
+    <img class="loader__sketch-src" id="loader-sketch-src" src="/assets/img/amara-one-outlines.webp" alt="" width="1024" height="575" decoding="async" fetchpriority="high">
+    <canvas class="loader__canvas" id="loader-canvas"></canvas>
+    <div class="loader__sweep"></div>
+  </div>
+
+  <div class="loader__hud-shade"></div>
+  <div class="loader__grain"></div>
+
+  <div class="loader__shell">
+    <div class="loader__top">
+      <div class="loader__brand">
+        <img class="loader__brand-img" src="/assets/img/6YqLCM4ZDtb1rXCGKeIhmkNrek.webp" alt="Sandhatri Group" width="1648" height="833" decoding="async" fetchpriority="high">
+      </div>
+      <div class="loader__readout">
+        <span class="loader__tag">Elevation</span>
+        <span class="loader__lvl" id="loader-lvl">L00</span>
+      </div>
+    </div>
+
+    <div class="loader__bottom">
+      <div class="loader__title">
+        <strong>AMARA ONE</strong>
+        <span>Haailand Road · Mangalagiri</span>
+      </div>
+      <button class="loader__skip" type="button" id="loader-skip">Skip →</button>
+    </div>
+  </div>
+</div>
+
+<script src="/assets/js/loader-paths.js?v=20261130170756"></script>
+<script src="/assets/js/loader.js?v=20261130170756"></script>
+<a class="skip" href="#top">Skip to content</a>
 
 <header class="site-header" data-header>
   <div class="site-header__inner">
-    <a class="brand" href="index.html" aria-label="Sandhatri Group — Home"><img src="assets/img/6YqLCM4ZDtb1rXCGKeIhmkNrek.webp" alt="Sandhatri Group" width="1648" height="833"></a>
+    <a class="brand" href="/" aria-label="Sandhatri Group — Home"><img src="/assets/img/6YqLCM4ZDtb1rXCGKeIhmkNrek.webp" alt="Sandhatri Group" width="1648" height="833"></a>
     <nav class="nav" aria-label="Main">
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="amenities.html">Amenities</a>
-      <a href="interior.html">Model Flat</a>
-      <a href="gallery/gallery.html">Gallery</a>
-      <a href="contact.html">Contact</a>
+      <a href="/">Home</a>
+      <a href="/about/">About</a>
+      <a href="/amenities/">Amenities</a>
+      <a href="/interior/">Model Flat</a>
+      <a href="/gallery/">Gallery</a>
+      <a href="/contact/">Contact</a>
     </nav>
     <div class="site-header__cta">
       <a class="phone-link" href="tel:+919676801658"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>+91 96768 01658</span></a>
-      <a class="btn btn--sm" href="contact.html#enquiry">Book a Visit <span class="btn__arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9 9 3M4 3h5v5"/></svg></span></a>
+      <a class="btn btn--sm" href="/contact/#enquiry">Book a Visit <span class="btn__arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9 9 3M4 3h5v5"/></svg></span></a>
     </div>
     <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
   </div>
@@ -40,17 +87,17 @@
 <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
   <div class="mobile-menu__bg"></div>
   <nav class="mobile-menu__nav" aria-label="Mobile">
-    <a href="index.html"><small>01</small>Home</a>
-    <a href="about.html"><small>02</small>About</a>
-    <a href="amenities.html"><small>03</small>Amenities</a>
-    <a href="interior.html"><small>04</small>Model Flat</a>
-    <a href="gallery/gallery.html"><small>05</small>Gallery</a>
-    <a href="contact.html"><small>06</small>Contact</a>
+    <a href="/"><small>01</small>Home</a>
+    <a href="/about/"><small>02</small>About</a>
+    <a href="/amenities/"><small>03</small>Amenities</a>
+    <a href="/interior/"><small>04</small>Model Flat</a>
+    <a href="/gallery/"><small>05</small>Gallery</a>
+    <a href="/contact/"><small>06</small>Contact</a>
   </nav>
   <div class="mobile-menu__foot">
     <a href="tel:+919676801658">+91 96768 01658</a>
     <a href="mailto:sandhatrijv@gmail.com">sandhatrijv@gmail.com</a>
-    <a class="btn btn--light" href="contact.html#enquiry">Book a private visit <span class="btn__arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9 9 3M4 3h5v5"/></svg></span></a>
+    <a class="btn btn--light" href="/contact/#enquiry">Book a private visit <span class="btn__arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9 9 3M4 3h5v5"/></svg></span></a>
   </div>
 </div>
 
@@ -60,13 +107,13 @@
   <section class="hero hero--page hero--about">
     <div class="hero__media" data-hero-media>
       <video class="hero__video" muted loop playsinline preload="none"
-        poster="assets/media/kH8gX6chrjXMKZj5F5EVW9XVSU.jpg"
-        data-desktop="assets/media/kH8gX6chrjXMKZj5F5EVW9XVSU.mp4"
-        data-mobile="assets/media/Jw0rrvkTRV4IZVkcNF3gmsJROvo.mp4"
-        data-mobile-poster="assets/media/Jw0rrvkTRV4IZVkcNF3gmsJROvo.jpg"></video>
+        poster="/assets/media/kH8gX6chrjXMKZj5F5EVW9XVSU.jpg"
+        data-desktop="/assets/media/kH8gX6chrjXMKZj5F5EVW9XVSU.mp4"
+        data-mobile="/assets/media/Jw0rrvkTRV4IZVkcNF3gmsJROvo.mp4"
+        data-mobile-poster="/assets/media/Jw0rrvkTRV4IZVkcNF3gmsJROvo.jpg"></video>
     </div>
     <div class="container hero__content" data-hero-content>
-      <nav class="crumbs" data-hero-in aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>About</span></nav>
+      <nav class="crumbs" data-hero-in aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>About</span></nav>
       <p class="eyebrow eyebrow--light" data-hero-in>The Sandhatri Group Legacy</p>
       <h1 class="display-1" data-split data-split-now>A landmark vision<br>for <em>Mangalagiri.</em></h1>
       <p class="hero__lead" data-hero-in>Structural integrity, modern aesthetics and a lasting commitment to quality — shaped into one remarkable address.</p>
@@ -77,7 +124,6 @@
         <div><dt>Address</dt><dd>Haailand Road</dd></div>
         <div><dt>Homes per floor</dt><dd>Nine</dd></div>
       </dl>
-      <a class="scroll-cue" href="#manifesto" aria-label="Scroll to content"><span></span>Scroll</a>
     </div>
   </section>
 
@@ -87,10 +133,10 @@
       <div class="legacy__head">
         <p class="eyebrow" data-reveal>Our Legacy</p>
         <p class="manifesto__text" data-fill>The Sandhatri Group’s most prestigious development to date — a landmark high-rise on Haailand Road, built to be lived in beautifully for generations.</p>
-        <a class="link-arrow" href="interior.html" data-reveal>Step inside the model flat <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
+        <a class="link-arrow" href="/interior/" data-reveal>Step inside the model flat <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
       </div>
       <figure class="legacy__panel" data-reveal>
-        <img src="assets/img/H4eP5r41SMjAJEKAeLkzeIfYYg.webp" alt="AMARA ONE rising above Haailand Road, Mangalagiri" loading="lazy" data-parallax="0.06" width="2048" height="1152">
+        <img src="/assets/img/H4eP5r41SMjAJEKAeLkzeIfYYg.webp" alt="AMARA ONE rising above Haailand Road, Mangalagiri" loading="lazy" data-parallax="0.06" width="2048" height="1152">
         <figcaption><b>AMARA ONE</b><span>Haailand Road · Chinakakani · Mangalagiri</span></figcaption>
       </figure>
       <ul class="legacy__pillars" data-stagger>
@@ -108,7 +154,7 @@
         <p class="eyebrow">Our Master Plan</p>
         <h2 class="display-2">Every level planned<br>with <em>purpose.</em></h2>
       </div>
-      <figure class="expand__img"><img src="assets/img/nHPEKn5sL2EXh2ILCkmJCZWf94.webp" alt="The AMARA ONE tower at sunset" width="2048" height="1152"></figure>
+      <figure class="expand__img"><img src="/assets/img/nHPEKn5sL2EXh2ILCkmJCZWf94.webp" alt="The AMARA ONE tower at sunset" width="2048" height="1152"></figure>
       <div class="expand__copy">
         <p class="eyebrow eyebrow--light">The tower</p>
         <p class="expand__lead">From the stilt-level arrival and two parking podiums to the nine-residence typical floors, AMARA ONE follows a clear vertical rhythm that protects privacy, circulation, light and ease of living.</p>
@@ -118,12 +164,12 @@
 
   <!-- Vision -->
   <section class="feature">
-    <div class="feature__img" data-reveal><img src="assets/img/EFyhGJOrrTHlp3jUx1NHvyEqg0.webp" alt="Dining interior at AMARA ONE" loading="lazy" data-parallax="0.08" width="2048" height="1152"></div>
+    <div class="feature__img" data-reveal><img src="/assets/img/EFyhGJOrrTHlp3jUx1NHvyEqg0.webp" alt="Dining interior at AMARA ONE" loading="lazy" data-parallax="0.08" width="2048" height="1152"></div>
     <div class="feature__text">
       <p class="eyebrow" data-reveal>Vision &amp; Craftsmanship</p>
       <h2 class="display-2" data-split>Robust engineering. <em>Refined living.</em></h2>
       <p class="lead" data-reveal>A striking linear footprint pairs robust engineering with a precise spatial strategy. Central open voids let inner-facing homes receive natural light, cross-ventilation and a greater sense of privacy.</p>
-      <a class="btn" href="amenities.html" data-reveal>Explore the amenities <span class="btn__arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9 9 3M4 3h5v5"/></svg></span></a>
+      <a class="btn" href="/amenities/" data-reveal>Explore the amenities <span class="btn__arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9 9 3M4 3h5v5"/></svg></span></a>
     </div>
   </section>
 
@@ -140,10 +186,10 @@
       <div class="lvl__grid">
         <div class="lvl__media">
           <div class="lvl__frame">
-            <img class="on" src="assets/img/HV1tVME2Tku7dIccqsJnAWcAvA4.webp" alt="The grand entrance lounge" loading="lazy" width="2048" height="1152">
-            <img src="assets/img/vhVe5bWoztKq2Dhy4oP738tfm8.webp" alt="The tower and podiums" loading="lazy" width="2048" height="1152">
-            <img src="assets/img/guryf2btyxvJJPPpnKELzVkklM.webp" alt="A residence living room" loading="lazy" width="2048" height="1152">
-            <img src="assets/img/3mz42IGBiF6GQTm3tJofMuFno4.webp" alt="The clubhouse pool" loading="lazy" width="2048" height="1152">
+            <img class="on" src="/assets/img/HV1tVME2Tku7dIccqsJnAWcAvA4.webp" alt="The grand entrance lounge" loading="lazy" width="2048" height="1152">
+            <img src="/assets/img/vhVe5bWoztKq2Dhy4oP738tfm8.webp" alt="The tower and podiums" loading="lazy" width="2048" height="1152">
+            <img src="/assets/img/guryf2btyxvJJPPpnKELzVkklM.webp" alt="A residence living room" loading="lazy" width="2048" height="1152">
+            <img src="/assets/img/3mz42IGBiF6GQTm3tJofMuFno4.webp" alt="The clubhouse pool" loading="lazy" width="2048" height="1152">
             <span class="lvl__tag" aria-hidden="true" data-lvl-tag>Arrival</span>
             <div class="lvl__elev" aria-hidden="true">
               <span data-l="3"><i></i>Clubhouse</span>
@@ -194,15 +240,15 @@
       </div>
       <div class="pr" data-principles data-swipe>
         <article class="pr__item is-open" tabindex="0">
-          <img src="assets/img/3mz42IGBiF6GQTm3tJofMuFno4.webp" alt="" loading="lazy" width="2048" height="1152">
+          <img src="/assets/img/3mz42IGBiF6GQTm3tJofMuFno4.webp" alt="" loading="lazy" width="2048" height="1152">
           <div class="pr__body"><span class="pr__n">01</span><h3>Architectural Clarity</h3><p>A disciplined linear form that optimises space, light, community flow and character.</p></div>
         </article>
         <article class="pr__item" tabindex="0">
-          <img src="assets/img/reI1QgrYbrzwOKLusfRyjRgk.webp" alt="" loading="lazy" width="941" height="1672">
+          <img src="/assets/img/reI1QgrYbrzwOKLusfRyjRgk.webp" alt="" loading="lazy" width="941" height="1672">
           <div class="pr__body"><span class="pr__n">02</span><h3>Elevated Amenities</h3><p>A lifestyle floor zoned for recreation, celebration, wellness and quiet restoration.</p></div>
         </article>
         <article class="pr__item" tabindex="0">
-          <img src="assets/img/7uBOP7BikcjK61lqtpinRN97zA.webp" alt="" loading="lazy" width="941" height="1672">
+          <img src="/assets/img/7uBOP7BikcjK61lqtpinRN97zA.webp" alt="" loading="lazy" width="941" height="1672">
           <div class="pr__body"><span class="pr__n">03</span><h3>Lasting Value</h3><p>An address on Haailand Road that connects the promise of Mangalagiri with everyday convenience.</p></div>
         </article>
       </div>
@@ -211,7 +257,7 @@
 
   <section class="enquiry" id="enquiry">
   <div class="enquiry__media" aria-hidden="true">
-    <img src="assets/img/fchOnjSpTLZFEkPYSFZKq8I46c.webp" alt="" loading="lazy" data-parallax="0.12">
+    <img src="/assets/img/fchOnjSpTLZFEkPYSFZKq8I46c.webp" alt="" loading="lazy" data-parallax="0.12">
   </div>
   <div class="container enquiry__grid">
     <div class="enquiry__intro" data-reveal>
@@ -220,11 +266,11 @@
       <p class="enquiry__lead">Share a few details and a dedicated relationship manager will arrange a private walkthrough of AMARA ONE at a time that suits you.</p>
 
       <ul class="approvals" data-stagger data-swipe>
-        <li><img src="assets/img/Eoki9cY5vFVmIpDx3iTYPQj9TU.webp" alt="AP RERA" loading="lazy" width="1080" height="1080"><div><strong>RERA Registered</strong><span>310726154037</span></div></li>
-        <li><img src="assets/img/J4ibQ5tw8ncPRK0yGZJK67ONd9M.webp" alt="APCRDA" loading="lazy" width="1080" height="1080"><div><strong>CRDA Approved</strong><span>PER/1023/0036/2026</span></div></li>
-        <li><img src="assets/img/8gmbpfbzr6AGw7DybzdlLE6tHg.webp" alt="Fire NOC" loading="lazy" width="1080" height="1080"><div><strong>Fire NOC</strong><span>30940/GNT/MSB/2026</span></div></li>
-        <li><img src="assets/img/aOjCukY3P3hQPEJRfZH8MD8W9ck.webp" alt="Parivesh" loading="lazy" width="1080" height="1080"><div><strong>Parivesh Clearance</strong><span>SIA/AP/INFRA2/578434/2026</span></div></li>
-        <li><img src="assets/img/31vvXSQjt9zESsNT92Yka8yLK8.webp" alt="AAI" loading="lazy" width="1080" height="1080"><div><strong>AAI Height Clearance</strong><span>VIJA/SOUTH/B/022626/2496389</span></div></li>
+        <li><img src="/assets/img/Eoki9cY5vFVmIpDx3iTYPQj9TU.webp" alt="AP RERA" loading="lazy" width="1080" height="1080"><div><strong>RERA Registered</strong><span>310726154037</span></div></li>
+        <li><img src="/assets/img/J4ibQ5tw8ncPRK0yGZJK67ONd9M.webp" alt="APCRDA" loading="lazy" width="1080" height="1080"><div><strong>CRDA Approved</strong><span>PER/1023/0036/2026</span></div></li>
+        <li><img src="/assets/img/8gmbpfbzr6AGw7DybzdlLE6tHg.webp" alt="Fire NOC" loading="lazy" width="1080" height="1080"><div><strong>Fire NOC</strong><span>30940/GNT/MSB/2026</span></div></li>
+        <li><img src="/assets/img/aOjCukY3P3hQPEJRfZH8MD8W9ck.webp" alt="Parivesh" loading="lazy" width="1080" height="1080"><div><strong>Parivesh Clearance</strong><span>SIA/AP/INFRA2/578434/2026</span></div></li>
+        <li><img src="/assets/img/31vvXSQjt9zESsNT92Yka8yLK8.webp" alt="AAI" loading="lazy" width="1080" height="1080"><div><strong>AAI Height Clearance</strong><span>VIJA/SOUTH/B/022626/2496389</span></div></li>
       </ul>
     </div>
 
@@ -275,22 +321,22 @@
         <h2 class="display-2">Let’s find the <em>right place</em> for you.</h2>
         <p class="footer__sub">Availability changes quickly. Speak with our consultant today.</p>
       </div>
-      <a class="btn btn--light" href="contact.html#enquiry">Schedule a private tour <span class="btn__arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9 9 3M4 3h5v5"/></svg></span></a>
+      <a class="btn btn--light" href="/contact/#enquiry">Schedule a private tour <span class="btn__arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9 9 3M4 3h5v5"/></svg></span></a>
     </div>
 
     <div class="footer__grid">
       <div class="footer__brand">
-        <a href="index.html"><img src="assets/img/hQIUEIkw8RmYHV5BHga6FvQj94.webp" alt="Sandhatri Group" loading="lazy" width="1536" height="1024"></a>
+        <a href="/"><img src="/assets/img/hQIUEIkw8RmYHV5BHga6FvQj94.webp" alt="Sandhatri Group" loading="lazy" width="1536" height="1024"></a>
         <p>Haailand Road, Chinakakani,<br>Mangalagiri, Andhra Pradesh</p>
       </div>
       <div>
         <h4>Explore</h4>
-        <a href="index.html">Home</a>
-        <a href="about.html">About Us</a>
-        <a href="amenities.html">Amenities</a>
-        <a href="interior.html">Model Flat</a>
-        <a href="gallery/gallery.html">Gallery</a>
-        <a href="contact.html">Contact Us</a>
+        <a href="/">Home</a>
+        <a href="/about/">About Us</a>
+        <a href="/amenities/">Amenities</a>
+        <a href="/interior/">Model Flat</a>
+        <a href="/gallery/">Gallery</a>
+        <a href="/contact/">Contact Us</a>
       </div>
       <div>
         <h4>Follow</h4>
@@ -312,13 +358,13 @@
 
     <div class="footer__bottom">
       <p>© 2026 Sandhatri Group. All rights reserved. · RERA 310726154037</p>
-      <a class="built-by" href="https://www.thinklabdigitalsolutions.com/" target="_blank" rel="noopener">Built by <img src="assets/img/JxH3pVjefhLbbKsNspaJrfKxhc.webp" alt="Thinklab Digital Solutions" loading="lazy" width="40" height="40"></a>
-      <a class="to-top" href="#main">Back to top ↑</a>
+      <a class="built-by" href="https://www.thinklabdigitalsolutions.com/" target="_blank" rel="noopener">Built by <img src="/assets/img/JxH3pVjefhLbbKsNspaJrfKxhc.webp" alt="Thinklab Digital Solutions" loading="lazy" width="40" height="40"></a>
+      <a class="to-top" href="#top">Back to top ↑</a>
     </div>
   </div>
 </footer>
-<script src="assets/js/main.js?v=20261130124150" defer></script>
-<script src="assets/js/motion.js?v=20261130124150" defer></script>
+<script src="/assets/js/main.js?v=20261130170756" defer></script>
+<script src="/assets/js/motion.js?v=20261130170756" defer></script>
 </body>
 </html>
 

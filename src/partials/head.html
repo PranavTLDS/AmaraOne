@@ -15,6 +15,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css?v={{v}}">
+  <script>
+    (() => {
+      try {
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches || location.hash) return;
+        const nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+        if (!sessionStorage.getItem("amara_entered") || (nav && nav.type === "reload")) {
+          document.documentElement.classList.add("is-loading");
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body class="page-{{page}}">
+<!-- @include loader -->
+<script src="assets/js/loader-paths.js?v={{v}}"></script>
+<script src="assets/js/loader.js?v={{v}}"></script>
 <a class="skip" href="#main">Skip to content</a>
