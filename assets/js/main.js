@@ -192,7 +192,7 @@ document.querySelectorAll("[data-swipe]").forEach((track) => {
     if (ui) return;
     ui = document.createElement("div");
     ui.className = "swipe-ui"; ui.setAttribute("aria-hidden", "true");
-    ui.innerHTML = '<span class="swipe-ui__count"></span><span class="swipe-ui__bar"><i></i></span><span class="swipe-ui__hint">Swipe</span>';
+    ui.innerHTML = '<span class="swipe-ui__bar"><i></i></span><span class="swipe-ui__hint">Swipe</span>';
     track.after(ui);
   };
   const update = () => {
@@ -212,7 +212,6 @@ document.querySelectorAll("[data-swipe]").forEach((track) => {
       if (!reduceMotion) { c.style.setProperty("--ss", (1 - k * 0.07).toFixed(3)); c.style.setProperty("--so", (1 - k * 0.4).toFixed(3)); }
     });
     if (frac > 0.98) idx = kids.length - 1;
-    ui.querySelector(".swipe-ui__count").textContent = `${String(idx + 1).padStart(2, "0")} / ${String(kids.length).padStart(2, "0")}`;
     ui.querySelector(".swipe-ui__hint")?.toggleAttribute("hidden", track.scrollLeft > 20);
     if (track._idx !== idx) { track._idx = idx; track.dispatchEvent(new CustomEvent("swipe:change", { detail: idx })); }
   };

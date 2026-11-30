@@ -7,8 +7,8 @@ Every push to `main` deploys automatically (`.github/workflows/deploy.yml`).
 
 | URL | File | What it is |
 | --- | --- | --- |
-| `/`, `/about`, `/amenities`, `/contact` | `index.html`, `about.html`, … | **Hand-built** from `src/` by `python3 build.py` (styles `assets/css/style.css`, scripts `assets/js/main.js`). Home also uses `assets/js/map.js` (satellite location map) and `assets/js/process.js` ("Our Process" timeline with the car). |
-| `/interior` (Model Flat) | `interior.html` | **Framer export** (see below). `build.py` never overwrites it. |
+| `/`, `/about`, `/amenities`, `/contact` | `index.html`, `about.html`, … | **Hand-built** from `src/` by `python3 build.py` (styles `assets/css/style.css`, scripts `assets/js/main.js`). About and Amenities share `assets/js/motion.js` (scroll animations, pinned/horizontal sections). Home also uses `assets/js/map.js` (satellite location map) and `assets/js/process.js` ("Our Process" timeline with the car). |
+| `/interior` (Model Flat) | `interior.html` | **Framer export** (see below). `build.py` never overwrites it. It also loads `assets/js/interior-3d.js` + `assets/css/interior-3d.css`: a depth layer that tilts each photo in 3D (scroll + pointer) without changing any Framer component. |
 | `/gallery/gallery` | `gallery/gallery.html` (`gallery/index.html` is an identical copy for `/gallery/`) | Hand-built page with inline styles; uses `assets/js/gallery.js` (the original reveal script). |
 | `/gallery` | `gallery.html` | Redirects to `/gallery/gallery`. |
 | any unknown URL | `404.html` | Not-found page. |
