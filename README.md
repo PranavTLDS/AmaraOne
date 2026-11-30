@@ -7,10 +7,15 @@ Every push to `main` deploys automatically (`.github/workflows/deploy.yml`).
 
 | URL | File | What it is |
 | --- | --- | --- |
-| `/`, `/about`, `/amenities`, `/interior`, `/contact` | `index.html`, `about.html`, … | **Framer exports.** They load their scripts, images and videos from `framerusercontent.com`, and the enquiry form submits through Framer. |
-| `/gallery/gallery` | `gallery/gallery.html` (`gallery/index.html` is an identical copy for `/gallery/`) | Hand-built page. Uses `assets/img/` and `assets/js/main.js`. |
+| `/`, `/about`, `/amenities`, `/contact` | `index.html`, `about.html`, … | **Hand-built** from `src/` by `python3 build.py` (styles `assets/css/style.css`, scripts `assets/js/main.js`). Home also uses `assets/js/map.js` (satellite location map) and `assets/js/process.js` ("Our Process" timeline with the car). |
+| `/interior` (Model Flat) | `interior.html` | **Framer export** (see below). `build.py` never overwrites it. |
+| `/gallery/gallery` | `gallery/gallery.html` (`gallery/index.html` is an identical copy for `/gallery/`) | Hand-built page with inline styles; uses `assets/js/gallery.js` (the original reveal script). |
 | `/gallery` | `gallery.html` | Redirects to `/gallery/gallery`. |
 | any unknown URL | `404.html` | Not-found page. |
+
+Fonts: Poppins (body) and DM Serif Display (headings) only.
+
+**One header and footer everywhere.** Home, About, Amenities and Contact get them from `src/partials/header.html` / `footer.html`. Model Flat and Gallery load `assets/js/shell.js`, which mounts the same header and footer (in a shadow root, so page styles can't alter them) and hides the page's own. `assets/css/shell.css` and `assets/js/shell-markup.js` are **generated** by `python3 build.py` from those partials and `style.css` — edit the partials / `style.css`, then rebuild; never edit the generated files. If Model Flat is re-exported from Framer, re-add its two `<script src="/assets/js/shell…">` tags in `<head>`.
 
 ### Editing the Framer pages
 Framer re-renders these pages in the browser from its hosted bundle, so **text edited directly in the HTML is overwritten** as soon as the page loads. Attributes (links, `alt`, `<title>`/meta tags) do stick.
@@ -22,16 +27,21 @@ Each Framer page has three custom additions in `<head>` that must be kept if the
 1. `<script data-gallery-nav>` stops Framer's router from intercepting links to `gallery/gallery.html`.
 2. `<script src="/assets/js/framer-fixes.js">`.
 3. `<link rel="stylesheet" href="/assets/css/mobile.css">` (just before `</head>`): phone-layout fixes and navbar centring. Its selectors use the Framer class names of the current export, so re-check them after a re-export.
-4. Home page only: `<script src="/assets/js/process-car.js" defer>`, "Our Process" timeline drawn as a road that fills smoothly on scroll (replaces Framer's line) with a car driving along it, on phone, tablet and desktop.
 
 The Framer site (`15Ou9E49sTIfepKAj8CJf6`) must stay published: if it is deleted, these pages lose their scripts, images and form handling.
 
 ### `src/` and `build.py`
-`src/` is an earlier hand-coded rebuild of the whole site (with `assets/css/style.css`). It is **not** what is live. `python3 build.py` only rebuilds `gallery.html` and skips the Framer pages; `--force` would replace the live pages with the `src/` versions.
+`src/pages/` + `src/partials/` are the source for Home, About, Amenities and Contact. Edit there, then run `python3 build.py`. It skips any page whose current output is a Framer export (Model Flat); `--force` would replace it with `src/pages/interior.html`.
 
 ## Preview locally
 
-The Framer pages link to extension-less URLs (`./about`), so use Wrangler to get the same routing as production:
+The pages link to extension-less URLs (`./about`, `/gallery/gallery`), which plain `python3 -m http.server` can't resolve (you get "File not found"). Use the bundled server, which mimics production routing:
+
+```bash
+python3 serve.py 8090
+```
+
+or Wrangler for the exact production setup:
 
 ```bash
 npx wrangler@4 dev

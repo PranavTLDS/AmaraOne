@@ -1,7 +1,6 @@
-<span id="top"></span>
-<header class="header">
-  <div class="header__bar">
-    <a class="header__logo" href="index.html" aria-label="Sandhatri Group — Home"><img src="assets/img/6YqLCM4ZDtb1rXCGKeIhmkNrek.webp" alt="Sandhatri Group"></a>
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a class="brand" href="index.html" aria-label="Sandhatri Group — Home"><img src="assets/img/6YqLCM4ZDtb1rXCGKeIhmkNrek.webp" alt="Sandhatri Group" width="1648" height="833"></a>
     <nav class="nav" aria-label="Main">
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
@@ -10,16 +9,26 @@
       <a href="gallery/gallery.html">Gallery</a>
       <a href="contact.html">Contact</a>
     </nav>
-    <a class="btn btn--glass" href="contact.html">Book a Visit <span class="arrow"><!-- @include arrow --></span></a>
-    <button class="menu-toggle" aria-label="Open menu"><span></span><span></span></button>
-  </div>
-  <div class="mobile-menu">
-    <a href="index.html">Home</a>
-    <a href="about.html">About</a>
-    <a href="amenities.html">Amenities</a>
-    <a href="interior.html">Model Flat</a>
-    <a href="gallery/gallery.html">Gallery</a>
-    <a href="contact.html">Contact</a>
-    <a class="btn btn--glass" href="contact.html">Book a Visit <span class="arrow"><!-- @include arrow --></span></a>
+    <div class="site-header__cta">
+      <a class="phone-link" href="tel:+919676801658"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>+91 96768 01658</span></a>
+      <a class="btn btn--sm" href="contact.html#enquiry">Book a Visit <span class="btn__arrow"><!-- @include arrow --></span></a>
+    </div>
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
   </div>
 </header>
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+  <div class="mobile-menu__bg"></div>
+  <nav class="mobile-menu__nav" aria-label="Mobile">
+    <a href="index.html"><small>01</small>Home</a>
+    <a href="about.html"><small>02</small>About</a>
+    <a href="amenities.html"><small>03</small>Amenities</a>
+    <a href="interior.html"><small>04</small>Model Flat</a>
+    <a href="gallery/gallery.html"><small>05</small>Gallery</a>
+    <a href="contact.html"><small>06</small>Contact</a>
+  </nav>
+  <div class="mobile-menu__foot">
+    <a href="tel:+919676801658">+91 96768 01658</a>
+    <a href="mailto:sandhatrijv@gmail.com">sandhatrijv@gmail.com</a>
+    <a class="btn btn--light" href="contact.html#enquiry">Book a private visit <span class="btn__arrow"><!-- @include arrow --></span></a>
+  </div>
+</div>

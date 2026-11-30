@@ -3,71 +3,78 @@
 <!-- @include head -->
 <!-- @include header -->
 
-<main>
-  <section class="page-hero">
-    <div class="container split">
-      <div class="reveal">
-        <p class="eyebrow">Amenities</p>
-        <h1 class="h1">The Clubhouse Collection</h1>
-        <p class="lead">A 30,000 sq. ft. lifestyle floor designed around movement, celebration, wellness, and the quiet pleasure of time well spent.</p>
-        <a class="btn" href="contact.html">Schedule a private tour <span class="arrow"><!-- @include arrow --></span></a>
-      </div>
-      <div class="collage reveal reveal-d1">
-        <div class="collage__col"><div class="track">
-          <img src="assets/img/Zc6zzTzFKV5NevwD034hVF6aV04.webp" alt="" loading="lazy">
-          <img src="assets/img/3L3BqymZIcAoZMo4IY4FSTEyJs.webp" alt="" loading="lazy">
-        </div></div>
-        <div class="collage__col"><div class="track">
-          <img src="assets/img/IrXfBlxrKMMZyPuP0QRfq8Jdc6M.webp" alt="" loading="lazy">
-          <img src="assets/img/5rYl1OlZvi5JbXY3yMfekEVxk.webp" alt="" loading="lazy">
-        </div></div>
-        <div class="collage__col"><div class="track">
-          <img src="assets/img/omLBg8znKX389SiXenJ2WGKvd8.webp" alt="" loading="lazy">
-          <img src="assets/img/Njw7YwdrRe0r53BFr9ftvbrLfvE.webp" alt="" loading="lazy">
-        </div></div>
-      </div>
+<main id="main">
+  <section class="hero hero--page">
+    <div class="hero__media"><img src="assets/img/3mz42IGBiF6GQTm3tJofMuFno4.webp" alt="" width="2048" height="1152"></div>
+    <div class="container hero__content">
+      <nav class="crumbs" data-hero-in aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Amenities</span></nav>
+      <p class="eyebrow eyebrow--light" data-hero-in>30,000 sq.ft · One elevated floor</p>
+      <h1 class="display-1" data-hero-in>The Clubhouse <em>Collection.</em></h1>
+      <p class="hero__lead" data-hero-in>A lifestyle floor designed around movement, celebration, wellness and the quiet pleasure of time well spent.</p>
+      <div class="hero__actions" data-hero-in><a class="btn btn--light" href="contact.html#enquiry">Schedule a private tour <span class="btn__arrow"><!-- @include arrow --></span></a></div>
     </div>
   </section>
 
-  <!-- Everyday leisure -->
-  <section class="section" style="background:var(--peach)">
+  <section class="section" style="background:var(--ivory-2)">
     <div class="container">
-      <div class="gallery-sec__head reveal">
+      <div class="sec-head" data-reveal>
         <div>
           <p class="eyebrow">The Clubhouse</p>
-          <h2 class="h2" style="color:var(--brown);margin-top:12px">Spaces for Everyday Leisure</h2>
+          <h2 class="display-2">Spaces for <em>everyday leisure.</em></h2>
         </div>
-        <a class="btn" href="contact.html">Schedule a private tour <span class="arrow"><!-- @include arrow --></span></a>
+        <p class="lead">Every zone flows around a landscaped central courtyard — so recreation, gatherings and rest are always a few steps apart.</p>
       </div>
-      <div class="amenity-grid">
-        <article class="amenity-card reveal"><img src="assets/img/IrXfBlxrKMMZyPuP0QRfq8Jdc6M.webp" alt="Clubhouse" loading="lazy"></article>
-        <article class="amenity-card reveal reveal-d1"><img src="assets/img/omLBg8znKX389SiXenJ2WGKvd8.webp" alt="Indoor games lounge" loading="lazy"><div class="amenity-card__info"><div><h3>Indoor Games &amp; Lounge</h3><p>A relaxed social zone for billiards, conversations, and unhurried time.</p></div></div></article>
-        <article class="amenity-card reveal reveal-d2"><img src="assets/img/3L3BqymZIcAoZMo4IY4FSTEyJs.webp" alt="Clubhouse space" loading="lazy"></article>
-        <article class="amenity-card reveal"><img src="assets/img/MDd8eJYFBxYYhBw1ggVJdYkw2s.webp" alt="Clubhouse space" loading="lazy"></article>
-        <article class="amenity-card reveal reveal-d1"><img src="assets/img/Zc6zzTzFKV5NevwD034hVF6aV04.webp" alt="Banquet hall" loading="lazy"><div class="amenity-card__info"><div><h3>Banquet Hall &amp; Auditorium</h3><p>A generous venue for celebrations, private events, and community gatherings.</p></div></div></article>
-        <article class="amenity-card reveal reveal-d2"><img src="assets/img/OzHhKvMP2rT5B9ajSvcZMm7KuDI.webp" alt="Landscaped courtyard" loading="lazy"><div class="amenity-card__info"><div><h3>Landscaped Courtyard</h3><p>The green heart of the club house, connecting every lifestyle zone.</p></div></div></article>
-        <article class="amenity-card reveal"><img src="assets/img/Njw7YwdrRe0r53BFr9ftvbrLfvE.webp" alt="AMARA ONE" loading="lazy"></article>
-        <article class="amenity-card reveal reveal-d1"><img src="assets/img/SPJkO78t1ORdhvQVMwjql5dexIQ.webp" alt="Clubhouse space" loading="lazy"></article>
-        <article class="amenity-card reveal reveal-d2"><img src="assets/img/3mz42IGBiF6GQTm3tJofMuFno4.webp" alt="Swimming pool" loading="lazy"><div class="amenity-card__info"><div><h3>Premium Swimming Pool</h3><p>A serene waterside retreat for leisure, recovery, and everyday escape.</p></div></div></article>
+      <div class="am-list" data-stagger data-swipe>
+        <article class="am-card"><div class="frame"><img src="assets/img/3mz42IGBiF6GQTm3tJofMuFno4.webp" alt="Swimming pool" loading="lazy" width="2048" height="1152"></div><span class="n">01 · WELLNESS</span><h3>Premium Swimming Pool</h3><p>A serene waterside retreat for leisure, recovery and everyday escape.</p></article>
+        <article class="am-card"><div class="frame"><img src="assets/img/WiPDHioNvHawxjmPGSjbak23VE.webp" alt="Gym" loading="lazy" width="2048" height="1152"></div><span class="n">02 · FITNESS</span><h3>State-of-the-Art Gym</h3><p>A fully equipped fitness space for focused, comprehensive workouts.</p></article>
+        <article class="am-card"><div class="frame"><img src="assets/img/Zc6zzTzFKV5NevwD034hVF6aV04.webp" alt="Banquet hall" loading="lazy" width="2048" height="1152"></div><span class="n">03 · CELEBRATION</span><h3>Banquet Hall &amp; Auditorium</h3><p>A generous venue for celebrations, private events and community gatherings.</p></article>
+        <article class="am-card"><div class="frame"><img src="assets/img/omLBg8znKX389SiXenJ2WGKvd8.webp" alt="Indoor games lounge" loading="lazy" width="2048" height="1152"></div><span class="n">04 · SOCIAL</span><h3>Indoor Games &amp; Lounge</h3><p>A relaxed social zone for billiards, conversations and unhurried time.</p></article>
+        <article class="am-card"><div class="frame"><img src="assets/img/OzHhKvMP2rT5B9ajSvcZMm7KuDI.webp" alt="Landscaped courtyard" loading="lazy" width="2048" height="1152"></div><span class="n">05 · NATURE</span><h3>Landscaped Courtyard</h3><p>The green heart of the clubhouse, connecting every lifestyle zone.</p></article>
+        <article class="am-card"><div class="frame"><img src="assets/img/HV1tVME2Tku7dIccqsJnAWcAvA4.webp" alt="Entrance lounge" loading="lazy" width="2048" height="1152"></div><span class="n">06 · ARRIVAL</span><h3>Grand Entrance Lounge</h3><p>A centrally placed reception experience that sets the tone on arrival.</p></article>
+        <article class="am-card"><div class="frame"><img src="assets/img/IrXfBlxrKMMZyPuP0QRfq8Jdc6M.webp" alt="Clubhouse" loading="lazy" width="2048" height="1152"></div><span class="n">07 · CLUBHOUSE</span><h3>Clubhouse Lounge</h3><p>Warm, layered spaces for conversation and quiet afternoons.</p></article>
+        <article class="am-card"><div class="frame"><img src="assets/img/3L3BqymZIcAoZMo4IY4FSTEyJs.webp" alt="Clubhouse space" loading="lazy" width="2048" height="1152"></div><span class="n">08 · LEISURE</span><h3>Leisure Deck</h3><p>Open, light-filled zones designed for slow, restorative time.</p></article>
+        <article class="am-card"><div class="frame"><img src="assets/img/SPJkO78t1ORdhvQVMwjql5dexIQ.webp" alt="Clubhouse space" loading="lazy" width="2048" height="1152"></div><span class="n">09 · GATHERING</span><h3>Multipurpose Hall</h3><p>A flexible space for classes, meetings and family occasions.</p></article>
       </div>
     </div>
   </section>
 
-  <!-- Image marquee -->
-  <section class="section" style="background:var(--cream-2);padding:80px 0">
-    <div class="marquee img-marquee">
-      <div class="marquee__track">
-        <img src="assets/img/3L3BqymZIcAoZMo4IY4FSTEyJs.webp" alt="" loading="lazy">
-        <img src="assets/img/3mz42IGBiF6GQTm3tJofMuFno4.webp" alt="" loading="lazy">
-        <img src="assets/img/Rq0duk8GtelTxpZDLDYypzfw.webp" alt="" loading="lazy">
-        <img src="assets/img/Njw7YwdrRe0r53BFr9ftvbrLfvE.webp" alt="" loading="lazy">
-        <img src="assets/img/SPJkO78t1ORdhvQVMwjql5dexIQ.webp" alt="" loading="lazy">
-        <img src="assets/img/prMjaVCk2BaXycMziLij1QbNcA.webp" alt="" loading="lazy">
-        <img src="assets/img/zqQUuxwdpsJKKF0iygu9JQ9iJts.webp" alt="" loading="lazy">
-        <img src="assets/img/05OBat97N4MAKH58s1AnGRmuisg.webp" alt="" loading="lazy">
-        <img src="assets/img/IrXfBlxrKMMZyPuP0QRfq8Jdc6M.webp" alt="" loading="lazy">
-        <img src="assets/img/omLBg8znKX389SiXenJ2WGKvd8.webp" alt="" loading="lazy">
+  <section class="section" style="background:var(--ivory)">
+    <div class="container">
+      <div class="center" data-reveal>
+        <p class="eyebrow">Everything, on one floor</p>
+        <h2 class="display-2">Sixteen ways to <em>spend your time.</em></h2>
       </div>
+      <ul class="icon-grid" data-stagger>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg><strong>Guest Rooms</strong></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg><strong>Spa Room</strong></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg><strong>Medical Room</strong></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 12V9a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3M3 12h18v5H3zM5 17v2M19 17v2"/></svg><strong>Leisure Space</strong></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="7" width="18" height="11" rx="3"/><path d="M8 11v3M6.5 12.5h3M15 12h.01M17 14h.01"/></svg><strong>Gaming Room</strong></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="5" r="2"/><path d="M12 7v6M6 10l6 3 6-3M8 20l4-7 4 7"/></svg><strong>Yoga Hall</strong></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg><strong>Kids Play Area</strong></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 10v4M6 8v8M18 8v8M21 10v4M6 12h12"/></svg><strong>Gym</strong></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="m10 9 5 2-5 2zM8 21h8"/></svg><strong>Mini Theatre</strong></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="4" y="5" width="16" height="10" rx="1"/><path d="M2 19h20"/></svg><strong>Co-Working Space</strong></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 16c2.5 0 2.5-1.5 5-1.5S9.5 16 12 16s2.5-1.5 5-1.5 2.5 1.5 5 1.5M2 20c2.5 0 2.5-1.5 5-1.5S9.5 20 12 20s2.5-1.5 5-1.5 2.5 1.5 5 1.5M8 13V5a2 2 0 0 1 4 0"/></svg><strong>Swimming Pool</strong></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 20V9l9-5 9 5v11M3 20h18M8 20v-6h8v6"/></svg><strong>Multipurpose Hall</strong></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><strong>24/7 Security</strong></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M6 3h12l-6 8zM12 11v8M8 21h8"/></svg><strong>Private Bar</strong></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 2-3 5s1 4 3 4v9"/></svg><strong>Dining Area</strong></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-4l-3-3-3 3H5a2 2 0 0 1-2-2z"/></svg><strong>VR Room</strong></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="lifestyle" style="background:var(--ivory-2)" aria-label="Clubhouse images">
+    <div class="marquee img-marquee" data-marquee>
+      <ul class="marquee__track">
+        <li><img src="assets/img/Rq0duk8GtelTxpZDLDYypzfw.webp" alt="" loading="lazy" width="2048" height="1152"></li>
+        <li><img src="assets/img/Njw7YwdrRe0r53BFr9ftvbrLfvE.webp" alt="" loading="lazy" width="2048" height="1152"></li>
+        <li><img src="assets/img/prMjaVCk2BaXycMziLij1QbNcA.webp" alt="" loading="lazy" width="2048" height="1152"></li>
+        <li><img src="assets/img/zqQUuxwdpsJKKF0iygu9JQ9iJts.webp" alt="" loading="lazy" width="2048" height="1152"></li>
+        <li><img src="assets/img/05OBat97N4MAKH58s1AnGRmuisg.webp" alt="" loading="lazy" width="2048" height="1152"></li>
+        <li><img src="assets/img/MDd8eJYFBxYYhBw1ggVJdYkw2s.webp" alt="" loading="lazy" width="2048" height="1152"></li>
+      </ul>
     </div>
   </section>
 

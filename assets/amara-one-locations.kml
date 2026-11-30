@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2">
+<Document>
+<name>AMARA ONE — Location Advantage</name>
+<description>AMARA ONE by Sandhatri Group, Haailand Road, Chinakakani, Mangalagiri, Andhra Pradesh. Nearby destinations with approximate travel times. Points marked (approx.) are approximate positions.</description>
+<LookAt><longitude>80.5495</longitude><latitude>16.4049</latitude><altitude>0</altitude><heading>-20</heading><tilt>62</tilt><range>2600</range><altitudeMode>relativeToGround</altitudeMode></LookAt>
+<Style id="home"><IconStyle><color>ff96c8e3</color><scale>1.6</scale><Icon><href>http://maps.google.com/mapfiles/kml/paddle/ylw-stars.png</href></Icon></IconStyle><LabelStyle><color>ff96c8e3</color><scale>1.3</scale></LabelStyle></Style>
+<Style id="tower"><LineStyle><color>ff6ba0c2</color><width>2</width></LineStyle><PolyStyle><color>dd85bbd9</color></PolyStyle></Style>
+<Style id="pin-connect"><IconStyle><color>ff6fb6e4</color><scale>1.15</scale><Icon><href>http://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle><LabelStyle><scale>0.95</scale></LabelStyle></Style>
+<Style id="route-connect"><LineStyle><color>ff6fb6e4</color><width>3</width></LineStyle></Style>
+<Style id="pin-health"><IconStyle><color>ff7a7ae0</color><scale>1.15</scale><Icon><href>http://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle><LabelStyle><scale>0.95</scale></LabelStyle></Style>
+<Style id="route-health"><LineStyle><color>ff7a7ae0</color><width>3</width></LineStyle></Style>
+<Style id="pin-gov"><IconStyle><color>ffe0b070</color><scale>1.15</scale><Icon><href>http://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle><LabelStyle><scale>0.95</scale></LabelStyle></Style>
+<Style id="route-gov"><LineStyle><color>ffe0b070</color><width>3</width></LineStyle></Style>
+<Style id="pin-cafe"><IconStyle><color>ff5aa0d8</color><scale>1.15</scale><Icon><href>http://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle><LabelStyle><scale>0.95</scale></LabelStyle></Style>
+<Style id="route-cafe"><LineStyle><color>ff5aa0d8</color><width>3</width></LineStyle></Style>
+<Style id="pin-fun"><IconStyle><color>ff7ad08a</color><scale>1.15</scale><Icon><href>http://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle><LabelStyle><scale>0.95</scale></LabelStyle></Style>
+<Style id="route-fun"><LineStyle><color>ff7ad08a</color><width>3</width></LineStyle></Style>
+<Style id="pin-shop"><IconStyle><color>ffd07ac8</color><scale>1.15</scale><Icon><href>http://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle><LabelStyle><scale>0.95</scale></LabelStyle></Style>
+<Style id="route-shop"><LineStyle><color>ffd07ac8</color><width>3</width></LineStyle></Style>
+<Placemark><name>AMARA ONE</name><styleUrl>#home</styleUrl><description>Sandhatri Group · Haailand Road, Chinakakani, Mangalagiri. https://maps.app.goo.gl/vZHztfCYB1mAu66L8</description><Point><coordinates>80.5495044,16.4049069,0</coordinates></Point></Placemark>
+<Placemark><name>AMARA ONE — tower massing (illustrative)</name><styleUrl>#tower</styleUrl><Polygon><extrude>1</extrude><altitudeMode>relativeToGround</altitudeMode><outerBoundaryIs><LinearRing><coordinates>80.5491476,16.4046596,92 80.5499367,16.4049476,92 80.5498612,16.4051542,92 80.5490721,16.4048662,92 80.5491476,16.4046596,92</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Folder><name>Connectivity</name>
+<Placemark><name>1. NH16 · Vijayawada–Guntur Highway</name><description>1 min from AMARA ONE · 0.5 km</description><styleUrl>#pin-connect</styleUrl><Point><coordinates>80.5532,16.4083,0</coordinates></Point></Placemark>
+<Placemark><name>Route to NH16 · Vijayawada–Guntur Highway</name><styleUrl>#route-connect</styleUrl><LineString><tessellate>1</tessellate><coordinates>80.5495044,16.4049069,0 80.5532,16.4083,0</coordinates></LineString></Placemark>
+<Placemark><name>2. Mangalagiri Railway Station</name><description>10 mins from AMARA ONE · 4.0 km</description><styleUrl>#pin-connect</styleUrl><Point><coordinates>80.5646446,16.4376562,0</coordinates></Point></Placemark>
+<Placemark><name>Route to Mangalagiri Railway Station</name><styleUrl>#route-connect</styleUrl><LineString><tessellate>1</tessellate><coordinates>80.5495044,16.4049069,0 80.5646446,16.4376562,0</coordinates></LineString></Placemark>
+<Placemark><name>3. Vijayawada City Centre</name><description>20 mins from AMARA ONE · 15.1 km · Benz Circle</description><styleUrl>#pin-connect</styleUrl><Point><coordinates>80.6526978,16.4984418,0</coordinates></Point></Placemark>
+<Placemark><name>Route to Vijayawada City Centre</name><styleUrl>#route-connect</styleUrl><LineString><tessellate>1</tessellate><coordinates>80.5495044,16.4049069,0 80.6526978,16.4984418,0</coordinates></LineString></Placemark>
+<Placemark><name>4. Vijayawada International Airport</name><description>35 mins from AMARA ONE · 29.8 km · Gannavaram</description><styleUrl>#pin-connect</styleUrl><Point><coordinates>80.7968,16.5304,0</coordinates></Point></Placemark>
+<Placemark><name>Route to Vijayawada International Airport</name><styleUrl>#route-connect</styleUrl><LineString><tessellate>1</tessellate><coordinates>80.5495044,16.4049069,0 80.7968,16.5304,0</coordinates></LineString></Placemark>
+</Folder>
+<Folder><name>Healthcare</name>
+<Placemark><name>1. NRI General Hospital</name><description>2 mins from AMARA ONE · 1.4 km</description><styleUrl>#pin-health</styleUrl><Point><coordinates>80.5573958,16.415035,0</coordinates></Point></Placemark>
+<Placemark><name>Route to NRI General Hospital</name><styleUrl>#route-health</styleUrl><LineString><tessellate>1</tessellate><coordinates>80.5495044,16.4049069,0 80.5573958,16.415035,0</coordinates></LineString></Placemark>
+<Placemark><name>2. NRI Medical College (approx.)</name><description>2 mins from AMARA ONE · 1.6 km</description><styleUrl>#pin-health</styleUrl><Point><coordinates>80.5588,16.4167,0</coordinates></Point></Placemark>
+<Placemark><name>Route to NRI Medical College</name><styleUrl>#route-health</styleUrl><LineString><tessellate>1</tessellate><coordinates>80.5495044,16.4049069,0 80.5588,16.4167,0</coordinates></LineString></Placemark>
+</Folder>
+<Folder><name>Government</name>
+<Placemark><name>1. Amaravati Capital Region (approx.)</name><description>15 mins from AMARA ONE · 10.8 km</description><styleUrl>#pin-gov</styleUrl><Point><coordinates>80.5225,16.4985,0</coordinates></Point></Placemark>
+<Placemark><name>Route to Amaravati Capital Region</name><styleUrl>#route-gov</styleUrl><LineString><tessellate>1</tessellate><coordinates>80.5495044,16.4049069,0 80.5225,16.4985,0</coordinates></LineString></Placemark>
+<Placemark><name>2. AP Secretariat &amp; Government Offices</name><description>15–20 mins from AMARA ONE · 12.7 km · Velagapudi</description><styleUrl>#pin-gov</styleUrl><Point><coordinates>80.5142766,16.513824,0</coordinates></Point></Placemark>
+<Placemark><name>Route to AP Secretariat &amp; Government Offices</name><styleUrl>#route-gov</styleUrl><LineString><tessellate>1</tessellate><coordinates>80.5495044,16.4049069,0 80.5142766,16.513824,0</coordinates></LineString></Placemark>
+</Folder>
+<Folder><name>Cafés &amp; Dining</name>
+<Placemark><name>1. Hust &amp; Trees Restaurant and Café (approx.)</name><description>2 mins from AMARA ONE · 0.9 km</description><styleUrl>#pin-cafe</styleUrl><Point><coordinates>80.5552,16.4108,0</coordinates></Point></Placemark>
+<Placemark><name>Route to Hust &amp; Trees Restaurant and Café</name><styleUrl>#route-cafe</styleUrl><LineString><tessellate>1</tessellate><coordinates>80.5495044,16.4049069,0 80.5552,16.4108,0</coordinates></LineString></Placemark>
+<Placemark><name>2. meAme Café (approx.)</name><description>3 mins from AMARA ONE · 1.5 km</description><styleUrl>#pin-cafe</styleUrl><Point><coordinates>80.5601,16.4139,0</coordinates></Point></Placemark>
+<Placemark><name>Route to meAme Café</name><styleUrl>#route-cafe</styleUrl><LineString><tessellate>1</tessellate><coordinates>80.5495044,16.4049069,0 80.5601,16.4139,0</coordinates></LineString></Placemark>
+</Folder>
+<Folder><name>Entertainment</name>
+<Placemark><name>1. Haailand Theme Park &amp; Resort (approx.)</name><description>1 min from AMARA ONE · 0.4 km</description><styleUrl>#pin-fun</styleUrl><Point><coordinates>80.5521,16.4069,0</coordinates></Point></Placemark>
+<Placemark><name>Route to Haailand Theme Park &amp; Resort</name><styleUrl>#route-fun</styleUrl><LineString><tessellate>1</tessellate><coordinates>80.5495044,16.4049069,0 80.5521,16.4069,0</coordinates></LineString></Placemark>
+<Placemark><name>2. Amaravati Riverfront &amp; Krishna River</name><description>15–20 mins from AMARA ONE · 10.8 km</description><styleUrl>#pin-fun</styleUrl><Point><coordinates>80.5816953,16.4966702,0</coordinates></Point></Placemark>
+<Placemark><name>Route to Amaravati Riverfront &amp; Krishna River</name><styleUrl>#route-fun</styleUrl><LineString><tessellate>1</tessellate><coordinates>80.5495044,16.4049069,0 80.5816953,16.4966702,0</coordinates></LineString></Placemark>
+</Folder>
+<Folder><name>Shopping</name>
+<Placemark><name>1. Mangalagiri Shopping &amp; Commercial Hub</name><description>10 mins from AMARA ONE · 3.6 km</description><styleUrl>#pin-shop</styleUrl><Point><coordinates>80.5688069,16.4318209,0</coordinates></Point></Placemark>
+<Placemark><name>Route to Mangalagiri Shopping &amp; Commercial Hub</name><styleUrl>#route-shop</styleUrl><LineString><tessellate>1</tessellate><coordinates>80.5495044,16.4049069,0 80.5688069,16.4318209,0</coordinates></LineString></Placemark>
+<Placemark><name>2. Global Emperor Mall (approx.)</name><description>10 mins from AMARA ONE · 2.8 km</description><styleUrl>#pin-shop</styleUrl><Point><coordinates>80.5635,16.4262,0</coordinates></Point></Placemark>
+<Placemark><name>Route to Global Emperor Mall</name><styleUrl>#route-shop</styleUrl><LineString><tessellate>1</tessellate><coordinates>80.5495044,16.4049069,0 80.5635,16.4262,0</coordinates></LineString></Placemark>
+</Folder>
+</Document>
+</kml>
