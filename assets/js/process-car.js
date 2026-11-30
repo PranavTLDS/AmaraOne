@@ -1,25 +1,34 @@
-/* "Our Process" timeline (home page): smooth, even gold progress line with a small car driving along it.
+/* "Our Process" timeline (home page): the progress line is drawn as a road, with a car driving along it.
 
    Framer's own timeline component fills each step in a short burst of scrolling and then pauses, so the
    line moved unevenly. This script hides Framer's gold fills and draws its own: one continuous SVG path
    that follows the beige track (straight on phone, zig-zag with rounded corners on tablet/desktop).
    Progress is a single value mapped linearly to scroll position, so every part of the line advances at
    the same speed, and it is eased slightly for a gliding feel. The car rides the tip of the line and turns
-   smoothly through the corners. */
+   smoothly through the corners.
+   Look: the whole route is a light sand-coloured road with faint centre dashes ("road ahead"); the part
+   already travelled is dark asphalt with gold edge lines and cream centre dashes. Framer's thin beige
+   track is hidden; its geometry is still used to place the road. */
 (function () {
   "use strict";
   var GOLD = "rgb(184, 149, 106)";
   var TRACK = "rgb(232, 224, 212)";
-  var STROKE = 10;          // line thickness (matches Framer's track)
+  var ROAD = 34;            // road width (narrower on small phones, see build())
+  var DASH = "12 12";       // centre-line markings
+  var COLORS = {
+    aheadRoad: "#ebe4d8", aheadDash: "#ffffff",
+    edge: GOLD, asphalt: "#2f2924", dash: "#f3e2bd"
+  };
   var CORNER = 45;          // centre-line radius of Framer's rounded corners (100px circle, 10px border)
   var ANCHOR = 0.6;         // the tip follows this point of the viewport height
   var EASE = 0.14;          // per-frame easing towards the target progress (1 = no easing)
-  var CAR_W = 30, CAR_H = 65;
+  var CAR_W = 30, CAR_H = 63;
   var SVGNS = "http://www.w3.org/2000/svg";
+  var uid = 0;
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // top-down car photo (assets/img/process-car.png, 120x260, bonnet pointing down = direction of travel)
-  var CAR_HTML = '<img src="/assets/img/process-car.png?v=2" width="' + CAR_W + '" height="' + CAR_H +
+  // top-down car photo (assets/img/process-car.png, 150x314, bonnet pointing down = direction of travel)
+  var CAR_HTML = '<img src="/assets/img/process-car.png?v=4" width="' + CAR_W + '" height="' + CAR_H +
     '" alt="" decoding="async" draggable="false" style="display:block;width:100%;height:100%">';
 
   var style = document.createElement("style");
@@ -109,16 +118,18 @@
     return d + " L" + z[0].toFixed(1) + " " + z[1].toFixed(1);
   }
 
-  // Hide Framer's own (uneven) gold fills and gold corner pieces; keep the round start/end dots.
-  function hideFramerGold(root) {
+  // Hide Framer's own track: the uneven gold fills, the thin beige line and their corner pieces.
+  // Framer's round start/end dots are replaced by markers sized to the road (see build()).
+  function hideFramerLine(root) {
     var els = root.querySelectorAll("div");
     for (var i = 0; i < els.length; i++) {
       var e = els[i];
       if (e.hasAttribute("data-amara-hide") || e.closest(".amara-process-car")) continue;
       var st = e.style;
-      if (st.backgroundColor === GOLD && st.borderRadius === "50%" && e.offsetWidth >= 24) continue; // dots
       var cs = getComputedStyle(e);
-      if (cs.backgroundColor === GOLD || (cs.borderTopStyle !== "none" && (cs.borderTopColor === GOLD || cs.borderRightColor === GOLD || cs.borderBottomColor === GOLD || cs.borderLeftColor === GOLD)))
+      var bc = cs.borderTopStyle !== "none" ? [cs.borderTopColor, cs.borderRightColor, cs.borderBottomColor, cs.borderLeftColor] : [];
+      if (cs.backgroundColor === GOLD || cs.backgroundColor === TRACK ||
+          bc.indexOf(GOLD) >= 0 || bc.indexOf(TRACK) >= 0)
         e.setAttribute("data-amara-hide", "");
     }
   }
@@ -126,16 +137,35 @@
   function build(t) {
     var pts = trackPoints(t.root);
     if (!pts || pts.length < 2) return false;
-    hideFramerGold(t.root);
-    t.path.setAttribute("d", pathData(pts));
-    t.len = t.path.getTotalLength();
-    t.path.style.strokeDasharray = t.len + " " + (t.len + 1);
-    var rr = t.root.getBoundingClientRect();
-    t.svg.setAttribute("width", Math.ceil(rr.width));
-    t.svg.setAttribute("height", Math.ceil(rr.height));
-    // on narrow phones the line sits close to the screen edge: shrink the car just enough to stay on screen
+    hideFramerLine(t.root);
+    var d = pathData(pts), rr = t.root.getBoundingClientRect();
+    // on narrow phones the line sits close to the screen edge: narrow the road and shrink the car to fit
     var lineX = rr.left + Math.min.apply(null, pts.map(function (q) { return q[0]; }));
-    t.scale = Math.max(0.6, Math.min(1, (lineX - 2) * 2 / CAR_W));
+    var road = Math.max(14, Math.min(ROAD, (lineX - 2) * 2));
+    t.scale = Math.max(0.6, Math.min(1, (road - 4) / CAR_W));
+    t.paths.forEach(function (el) { el.setAttribute("d", d); });
+    t.aheadRoad.setAttribute("stroke-width", road);
+    t.edge.setAttribute("stroke-width", road);
+    t.asphalt.setAttribute("stroke-width", road - 2 * Math.max(2, Math.round(road * 0.08)));
+    t.aheadDash.setAttribute("stroke-width", Math.max(1.5, road * 0.06));
+    t.dash.setAttribute("stroke-width", Math.max(1.5, road * 0.07));
+    t.reveal.setAttribute("stroke-width", road + 4);
+    t.len = t.reveal.getTotalLength();
+    t.path = t.reveal;
+    [0, t.len].forEach(function (at, i) {
+      var pt = t.reveal.getPointAtLength(at);
+      t.caps[i].forEach(function (c, j) {
+        c.setAttribute("cx", pt.x.toFixed(1));
+        c.setAttribute("cy", pt.y.toFixed(1));
+        c.setAttribute("r", j ? Math.max(3, road * 0.16) : road / 2 + 5);
+      });
+    });
+    var W = Math.ceil(rr.width), H = Math.ceil(rr.height);
+    t.svg.setAttribute("width", W);
+    t.svg.setAttribute("height", H);
+    ["x", "y"].forEach(function (k) { t.mask.setAttribute(k, -100); });
+    t.mask.setAttribute("width", W + 200);
+    t.mask.setAttribute("height", H + 200);
     t.top = pts[0][1];
     t.bottom = pts[pts.length - 1][1];
     return true;
@@ -146,11 +176,35 @@
     var svg = document.createElementNS(SVGNS, "svg");
     svg.setAttribute("class", "amara-process-line");
     svg.setAttribute("aria-hidden", "true");
-    var path = document.createElementNS(SVGNS, "path");
-    path.setAttribute("fill", "none");
-    path.setAttribute("stroke", GOLD);
-    path.setAttribute("stroke-width", STROKE);
-    svg.appendChild(path);
+    var id = "amara-road-" + (++uid);
+    function mk(tag, attrs, parent) {
+      var el = document.createElementNS(SVGNS, tag);
+      for (var k in attrs) el.setAttribute(k, attrs[k]);
+      (parent || svg).appendChild(el);
+      return el;
+    }
+    var line = { fill: "none", "stroke-linecap": "butt", "stroke-linejoin": "round" };
+    function road(stroke, extra, parent) {
+      var a = {}; for (var k in line) a[k] = line[k];
+      a.stroke = stroke; for (var j in extra) a[j] = extra[j];
+      return mk("path", a, parent);
+    }
+    var defs = mk("defs", {});
+    var mask = mk("mask", { id: id, maskUnits: "userSpaceOnUse" }, defs);
+    // the travelled part of the road is revealed by this stroke, whose dash length grows with scroll
+    var reveal = road("#fff", {}, mask);
+    // road ahead
+    var aheadRoad = road(COLORS.aheadRoad, {});
+    var aheadDash = road(COLORS.aheadDash, { "stroke-dasharray": DASH, opacity: ".9" });
+    // travelled road: gold edge lines, asphalt, centre dashes
+    var g = mk("g", { mask: "url(#" + id + ")" });
+    var edge = road(COLORS.edge, {}, g);
+    var asphalt = road(COLORS.asphalt, {}, g);
+    var dash = road(COLORS.dash, { "stroke-dasharray": DASH }, g);
+    // start / finish markers: gold disc with a light centre, wider than the road so its ends are covered
+    var caps = [0, 1].map(function () {
+      return [mk("circle", { fill: GOLD }), mk("circle", { fill: "#fff8ea" })];
+    });
     var car = document.createElement("div");
     car.className = "amara-process-car";
     car.innerHTML = CAR_HTML;
@@ -158,7 +212,12 @@
     // before the dots so the round start/end dots stay on top of the line
     root.insertBefore(svg, root.firstChild);
     root.appendChild(car);
-    var t = { root: root, svg: svg, path: path, car: car, len: 0, shown: -1, heading: null, ro: null };
+    var t = {
+      root: root, svg: svg, car: car, len: 0, shown: -1, ro: null, scale: 1,
+      mask: mask, reveal: reveal, path: reveal, aheadRoad: aheadRoad, aheadDash: aheadDash,
+      edge: edge, asphalt: asphalt, dash: dash, caps: caps,
+      paths: [reveal, aheadRoad, aheadDash, edge, asphalt, dash]
+    };
     if (window.ResizeObserver) {
       t.ro = new ResizeObserver(function () { t.dirty = true; schedule(); });
       t.ro.observe(root);
@@ -185,8 +244,7 @@
 
   function render(t) {
     var L = t.len * t.shown;
-    t.path.style.strokeDashoffset = 0;
-    t.path.style.strokeDasharray = L.toFixed(2) + " " + (t.len + 1);
+    t.reveal.style.strokeDasharray = L.toFixed(2) + " " + (t.len + 1);
     t.car.style.opacity = t.shown > 0.002 ? "1" : "0";
     var back = Math.max(0, L - (CAR_H / 2 - 6));           // car centre, a little behind the tip
     var p = t.path.getPointAtLength(back);

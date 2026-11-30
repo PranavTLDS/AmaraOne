@@ -22,7 +22,7 @@ Each Framer page has three custom additions in `<head>` that must be kept if the
 1. `<script data-gallery-nav>` stops Framer's router from intercepting links to `gallery/gallery.html`.
 2. `<script src="/assets/js/framer-fixes.js">`.
 3. `<link rel="stylesheet" href="/assets/css/mobile.css">` (just before `</head>`): phone-layout fixes and navbar centring. Its selectors use the Framer class names of the current export, so re-check them after a re-export.
-4. Home page only: `<script src="/assets/js/process-car.js" defer>`, smooth "Our Process" progress line (replaces Framer's uneven fill) with a car riding it, on phone, tablet and desktop.
+4. Home page only: `<script src="/assets/js/process-car.js" defer>`, "Our Process" timeline drawn as a road that fills smoothly on scroll (replaces Framer's line) with a car driving along it, on phone, tablet and desktop.
 
 The Framer site (`15Ou9E49sTIfepKAj8CJf6`) must stay published: if it is deleted, these pages lose their scripts, images and form handling.
 
