@@ -77,7 +77,7 @@
     const HOME = { name: "AMARA ONE", lng: 80.5495044, lat: 16.4049069 };
     const LM = {
       home: { ...HOME, note: "Haailand Road, Chinakakani · Mangalagiri" },
-      nh16: { cat: "connect", name: "NH16 · Vijayawada–Guntur Highway", lng: 80.5532, lat: 16.4083, time: "1 min" },
+      nh16: { cat: "connect", name: "NH16 · Vijayawada Guntur Highway", lng: 80.5532, lat: 16.4083, time: "1 min" },
       haailand: { cat: "fun", name: "Haailand Theme Park & Resort", lng: 80.5521, lat: 16.4069, time: "1 min" },
       hospital: { cat: "health", name: "NRI General Hospital", lng: 80.5573958, lat: 16.415035, time: "2 mins" },
       rail: { cat: "connect", name: "Mangalagiri Railway Station", lng: 80.5646446, lat: 16.4376562, time: "10 mins" },
@@ -92,7 +92,7 @@
     const clearRoute = () => { map?.getSource("croute")?.setData(K.fc([])); };
     const esri = (p) => [`https://server.arcgisonline.com/ArcGIS/rest/services/${p}/MapServer/tile/{z}/{y}/{x}`];
 
-    const stops = [[4.2, "Earth"], [6.4, "India"], [8.6, "Andhra Pradesh"], [11, "Krishna–Guntur region"], [13.6, "Mangalagiri"], [99, "AMARA ONE"]];
+    const stops = [[4.2, "Earth"], [6.4, "India"], [8.6, "Andhra Pradesh"], [11, "Krishna Guntur region"], [13.6, "Mangalagiri"], [99, "AMARA ONE"]];
     const fmt = new Intl.NumberFormat("en-IN");
     const hud = () => {
       const z = map.getZoom(), c = map.getCenter();

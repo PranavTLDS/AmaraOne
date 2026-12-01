@@ -169,11 +169,11 @@ document.querySelectorAll(".enquiry-form").forEach((form) => {
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const showDone = (d) => {
     const lines = [
-      "Hello Sandhatri Group — I'd like to enquire about AMARA ONE.", "",
+      "Hello Sandhatri Group, I'd like to enquire about AMARA ONE.", "",
       `Name: ${d.fullName}`, `Mobile: ${d.mobile}`, `Email: ${d.email}`,
       `Interested in: ${d.interest || "-"}`, `Preferred date: ${d.visitDate || "-"}`, `Preferred time: ${d.visitTime || "-"}`,
     ];
-    const text = lines.join("\n"), subject = "AMARA ONE enquiry — " + d.fullName;
+    const text = lines.join("\n"), subject = "AMARA ONE enquiry, " + d.fullName;
     const wa = `https://wa.me/${ENQUIRY_WA}?text=${encodeURIComponent(text)}`;
     const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${ENQUIRY_EMAIL}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
     const mail = `mailto:${ENQUIRY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
@@ -183,9 +183,9 @@ document.querySelectorAll(".enquiry-form").forEach((form) => {
     done.innerHTML = `
       <div class="form-done__check" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="23"/><path d="m16 27 7 7 14-15"/></svg></div>
       <h3>Almost there, ${esc(d.fullName.split(" ")[0])}.</h3>
-      <p>Your details are ready. Choose how to send them to our team — it takes one tap.</p>
+      <p>Your details are ready. Choose how to send them to our team, it takes one tap.</p>
       <dl class="form-done__sum">
-        <div><dt>Interested in</dt><dd>${esc(d.interest || "—")}</dd></div>
+        <div><dt>Interested in</dt><dd>${esc(d.interest || "Not specified")}</dd></div>
         <div><dt>Preferred day</dt><dd>${esc(d.visitDate || "Any day")}</dd></div>
         <div><dt>Preferred time</dt><dd>${esc(d.visitTime || "Any time")}</dd></div>
         <div><dt>Contact</dt><dd>${esc(d.mobile)}</dd></div>

@@ -15,7 +15,7 @@
   // Coordinates: OpenStreetMap / Google Maps where available; entries marked ≈ are approximate.
   const CATS = [
     { id: "connect", label: "Connectivity", icon: "connect", places: [
-      { name: "NH16 · Vijayawada–Guntur Highway", time: "1", unit: "min", lng: 80.5532, lat: 16.4083 },
+      { name: "NH16 · Vijayawada Guntur Highway", time: "1", unit: "min", lng: 80.5532, lat: 16.4083 },
       { name: "Mangalagiri Railway Station", time: "10", unit: "mins", lng: 80.5646446, lat: 16.4376562 },
       { name: "Vijayawada City Centre", note: "Benz Circle", time: "20", unit: "mins", lng: 80.6526978, lat: 16.4984418 },
       { name: "Vijayawada International Airport", note: "Gannavaram", time: "35", unit: "mins", lng: 80.7968, lat: 16.5304 },
@@ -26,7 +26,7 @@
     ]},
     { id: "gov", label: "Government", icon: "gov", places: [
       { name: "Amaravati Capital Region", time: "15", unit: "mins", lng: 80.5225, lat: 16.4985 }, // ≈
-      { name: "AP Secretariat & Government Offices", note: "Velagapudi", time: "15–20", unit: "mins", lng: 80.5142766, lat: 16.513824 },
+      { name: "AP Secretariat & Government Offices", note: "Velagapudi", time: "15 to 20", unit: "mins", lng: 80.5142766, lat: 16.513824 },
     ]},
     { id: "cafe", label: "Cafés & Dining", icon: "cafe", places: [
       { name: "Hust & Trees Restaurant and Café", time: "2", unit: "mins", lng: 80.5552, lat: 16.4108 }, // ≈
@@ -34,7 +34,7 @@
     ]},
     { id: "fun", label: "Entertainment", icon: "fun", places: [
       { name: "Haailand Theme Park & Resort", time: "1", unit: "min", lng: 80.5521, lat: 16.4069 }, // ≈
-      { name: "Amaravati Riverfront & Krishna River", time: "15–20", unit: "mins", lng: 80.5816953, lat: 16.4966702 },
+      { name: "Amaravati Riverfront & Krishna River", time: "15 to 20", unit: "mins", lng: 80.5816953, lat: 16.4966702 },
     ]},
     { id: "shop", label: "Shopping", icon: "shop", places: [
       { name: "Mangalagiri Shopping & Commercial Hub", time: "10", unit: "mins", lng: 80.5688069, lat: 16.4318209 },
@@ -113,7 +113,7 @@
   const homeEl = document.createElement("div");
   homeEl.className = "home-pin";
   homeEl.innerHTML = '<span class="home-pin__ring"></span><span class="home-pin__ring"></span><span class="home-pin__ring"></span><span class="home-pin__disc"><img src="assets/img/logo-mark.png" alt="" width="34" height="34"></span><span class="home-pin__label">AMARA ONE</span>';
-  homeEl.setAttribute("role", "button"); homeEl.tabIndex = 0; homeEl.setAttribute("aria-label", "AMARA ONE — show address");
+  homeEl.setAttribute("role", "button"); homeEl.tabIndex = 0; homeEl.setAttribute("aria-label", "AMARA ONE, show address");
   homeEl.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); showCard(HOME_INFO); } });
   homeEl.addEventListener("click", (e) => { e.stopPropagation(); showCard(HOME_INFO); });
   new maplibregl.Marker({ element: homeEl, anchor: "center" }).setLngLat([HOME.lng, HOME.lat]).addTo(map);

@@ -41,8 +41,8 @@ export async function renderIndex(env, request, url) {
   let posts = await livePosts(env, 100);
   const allTags = [...new Set(posts.flatMap(tagsOf))].sort();
   if (tag) posts = posts.filter((p) => tagsOf(p).map((t) => t.toLowerCase()).includes(tag.toLowerCase()));
-  const title = (s.blog_title || "The AMARA ONE Journal") + " — " + (s.site_name || "Sandhatri Amara One");
-  const desc = s.blog_description || "Stories, guides and updates from AMARA ONE — luxury residences in Mangalagiri, Amaravati.";
+  const title = (s.blog_title || "The AMARA ONE Journal") + " | " + (s.site_name || "Sandhatri Amara One");
+  const desc = s.blog_description || "Stories, guides and updates from AMARA ONE, luxury residences in Mangalagiri, Amaravati.";
   const content = `<section class="hero hero--page blog-hero"><div class="container hero__content">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Journal</span></nav>
   <p class="eyebrow eyebrow--light">Journal</p>
@@ -50,7 +50,7 @@ export async function renderIndex(env, request, url) {
   <p class="hero__lead">${esc(desc)}</p></div></section>
 <section class="section blog-list"><div class="container">
   ${allTags.length ? `<div class="blog-tags"><a href="/blog/" class="${tag ? "" : "is-on"}">All</a>${allTags.map((t) => `<a href="/blog/?tag=${encodeURIComponent(t)}" class="${t.toLowerCase() === tag.toLowerCase() ? "is-on" : ""}">${esc(t)}</a>`).join("")}</div>` : ""}
-  ${posts.length ? `<div class="blog-grid">${posts.map(card).join("")}</div>` : `<p class="blog-empty">No articles yet — check back soon.</p>`}
+  ${posts.length ? `<div class="blog-grid">${posts.map(card).join("")}</div>` : `<p class="blog-empty">No articles yet, check back soon.</p>`}
 </div></section>`;
   const meta = { canonical: undefined, noCrumbs: false, robots: tag ? "noindex,follow" : undefined };
   return { html: html(fill(tpl, title, desc, content)), meta, path: "/blog" };

@@ -56,8 +56,8 @@ document.querySelectorAll(".enquiry-form").forEach((form) =>
       `Preferred date: ${d.visitDate || "-"}`,
       `Preferred time: ${d.visitTime || "-"}`,
     ].join("\n");
-    location.href = `mailto:sandhatrijv@gmail.com?subject=${encodeURIComponent("AMARA ONE enquiry — " + d.fullName)}&body=${encodeURIComponent(body)}`;
-    form.querySelector(".form-note").textContent = "Thank you — our consultant will be in touch shortly.";
+    location.href = `mailto:sandhatrijv@gmail.com?subject=${encodeURIComponent("AMARA ONE enquiry, " + d.fullName)}&body=${encodeURIComponent(body)}`;
+    form.querySelector(".form-note").textContent = "Thank you, our consultant will be in touch shortly.";
     form.reset();
   })
 );
