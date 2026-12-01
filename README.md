@@ -41,3 +41,47 @@ or Wrangler for the exact production setup:
 ```bash
 npx wrangler@4 dev
 ```
+
+## Admin panel (SEO, content, blog, redirects)
+
+A private control panel lives at **`/admin/`** (never linked from the site, `noindex`, excluded from `robots.txt`). It runs on the same Cloudflare Worker (`worker/`) with a D1 database (`amara-one-db`, binding `DB`) — no other service is needed.
+
+| Area | What it does |
+| --- | --- |
+| **Pages & SEO** | Per-page title, meta description, canonical, robots (index/noindex), keywords, Open Graph/Twitter, extra JSON-LD, with live Google + social previews |
+| **Edit Website** | Click any text, link or image on a live page and change it; edits are stored in D1 and applied at the edge (the repo files are not modified). Hide or revert any element |
+| **Blog** | WYSIWYG editor, covers, tags, scheduling, per-post SEO, auto `/blog/`, `/blog/<slug>/`, RSS (`/rss.xml`), Article + breadcrumb schema; slug changes create 301s |
+| **Redirects** | 301/302/307/308/410, wildcards (`/old/*` → `/new/$1`), CSV import/export, enable/disable, hit counts, loop detection, URL tester |
+| **404 Monitor** | Every missing URL is logged; one click turns it into a redirect |
+| **Sitemap & Robots** | Dynamic `/sitemap.xml` (pages + posts, honours noindex) and editable `/robots.txt` |
+| **SEO Audit** | Scores each page/post (titles, descriptions, H1, alt text, content depth) |
+| **Settings** | Site URL, default share image, organisation/LocalBusiness schema, Search Console / Bing verification, GA4, GTM, custom head/body code |
+| **Media** | Upload images (auto-resized to WebP, stored in D1, served from `/media/<id>/<name>`) |
+
+### One-time setup (production)
+
+1. Set the admin password as a Worker secret (min. 8 characters) — it is never stored in the repo:
+
+   ```bash
+   npx wrangler@4 secret put ADMIN_PASSWORD
+   ```
+
+2. Push to `main` (or run `npx wrangler@4 deploy`). The database tables are created automatically on first request.
+3. Open `https://<your-domain>/admin/`, sign in, then in **Settings** enter the live website URL so canonicals, sitemap and social links use your real domain.
+
+Sessions last 7 days (signed HttpOnly cookie); repeated wrong passwords are rate-limited.
+
+### Run it locally
+
+```bash
+echo 'ADMIN_PASSWORD=choose-a-local-password' > .dev.vars   # git-ignored
+python3 build.py && npx wrangler@4 dev --port 8788
+```
+
+Then open http://127.0.0.1:8788/admin/. Local mode uses its own throw-away D1 database in `.wrangler/`.
+
+### Notes
+
+- `python3 build.py` also writes `admin/pages.json` (the page list for the panel/sitemap) and `blog/_template/index.html` (the blog shell from `src/pages/blog-template.html`) — commit both. Add a new page under `src/pages/` and it appears in the panel after the next build.
+- Content edits are keyed by element position on the page. If you restructure a page in `src/`, review it in **Edit Website** afterwards (use *Revert* on any edit that no longer matches).
+- If the database is ever unreachable the Worker falls back to serving the static site, so the public website stays up.

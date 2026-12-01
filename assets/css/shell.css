@@ -259,6 +259,7 @@ a { color: inherit; text-decoration: none; } img { display: block; max-width: 10
 @media (max-width: 680px) {
 .cmap__addr-actions .btn { width: 100%; justify-content: space-between; }
 }
+.blog-related .display-2 { margin-bottom: 40px; }
 @keyframes hero-zoom { to { transform: scale(1); } }
 @keyframes cue { to { top: 100%; } }
 @keyframes hero-in { to { opacity: 1; transform: none; } }

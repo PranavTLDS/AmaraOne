@@ -8,3 +8,12 @@ build.py
 README.md
 src
 assets/video
+
+worker
+admin/pages.json.bak
+.dev.vars
+.claude
+package.json
+package-lock.json
+serve.py
+sitemap.xml

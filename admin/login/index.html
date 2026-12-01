@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Sign in — AMARA ONE Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/admin/admin.css"></head>
+<body><div class="login-wrap"><form class="login" id="f" autocomplete="on">
+<h1>AMARA ONE</h1><p>Website &amp; SEO control panel</p>
+<label class="f"><span>Admin password</span><input type="password" id="pw" autocomplete="current-password" autofocus required></label>
+<div class="err-msg" id="err" role="alert"></div>
+<button class="btn gold" id="go" type="submit">Sign in</button>
+</form></div>
+<script>
+const err=document.getElementById('err'),f=document.getElementById('f');
+fetch('/admin-api/me').then(r=>r.json()).then(m=>{if(!m.configured)err.textContent='Admin is not set up yet: run  npx wrangler secret put ADMIN_PASSWORD  (min 8 characters), then redeploy.'}).catch(()=>{});
+f.addEventListener('submit',async e=>{e.preventDefault();err.textContent='';const b=document.getElementById('go');b.disabled=true;
+ try{const r=await fetch('/admin-api/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({password:document.getElementById('pw').value})});
+ const j=await r.json();if(r.ok)location.href='/admin/';else err.textContent=j.error||'Could not sign in'}catch(x){err.textContent='Network error — try again'}b.disabled=false});
+</script></body></html>

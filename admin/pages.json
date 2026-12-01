@@ -1,0 +1,38 @@
+[
+ {
+  "path": "/about/",
+  "file": "about/index.html",
+  "title": "About \u2014 Sandhatri Amara One",
+  "description": "AMARA ONE is the Sandhatri Group\u2019s most prestigious development to date: a landmark high-rise residence on Haailand Road, Mangalagiri."
+ },
+ {
+  "path": "/amenities/",
+  "file": "amenities/index.html",
+  "title": "Amenities \u2014 Sandhatri Amara One",
+  "description": "The Clubhouse Collection: a 30,000 sq. ft. lifestyle floor designed around movement, celebration, wellness, and time well spent."
+ },
+ {
+  "path": "/contact/",
+  "file": "contact/index.html",
+  "title": "Contact \u2014 Sandhatri Amara One",
+  "description": "A private conversation is the first step toward a residence that feels entirely your own. Book a visit to AMARA ONE."
+ },
+ {
+  "path": "/gallery/",
+  "file": "gallery/index.html",
+  "title": "Gallery \u2014 Sandhatri Amara One",
+  "description": "A visual study of AMARA ONE \u2014 from the grand arrival and clubhouse life to the residences and the architecture rising above Mangalagiri."
+ },
+ {
+  "path": "/",
+  "file": "index.html",
+  "title": "AMARA ONE \u2014 A Legacy That Redefines Luxury",
+  "description": "Timeless residences crafted for visionaries who seek exceptional living. AMARA ONE by Sandhatri Group, Haailand Road, Mangalagiri."
+ },
+ {
+  "path": "/interior/",
+  "file": "interior/index.html",
+  "title": "Model Flat \u2014 Sandhatri Amara One",
+  "description": "A residence composed in light, texture, and stillness. Explore the AMARA ONE model flat interiors."
+ }
+]
