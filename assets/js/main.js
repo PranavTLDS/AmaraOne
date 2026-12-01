@@ -72,6 +72,9 @@ const lazyIO = new IntersectionObserver((entries) => entries.forEach((e) => {
   if (i.dataset.lazySrcset) i.srcset = i.dataset.lazySrcset;
   i.src = i.dataset.lazySrc;
 }), { rootMargin: "600px 600px" });
+const loadLazy = (i) => { lazyIO.unobserve(i); if (i.dataset.lazySrcset) i.srcset = i.dataset.lazySrcset; i.src = i.dataset.lazySrc; };
+// pictures that are already on screen load straight away; the rest wait for the intro loader to finish
+document.querySelectorAll("img[data-lazy-src]").forEach((i) => { const r = i.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0 && r.left < innerWidth && r.right > 0) loadLazy(i); });
 afterLoader(() => document.querySelectorAll("img[data-lazy-src]").forEach((i) => lazyIO.observe(i)));
 if (location.hash) addEventListener("load", () => document.querySelectorAll("img[data-lazy-src]").forEach((i) => { const r = i.getBoundingClientRect(); if (r.top < innerHeight + 700) { lazyIO.unobserve(i); if (i.dataset.lazySrcset) i.srcset = i.dataset.lazySrcset; i.src = i.dataset.lazySrc; } }));
 

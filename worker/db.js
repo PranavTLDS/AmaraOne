@@ -27,13 +27,17 @@ export const invalidate = () => cache.clear();
 
 export const SETTING_KEYS = ["site_name", "site_url", "default_og_image", "twitter_handle", "title_suffix", "org_name", "org_type", "org_phone", "org_email", "org_street", "org_locality", "org_region", "org_postal", "org_country", "org_lat", "org_lng", "org_logo", "org_same_as", "ga4_id", "gtm_id", "gsc_verification", "bing_verification", "head_html", "body_html", "robots_txt", "sitemap_exclude", "sitemap_extra", "blog_title", "blog_description", "blog_author"];
 // Everything a public page needs, fetched in ONE database round trip and shared for ~1.5 s per isolate.
-export const siteData = (env) => cached("site", 1500, async () => {
-  const [s, seo, red, con] = await env.DB.batch([
+const readSiteData = (env) => env.DB.batch([
     env.DB.prepare("SELECT key, value FROM settings"),
     env.DB.prepare("SELECT * FROM seo_pages"),
     env.DB.prepare("SELECT id, source, target, code FROM redirects WHERE enabled = 1"),
     env.DB.prepare("SELECT path, selector, kind, attr, value FROM content"),
   ]);
+export const siteData = (env) => cached("site", 1500, async () => {
+  let rows;
+  try { rows = await readSiteData(env); }
+  catch (e) { await ensureSchema(env); rows = await readSiteData(env); } // first ever request: create the tables, then retry
+  const [s, seo, red, con] = rows;
   const content = new Map();
   for (const r of con.results) {
     const byPath = content.get(r.path) || content.set(r.path, new Map()).get(r.path);

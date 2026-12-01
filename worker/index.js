@@ -43,7 +43,6 @@ async function route(request, env, ctx) {
   }
 
   if (method !== "GET" && method !== "HEAD") return env.ASSETS.fetch(request);
-  await ensureSchema(env);
 
   if (path.startsWith("/media/")) {
     const id = +path.split("/")[2];
