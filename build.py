@@ -71,6 +71,10 @@ def optimize_imgs(html):
     def lazy(m):
         tag = m.group(0)
         if 'loading="lazy"' not in tag or "data-lazy-src" in tag or "loader" in tag: return tag
+        wh = re.search(r'\swidth="(\d+)"\s+height="(\d+)"', tag)
+        if wh:  # reserve the exact box while the real picture is still on its way
+            ar = f"aspect-ratio:{wh.group(1)}/{wh.group(2)}"
+            tag = re.sub(r'\sstyle="([^"]*)"', lambda s: f' style="{s.group(1)};{ar}"', tag) if ' style="' in tag else tag.replace("<img", f'<img style="{ar}"', 1)
         tag = re.sub(r'\ssrcset="', ' data-lazy-srcset="', tag)
         tag = re.sub(r'\ssrc="([^"]+)"', lambda s: f' src="{PH}" data-lazy-src="{s.group(1)}"', tag, count=1)
         return tag
