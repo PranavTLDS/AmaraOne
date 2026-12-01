@@ -52,7 +52,7 @@ async function audit(env, request) {
     const desc = row.description || (/<meta name="description" content="([^"]*)"/i.exec(html)?.[1] || "").trim();
     const h1 = (html.match(/<h1[\s>]/gi) || []).length;
     const imgs = html.match(/<img\b[^>]*>/gi) || [];
-    const noAlt = imgs.filter((i) => !/\balt="[^"]+"/i.test(i)).length;
+    const noAlt = imgs.filter((i) => !/\balt\s*=/i.test(i)).length; // alt="" is valid for decorative images
     const words = html.replace(/<(script|style)[\s\S]*?<\/\1>/gi, "").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
     const issues = [];
     const add = (level, msg) => issues.push({ level, msg });
