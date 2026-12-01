@@ -24,6 +24,12 @@
   "description": "Explore the AMARA ONE photo gallery featuring premium apartment interiors, modern architecture, elegant residences and exclusive clubhouse amenities in Mangalagiri."
  },
  {
+  "path": "/guntur/",
+  "file": "guntur/index.html",
+  "title": "Luxury Flats Near Guntur | AMARA ONE Mangalagiri",
+  "description": "Looking for premium flats near Guntur? AMARA ONE on Haailand Road, Mangalagiri, is about 22 km away, with a 30,000 sq. ft. clubhouse and published approvals."
+ },
+ {
   "path": "/",
   "file": "index.html",
   "title": "AMARA ONE | Luxury Apartments in Mangalagiri, Amaravati",
@@ -34,5 +40,11 @@
   "file": "interior/index.html",
   "title": "Luxury Apartment Interiors in Mangalagiri | AMARA ONE",
   "description": "Explore beautifully designed luxury apartment interiors at AMARA ONE, featuring elegant living spaces, modern kitchens, refined bedrooms and premium finishes."
+ },
+ {
+  "path": "/vijayawada/",
+  "file": "vijayawada/index.html",
+  "title": "Luxury Flats Near Vijayawada | AMARA ONE Mangalagiri",
+  "description": "Premium luxury flats near Vijayawada at AMARA ONE, Haailand Road, Mangalagiri. About 15 km from the city, with a 30,000 sq. ft. clubhouse and open approvals."
  }
 ]

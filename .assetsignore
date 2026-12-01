@@ -19,3 +19,4 @@ serve.py
 sitemap.xml
 .wrangler
 *.pdf
+docs

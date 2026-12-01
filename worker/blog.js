@@ -77,7 +77,8 @@ export async function renderPost(env, request, slug) {
   ${p.cover ? `<figure class="blog-cover"><img src="${esc(p.cover)}" alt="${esc(p.cover_alt || p.title)}"></figure>` : ""}
   <div class="prose">${sanitize(p.body)}</div>
   <footer class="blog-foot">${tags.length ? `<div class="blog-tags">${tags.map((t) => `<a href="/blog/?tag=${encodeURIComponent(t)}">${esc(t)}</a>`).join("")}</div>` : ""}
-  <a class="btn btn--gold" href="/contact/#enquiry">Book a private visit <span class="btn__arrow">↗</span></a></footer>
+  <a class="btn btn--gold" href="/contact/#enquiry">Contact us <span class="btn__arrow">↗</span></a></footer>
+  <div class="blog-cta"><div><h2>Have a question about AMARA ONE?</h2><p>Speak with our team, or book a private visit to see the model flat.</p></div><a class="btn btn--light" href="/contact/">Contact us <span class="btn__arrow">↗</span></a></div>
 </div></article>
 ${rel.length ? `<section class="section blog-related"><div class="container"><h2 class="display-2">Keep <em>reading.</em></h2><div class="blog-grid">${rel.map(card).join("")}</div></div></section>` : ""}`;
   const url = `${base}/blog/${p.slug}/`;
