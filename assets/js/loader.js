@@ -253,6 +253,7 @@
     if (exiting) return;
     exiting = true;
     try { sessionStorage.setItem("amara_entered", "1"); } catch {}
+    document.querySelectorAll('link[rel="stylesheet"][media="print"]').forEach((l) => (l.media = "all")); // safety net for the non blocking stylesheet
 
     progress = 1;
     root.style.setProperty("--p", "1");

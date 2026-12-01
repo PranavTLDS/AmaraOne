@@ -100,13 +100,68 @@ def use_min(html):
     html = re.sub(r'(/assets/js/[\w-]+)\.js(\?v=\d+)(?=[,"])', lambda m: m.group(1) + (".min.js" if (root / (m.group(1)[1:] + ".min.js")).exists() else ".js") + m.group(2), html)
     return re.sub(r'(?:src|href)="(/?assets/(?:js|css)/[\w-]+\.(?:js|css))(?:\?v=[^"]*)?"', f, html)
 
+def _split_rules(css):
+    """Yield (selector, body, media_or_None) for top-level and one-level @media rules."""
+    out, i, n = [], 0, len(css)
+    def block(start):
+        depth, j = 0, start
+        while j < n:
+            if css[j] == "{": depth += 1
+            elif css[j] == "}":
+                depth -= 1
+                if depth == 0: return j
+            j += 1
+        return n
+    while i < n:
+        css_i = css[i:]
+        m = re.match(r"\s*(/\*.*?\*/)", css_i, re.S)
+        if m: i += m.end(); continue
+        m = re.match(r"\s*([^{};]+)\{", css_i)
+        if not m: break
+        sel, open_at = m.group(1).strip(), i + m.end() - 1
+        end = block(open_at)
+        inner = css[open_at + 1:end]
+        if sel.startswith("@media"):
+            for s2, b2, _ in _split_rules(inner): out.append((s2, b2, sel))
+        elif sel.startswith("@"):
+            out.append((sel, inner, "@raw"))
+        else:
+            out.append((sel, inner, None))
+        i = end + 1
+    return out
+
+
+def critical_css():
+    """CSS the intro loader needs, inlined in <head> so the very first paint does not wait for the full stylesheet."""
+    css = (root / "assets/css/style.css").read_text()
+    rules = _split_rules(css)
+    out, cur = [], None
+    for sel, body, media in rules:
+        if media == "@raw": continue
+        keep = sel in (":root",) or sel.startswith("*") or "loader" in sel or "is-loading" in sel
+        if not keep: continue
+        if media != cur:
+            if cur: out.append("}")
+            if media: out.append(media + "{")
+            cur = media
+        out.append(sel + "{" + body + "}")
+    if cur: out.append("}")
+    out.append("body{margin:0}html.is-loading body>*:not(#amara-loader){visibility:hidden}")  # nothing shifts while the stylesheet is still arriving
+    raw = "\n".join(out).replace("../img/", "/assets/img/")  # the stylesheet lives in /assets/css, the inline copy in the page
+    if shutil.which("npx"):
+        r = subprocess.run(["npx", "--yes", "esbuild@0.24.2", "--minify", "--loader=css"], input=raw, capture_output=True, text=True)
+        if r.returncode == 0: raw = r.stdout
+    return raw.replace("{{", "{ {")  # keep the template engine away from the CSS
+
 VERSION = time.strftime("%Y%m%d%H%M%S")  # cache-busting for css/js
 OUTPUTS = []
-PAGES = []  # feeds admin/pages.json (used by the Worker + admin panel)
+PAGES = []
+CRITICAL = ""  # feeds admin/pages.json (used by the Worker + admin panel)
 
+CRITICAL = critical_css()
 for page in sorted((root / "src/pages").glob("*.html")):
     html = page.read_text()
-    meta = {"page": page.stem, "scripts": "", "v": VERSION}
+    meta = {"page": page.stem, "scripts": "", "v": VERSION, "critical_css": CRITICAL}
     meta.update(re.findall(r"<!-- @(\w+): (.*?) -->\n", html))
     html = re.sub(r"<!-- @\w+: .*? -->\n", "", html)
     while "<!-- @include" in html:  # partials may include other partials
@@ -142,36 +197,6 @@ for page in sorted((root / "src/pages").glob("*.html")):
 # ---------------------------------------------------------------------------
 KEEP = (".site-header", ".brand", ".nav", ".phone-link", ".menu-toggle", ".mobile-menu", ".btn", ".link-arrow",
         ".footer", ".eyebrow", ".display-2", ".container", ".to-top", ".built-by", ".shell")
-
-def _split_rules(css):
-    """Yield (selector, body, media_or_None) for top-level and one-level @media rules."""
-    out, i, n = [], 0, len(css)
-    def block(start):
-        depth, j = 0, start
-        while j < n:
-            if css[j] == "{": depth += 1
-            elif css[j] == "}":
-                depth -= 1
-                if depth == 0: return j
-            j += 1
-        return n
-    while i < n:
-        css_i = css[i:]
-        m = re.match(r"\s*(/\*.*?\*/)", css_i, re.S)
-        if m: i += m.end(); continue
-        m = re.match(r"\s*([^{};]+)\{", css_i)
-        if not m: break
-        sel, open_at = m.group(1).strip(), i + m.end() - 1
-        end = block(open_at)
-        inner = css[open_at + 1:end]
-        if sel.startswith("@media"):
-            for s2, b2, _ in _split_rules(inner): out.append((s2, b2, sel))
-        elif sel.startswith("@"):
-            out.append((sel, inner, "@raw"))
-        else:
-            out.append((sel, inner, None))
-        i = end + 1
-    return out
 
 def build_shell():
     rules = _split_rules((root / "assets/css/style.css").read_text())
