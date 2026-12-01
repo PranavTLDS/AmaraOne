@@ -85,3 +85,10 @@ Then open http://127.0.0.1:8788/admin/. Local mode uses its own throw-away D1 da
 - `python3 build.py` also writes `admin/pages.json` (the page list for the panel/sitemap) and `blog/_template/index.html` (the blog shell from `src/pages/blog-template.html`) — commit both. Add a new page under `src/pages/` and it appears in the panel after the next build.
 - Content edits are keyed by element position on the page. If you restructure a page in `src/`, review it in **Edit Website** afterwards (use *Revert* on any edit that no longer matches).
 - If the database is ever unreachable the Worker falls back to serving the static site, so the public website stays up.
+
+## Performance notes
+
+- `python3 build.py` now also: writes `*.min.css` / `*.min.js` (via `npx esbuild`; sources stay readable and pages reference the minified files), adds responsive `srcset` + width/height to images (needs Pillow; a `-m.webp` 960px variant beside each large image), lazy loads off screen images with a tiny observer, and inlines the loader's critical CSS in `<head>`.
+- `_headers` gives everything under `/assets/*` a one year immutable cache. **When you replace an image or video, give the new file a new name** (and a `-m.webp` variant for large images), otherwise returning visitors keep the old copy.
+- Hero posters are CSS backgrounds (`data-poster-d` / `data-poster-m` on `.hero__media`); hero videos start after the page and loader have finished.
+- The map engine (home, contact) loads only when its section is near the viewport (`assets/js/lazy-bundle.js`).
