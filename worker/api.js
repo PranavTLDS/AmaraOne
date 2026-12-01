@@ -110,7 +110,7 @@ export async function handleApi(request, env, ctx) {
   if (seg === "logout") return J({ ok: true }, 200, { "set-cookie": cookie("", secure, 0) });
 
   const body = method === "GET" || method === "DELETE" ? {} : await request.json().catch(() => ({}));
-  const done = async (action, detail) => { invalidate(); await logAudit(env, action, detail); };
+  const done = async (action, detail) => { await invalidate(); await logAudit(env, action, detail); };
 
   // ---------- dashboard ----------
   if (seg === "stats") {
@@ -187,7 +187,7 @@ export async function handleApi(request, env, ctx) {
       if (method === "POST") await env.DB.prepare("INSERT INTO redirects (source,target,code,enabled,note,created_at) VALUES (?,?,?,?,?,?)").bind(source, code === 410 ? "" : target, code, body.enabled === false ? 0 : 1, str(body.note, 200), now()).run();
       else await env.DB.prepare("UPDATE redirects SET source=?, target=?, code=?, enabled=?, note=? WHERE id=?").bind(source, code === 410 ? "" : target, code, body.enabled === false ? 0 : 1, str(body.note, 200), +id).run();
     } catch (e) { return bad(/UNIQUE/i.test(String(e)) ? "A redirect for that source already exists" : "Could not save redirect"); }
-    invalidate();
+    await invalidate();
     const c = await chain(env, source.replace(/\*$/, ""));
     await done("redirect", `${source} → ${target || "410"}`);
     return J({ ok: true, loop: c.loop });

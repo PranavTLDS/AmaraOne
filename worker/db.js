@@ -23,7 +23,7 @@ export async function cached(key, ttlMs, fn) {
   cache.set(key, { val, exp: Date.now() + ttlMs });
   return val;
 }
-export const invalidate = () => cache.clear();
+export const invalidate = async () => { cache.clear(); try { await caches.default.delete(CACHE_KEY); } catch {} };
 
 export const SETTING_KEYS = ["site_name", "site_url", "default_og_image", "twitter_handle", "title_suffix", "org_name", "org_type", "org_phone", "org_email", "org_street", "org_locality", "org_region", "org_postal", "org_country", "org_lat", "org_lng", "org_logo", "org_same_as", "ga4_id", "gtm_id", "gsc_verification", "bing_verification", "head_html", "body_html", "robots_txt", "sitemap_exclude", "sitemap_extra", "blog_title", "blog_description", "blog_author"];
 // Everything a public page needs, fetched in ONE database round trip and shared for ~1.5 s per isolate.
@@ -33,17 +33,27 @@ const readSiteData = (env) => env.DB.batch([
     env.DB.prepare("SELECT id, source, target, code FROM redirects WHERE enabled = 1"),
     env.DB.prepare("SELECT path, selector, kind, attr, value FROM content"),
   ]);
-export const siteData = (env) => cached("site", 1500, async () => {
-  let rows;
-  try { rows = await readSiteData(env); }
-  catch (e) { await ensureSchema(env); rows = await readSiteData(env); } // first ever request: create the tables, then retry
-  const [s, seo, red, con] = rows;
+// A second, colo wide cache (Cache API) sits behind the per isolate one, so a cold isolate rarely has to wait for D1.
+const CACHE_KEY = new Request("https://cache.amara.internal/site-data-v1");
+const build = ([s, seo, red, con]) => {
   const content = new Map();
-  for (const r of con.results) {
+  for (const r of con) {
     const byPath = content.get(r.path) || content.set(r.path, new Map()).get(r.path);
     (byPath.get(r.selector) || byPath.set(r.selector, []).get(r.selector)).push(r);
   }
-  return { settings: Object.fromEntries(s.results.map((r) => [r.key, r.value])), seo: new Map(seo.results.map((r) => [r.path, r])), redirects: red.results, content };
+  return { settings: Object.fromEntries(s.map((r) => [r.key, r.value])), seo: new Map(seo.map((r) => [r.path, r])), redirects: red, content };
+};
+export const siteData = (env) => cached("site", 1500, async () => {
+  try {
+    const hit = await caches.default.match(CACHE_KEY);
+    if (hit) return build(await hit.json());
+  } catch {}
+  let rows;
+  try { rows = await readSiteData(env); }
+  catch (e) { await ensureSchema(env); rows = await readSiteData(env); } // first ever request: create the tables, then retry
+  const raw = rows.map((r) => r.results);
+  try { await caches.default.put(CACHE_KEY, new Response(JSON.stringify(raw), { headers: { "cache-control": "max-age=3" } })); } catch {}
+  return build(raw);
 });
 export const getSettings = async (env) => (await siteData(env)).settings;
 export async function logAudit(env, action, detail = "") {
