@@ -41,8 +41,8 @@ export async function renderIndex(env, request, url) {
   let posts = await livePosts(env, 100);
   const allTags = [...new Set(posts.flatMap(tagsOf))].sort();
   if (tag) posts = posts.filter((p) => tagsOf(p).map((t) => t.toLowerCase()).includes(tag.toLowerCase()));
-  const title = (s.blog_title || "The AMARA ONE Journal") + " | " + (s.site_name || "Sandhatri Amara One");
-  const desc = s.blog_description || "Stories, guides and updates from AMARA ONE, luxury residences in Mangalagiri, Amaravati.";
+  const title = "Real Estate Blogs & Property Insights | AMARA ONE";
+  const desc = "Read the latest real estate insights, home buying guides, property trends and residential lifestyle updates from AMARA ONE by Sandhatri Group, Mangalagiri.";
   const content = `<section class="hero hero--page blog-hero"><div class="container hero__content">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Journal</span></nav>
   <p class="eyebrow eyebrow--light">Journal</p>
@@ -91,6 +91,10 @@ ${rel.length ? `<section class="section blog-related"><div class="container"><h2
     { "@type": "ListItem", position: 1, name: "Home", item: base + "/" },
     { "@type": "ListItem", position: 2, name: "Journal", item: base + "/blog/" },
     { "@type": "ListItem", position: 3, name: p.title, item: url }] }];
+  // FAQPage structured data from the "Frequently asked questions" section of the article
+  const faqPart = (p.body || "").split(/<h2[^>]*>\s*Frequently asked questions\s*<\/h2>/i)[1] || "";
+  const faq = [...faqPart.split(/<h2/i)[0].matchAll(/<h3[^>]*>(.*?)<\/h3>\s*<p[^>]*>(.*?)<\/p>/gis)].map((m) => ({ "@type": "Question", name: textOf(m[1]), acceptedAnswer: { "@type": "Answer", text: textOf(m[2]) } }));
+  if (faq.length >= 2) jsonld.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq });
   const meta = {
     title: undefined, description: desc, canonical: p.canonical || url, ogType: "article", noCrumbs: true, jsonld,
     robots: p.noindex || p.status !== "published" ? "noindex,follow" : undefined,
