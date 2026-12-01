@@ -1,11 +1,11 @@
 // SEO + content injection for every HTML page, done at the edge with HTMLRewriter.
 import { getSettings, cached, esc, normPath } from "./db.js";
 
-export const getSeoMap = (env) => cached("seo", 10000, async () => {
+export const getSeoMap = (env) => cached("seo", 1500, async () => {
   const { results } = await env.DB.prepare("SELECT * FROM seo_pages").all();
   return new Map(results.map((r) => [r.path, r]));
 });
-export const getContent = (env, path) => cached("content:" + path, 10000, async () => {
+export const getContent = (env, path) => cached("content:" + path, 1500, async () => {
   const { results } = await env.DB.prepare("SELECT selector, kind, attr, value FROM content WHERE path = ?").bind(path).all();
   const map = new Map();
   for (const r of results) (map.get(r.selector) || map.set(r.selector, []).get(r.selector)).push(r);

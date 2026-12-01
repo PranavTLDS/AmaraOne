@@ -26,7 +26,7 @@ export async function cached(key, ttlMs, fn) {
 export const invalidate = () => cache.clear();
 
 export const SETTING_KEYS = ["site_name", "site_url", "default_og_image", "twitter_handle", "title_suffix", "org_name", "org_type", "org_phone", "org_email", "org_street", "org_locality", "org_region", "org_postal", "org_country", "org_lat", "org_lng", "org_logo", "org_same_as", "ga4_id", "gtm_id", "gsc_verification", "bing_verification", "head_html", "body_html", "robots_txt", "sitemap_exclude", "sitemap_extra", "blog_title", "blog_description", "blog_author"];
-export const getSettings = (env) => cached("settings", 10000, async () => {
+export const getSettings = (env) => cached("settings", 1500, async () => {
   const { results } = await env.DB.prepare("SELECT key, value FROM settings").all();
   return Object.fromEntries(results.map((r) => [r.key, r.value]));
 });

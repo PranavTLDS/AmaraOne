@@ -6,6 +6,7 @@ import { getRedirects, matchRedirect, finalTarget } from "./redirects.js";
 import { renderIndex, renderPost, rss } from "./blog.js";
 import { sitemapXml, robotsResponse } from "./feeds.js";
 
+const method0 = (r) => r.method === "GET" || r.method === "HEAD";
 const PUBLIC_ADMIN = new Set(["/admin/login/", "/admin/admin.css"]);
 
 function b64ToBytes(b64) { const bin = atob(b64); const a = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return a; }
@@ -26,6 +27,8 @@ async function route(request, env, ctx) {
   const url = new URL(request.url);
   let path = url.pathname;
   const method = request.method;
+
+  if (url.hostname.startsWith("www.") && method0(request)) return Response.redirect("https://" + url.hostname.slice(4) + url.pathname + url.search, 301);
 
   if (path.startsWith("/admin-api/")) return handleApi(request, env, ctx);
 

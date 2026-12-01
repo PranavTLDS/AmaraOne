@@ -1,6 +1,6 @@
 import { cached, normPath } from "./db.js";
 
-export const getRedirects = (env) => cached("redirects", 10000, async () => {
+export const getRedirects = (env) => cached("redirects", 1500, async () => {
   const { results } = await env.DB.prepare("SELECT id, source, target, code FROM redirects WHERE enabled = 1").all();
   const exact = new Map(); const wild = [];
   for (const r of results) {
