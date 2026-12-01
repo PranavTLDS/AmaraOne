@@ -1,15 +1,15 @@
-import { cached, normPath } from "./db.js";
+import { siteData, normPath } from "./db.js";
 
-export const getRedirects = (env) => cached("redirects", 1500, async () => {
-  const { results } = await env.DB.prepare("SELECT id, source, target, code FROM redirects WHERE enabled = 1").all();
+export const getRedirects = async (env) => {
+  const { redirects } = await siteData(env);
   const exact = new Map(); const wild = [];
-  for (const r of results) {
+  for (const r of redirects) {
     if (r.source.endsWith("*")) wild.push({ ...r, prefix: r.source.slice(0, -1).toLowerCase() });
     else exact.set(normPath(r.source).toLowerCase(), r);
   }
   wild.sort((a, b) => b.prefix.length - a.prefix.length);
   return { exact, wild };
-});
+};
 
 /** Returns {to, code, id} or null for a request path. */
 export function matchRedirect(table, rawPath) {

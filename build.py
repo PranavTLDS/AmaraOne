@@ -20,7 +20,7 @@ def absolutize(html):
     html = re.sub(r'href="index\.html(#[^"]*)?"', lambda m: 'href="/' + (m.group(1) or "") + '"', html)
     html = re.sub(r'href="((?:gallery/)?\w+\.html(?:#[^"]*)?)"', r'href="/\1"', html)
     html = html.replace('src="assets/', 'src="/assets/')
-    return html.replace('href="#main"', 'href="#top"')
+    return html
 
 def clean_links(html):
     """Folder-style clean URLs that work on ANY static server:
@@ -34,7 +34,70 @@ def clean_links(html):
     html = re.sub(r'href="/?((?:[\w-]+/)*[\w-]+)\.html(#[^"]*)?"', f, html)
     return re.sub(r'(content="0; url=)/?([\w/-]+)\.html"', r'\1/\2/"', html)
 
+
+try:
+    from PIL import Image as _Image
+except ImportError:  # srcset generation needs Pillow; builds still work without it
+    _Image = None
+_dims = {}
+def _img_dims(path):
+    if path not in _dims:
+        try:
+            with _Image.open(root / path.lstrip("/")) as im: _dims[path] = im.size
+        except Exception: _dims[path] = None
+    return _dims[path]
+
+def optimize_imgs(html):
+    """Responsive images: add srcset/sizes (720w mobile variant + full) and width/height so layout never shifts."""
+    if _Image is None: return html
+    def f(m):
+        tag = m.group(0)
+        s = re.search(r'\ssrc="(/?assets/img/([\w-]+)\.webp)"', tag)
+        if not s or "-m.webp" in s.group(1) or "loader" in tag or "data-no-srcset" in tag: return tag
+        src = "/" + s.group(1).lstrip("/")
+        d = _img_dims(src)
+        if not d: return tag
+        extra = ""
+        mpath = src.replace(".webp", "-m.webp")
+        md = _img_dims(mpath)
+        if md and "srcset=" not in tag:
+            extra += f' srcset="{mpath} {md[0]}w, {src} {d[0]}w" sizes="(max-width: 760px) 100vw, 50vw"'
+        if "width=" not in tag: extra += f' width="{d[0]}" height="{d[1]}"'
+        if "decoding=" not in tag: extra += ' decoding="async"'
+        return tag[:-1].rstrip("/").rstrip() + extra + ">" if extra else tag
+    html = re.sub(r"<img\b[^>]*>", f, html)
+    # Off-screen images are fetched by a small IntersectionObserver (main.js) so they never compete with the first paint.
+    PH = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+    def lazy(m):
+        tag = m.group(0)
+        if 'loading="lazy"' not in tag or "data-lazy-src" in tag or "loader" in tag: return tag
+        tag = re.sub(r'\ssrcset="', ' data-lazy-srcset="', tag)
+        tag = re.sub(r'\ssrc="([^"]+)"', lambda s: f' src="{PH}" data-lazy-src="{s.group(1)}"', tag, count=1)
+        return tag
+    return re.sub(r"<img\b[^>]*>", lazy, html)
+
+
+import shutil, subprocess
+def minify_assets():
+    """Write *.min.css / *.min.js next to the sources (sources stay readable); pages reference the minified files."""
+    if not shutil.which("npx"): return
+    files = [str(f) for f in sorted((root / "assets/js").glob("*.js")) + [root / "assets/css/style.css", root / "assets/css/shell.css"] if ".min." not in f.name]
+    for f in files:
+        ext = "css" if f.endswith(".css") else "js"
+        out = f[: -len(ext)] + "min." + ext
+        r = subprocess.run(["npx", "--yes", "esbuild@0.24.2", f, "--minify", "--log-level=error", "--outfile=" + out], capture_output=True, text=True)
+        if r.returncode: print("minify failed", f, r.stderr[:200])
+
+def use_min(html):
+    def f(m):
+        path = m.group(1).lstrip("/")
+        mp = path[:-3] + ".min.js" if path.endswith(".js") else path[:-4] + ".min.css"
+        return m.group(0).replace(path, mp) if (root / mp).exists() else m.group(0)
+    html = re.sub(r'(/assets/js/[\w-]+)\.js(\?v=\d+)(?=[,"])', lambda m: m.group(1) + (".min.js" if (root / (m.group(1)[1:] + ".min.js")).exists() else ".js") + m.group(2), html)
+    return re.sub(r'(?:src|href)="(/?assets/(?:js|css)/[\w-]+\.(?:js|css))(?:\?v=[^"]*)?"', f, html)
+
 VERSION = time.strftime("%Y%m%d%H%M%S")  # cache-busting for css/js
+OUTPUTS = []
 PAGES = []  # feeds admin/pages.json (used by the Worker + admin panel)
 
 for page in sorted((root / "src/pages").glob("*.html")):
@@ -54,9 +117,10 @@ for page in sorted((root / "src/pages").glob("*.html")):
         text = html
         if "/" in o:  # page lives in a subfolder: make every link/asset root-absolute
             text = absolutize(text).replace('="assets/', '="/assets/')  # every attribute: src, href, poster, data-desktop, data-mobile …
-        text = clean_links(text)
+        text = optimize_imgs(clean_links(text))
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(text)
+        OUTPUTS.append(out)
         print("built", o)
         if page.stem not in ("blog-template", "gallery") and "http-equiv=\"refresh\"" not in html:
             ttl = re.search(r"<title>(.*?)</title>", text, re.S)
@@ -157,3 +221,10 @@ print("wrote admin/pages.json (%d pages)" % len(PAGES))
 build_shell()
 build_shell_markup()
 print("built shell.css + shell-markup.js")
+
+# Minified copies of CSS/JS, then point every built page at them (404.html is hand-written but shares the shell scripts).
+minify_assets()
+for f in OUTPUTS + [root / "404.html"]:
+    t = f.read_text(); n = use_min(t)
+    if n != t: f.write_text(n)
+print("minified assets and rewired pages")

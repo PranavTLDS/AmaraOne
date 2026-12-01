@@ -52,7 +52,7 @@
     pop = document.createElement("div"); pop.id = "cep-pop";
     const esc = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
     pop.innerHTML = `<h4>Edit &lt;${tag}&gt;</h4>` + (isImg
-      ? `<label>Image URL</label><input type="text" id="c-src" value="${esc(s.getAttribute("src"))}"><div class="r"><button class="o" id="c-up" type="button">Upload new image</button><input type="file" accept="image/*" hidden id="c-file"></div><label>Alt text</label><input type="text" id="c-alt" value="${esc(s.getAttribute("alt"))}">`
+      ? `<label>Image URL</label><input type="text" id="c-src" value="${esc(s.getAttribute("data-lazy-src") || s.getAttribute("src"))}"><div class="r"><button class="o" id="c-up" type="button">Upload new image</button><input type="file" accept="image/*" hidden id="c-file"></div><label>Alt text</label><input type="text" id="c-alt" value="${esc(s.getAttribute("alt"))}">`
       : `<label>${hasKids ? "Content (HTML)" : "Text"}</label><textarea id="c-val">${esc(hasKids ? s.innerHTML.replace(/ data-cep="[^"]*"/g, "").trim() : s.textContent)}</textarea>`)
       + (isLink ? `<label>Link (href)</label><input type="text" id="c-href" value="${esc(s.getAttribute("href"))}">` : "")
       + `<div class="r"><button class="g" id="c-save">Save</button><button class="o" id="c-cancel">Close</button><button class="d" id="c-hide" title="Hide this element">Hide</button><button class="d" id="c-rev" title="Restore the original">Revert</button></div><p class="m" id="c-msg" style="margin:10px 0 0">Changes go live immediately. Applies to this page only.</p>`;
@@ -65,7 +65,7 @@
         if (isImg) {
           const src = pop.querySelector("#c-src").value.trim(), alt = pop.querySelector("#c-alt").value.trim();
           await post({ kind: "attr", attr: "src", value: src }); await post({ kind: "attr", attr: "srcset", value: "" }); await post({ kind: "attr", attr: "alt", value: alt });
-          el.src = src; el.removeAttribute("srcset"); el.alt = alt;
+          el.removeAttribute("data-lazy-src"); el.removeAttribute("data-lazy-srcset"); el.src = src; el.removeAttribute("srcset"); el.alt = alt;
         } else {
           const v = pop.querySelector("#c-val").value;
           await post({ kind: hasKids ? "html" : "text", value: v });

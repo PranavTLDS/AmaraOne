@@ -17,12 +17,21 @@
   let list = [], idx = 0, started = false, moved = 0, dragX = 0, dragging = false, visible = false;
   const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
+  // thumbnails load only when they come near the viewport, from the small 720px variants (full size as a fallback)
+  const thumbIO = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    const i = e.target; thumbIO.unobserve(i);
+    i.onerror = () => { i.onerror = null; i.src = i.dataset.full; };
+    i.src = i.dataset.th;
+  }), { rootMargin: "0px 300px" });
   const buildRail = () => {
     rail.innerHTML = "";
     list.forEach((a, i) => {
       const b = document.createElement("button");
       b.type = "button"; b.style.setProperty("--k", Math.min(i, 14)); b.setAttribute("aria-label", a.querySelector("img").alt || `Photo ${i + 1}`);
-      b.innerHTML = `<img src="${a.getAttribute("href")}" alt="" loading="lazy" decoding="async" draggable="false">`;
+      const href = a.getAttribute("href"), th = href.replace(".webp", "-m.webp");
+      b.innerHTML = `<img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-th="${th}" data-full="${href}" alt="" width="720" height="405" decoding="async" draggable="false">`;
+      thumbIO.observe(b.firstChild);
       b.addEventListener("click", () => show(i, i >= idx ? 1 : -1));
       rail.append(b);
     });

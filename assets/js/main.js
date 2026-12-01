@@ -37,14 +37,43 @@ document.querySelectorAll(".nav a, .mobile-menu__nav a").forEach((a) => {
   if (link === here) { a.classList.add("is-active"); a.setAttribute("aria-current", "page"); }
 });
 
-/* Hero video: load the right source for the viewport, only once */
+/* Hero video: poster first; the video itself starts only after the page has loaded and the loader is gone,
+   so it never competes with the first paint. Skipped for reduced motion, data saver and very slow networks. */
 document.querySelectorAll(".hero__video").forEach((v) => {
   const mobile = isMobile() && v.dataset.mobile;
-  if (mobile && v.dataset.mobilePoster) v.poster = v.dataset.mobilePoster;
-  if (reduceMotion || navigator.connection?.saveData) return;
-  v.src = mobile ? v.dataset.mobile : v.dataset.desktop;
-  v.play().catch(() => {});
+  if (reduceMotion || navigator.connection?.saveData || /(^|-)2g$/.test(navigator.connection?.effectiveType || "")) return;
+  const start = () => {
+    if (document.documentElement.classList.contains("is-loading")) return setTimeout(start, 400);
+    v.src = mobile ? v.dataset.mobile : v.dataset.desktop;
+    v.play().catch(() => {});
+  };
+  const arm = () => setTimeout(() => ("requestIdleCallback" in window ? requestIdleCallback(start, { timeout: 3000 }) : start()), 2500);
+  document.readyState === "complete" ? arm() : addEventListener("load", arm, { once: true });
 });
+
+/* Run after the intro loader has finished (immediately when there is none) */
+const afterLoader = (fn) => {
+  const h = document.documentElement;
+  if (!h.classList.contains("is-loading")) return fn();
+  const mo = new MutationObserver(() => { if (!h.classList.contains("is-loading")) { mo.disconnect(); fn(); } });
+  mo.observe(h, { attributes: true, attributeFilter: ["class"] });
+};
+/* Hero posters are set once the loader is up, so the first paint only fetches what the loader itself needs */
+const setPosters = () => document.querySelectorAll("[data-poster-d]").forEach((el) => {
+  el.style.setProperty("--poster-d", `url(${el.dataset.posterD})`);
+  el.style.setProperty("--poster-m", `url(${el.dataset.posterM || el.dataset.posterD})`);
+});
+document.documentElement.classList.contains("is-loading") ? addEventListener("load", setPosters, { once: true }) : setPosters();
+
+/* Lazy images: start loading shortly before they scroll into view */
+const lazyIO = new IntersectionObserver((entries) => entries.forEach((e) => {
+  if (!e.isIntersecting) return;
+  const i = e.target; lazyIO.unobserve(i);
+  if (i.dataset.lazySrcset) i.srcset = i.dataset.lazySrcset;
+  i.src = i.dataset.lazySrc;
+}), { rootMargin: "600px 600px" });
+afterLoader(() => document.querySelectorAll("img[data-lazy-src]").forEach((i) => lazyIO.observe(i)));
+if (location.hash) addEventListener("load", () => document.querySelectorAll("img[data-lazy-src]").forEach((i) => { const r = i.getBoundingClientRect(); if (r.top < innerHeight + 700) { lazyIO.unobserve(i); if (i.dataset.lazySrcset) i.srcset = i.dataset.lazySrcset; i.src = i.dataset.lazySrc; } }));
 
 /* Reveal on scroll (+ staggered children) */
 document.querySelectorAll("[data-stagger]").forEach((g) => [...g.children].forEach((c, i) => c.style.setProperty("--i", i % 8)));

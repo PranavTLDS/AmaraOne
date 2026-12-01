@@ -17,8 +17,8 @@
   const Y_L1 = 420;
   const Y_L10 = 164;
 
-  const MIN_MS = 3600;
-  const MAX_MS = 5600;
+  const MIN_MS = 2000;
+  const MAX_MS = 3200;
   const start = performance.now();
   let pageLoaded = document.readyState === "complete";
   let exiting = false;
@@ -86,9 +86,9 @@
 
   const resize = () => {
     if (!canvas || !box) return;
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
     w = box.clientWidth || window.innerWidth;
     h = box.clientHeight || window.innerHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, w < 700 ? 1 : 1.5); // fewer pixels to repaint every frame
 
     // Match CSS object-fit: cover on landscape; on portrait fit the WHOLE building to the width (never crop it)
     const scale = w > h ? Math.max(w / SRC_W, h / SRC_H) : Math.min(w / SRC_W, h / SRC_H);
@@ -149,7 +149,7 @@
     return [tipX, tipY];
   };
 
-  let currentFloor = 0;
+  let currentFloor = 0, lastDraw = 0;
 
   const draw = (p, t) => {
     if (!ctx || !drawnCtx || !w || !h) return;
@@ -289,7 +289,7 @@
     if (targetProgress === 1 && progress > 0.992) progress = 1;
 
     root.style.setProperty("--p", progress.toFixed(4));
-    draw(progress, now);
+    if (now - lastDraw >= (w < 700 ? 42 : 0)) { lastDraw = now; draw(progress, now); } // ~24fps on phones
 
     if (lvlEl) {
       lvlEl.textContent = `L${String(currentFloor).padStart(2, "0")}`;

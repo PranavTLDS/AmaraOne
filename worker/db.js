@@ -26,10 +26,22 @@ export async function cached(key, ttlMs, fn) {
 export const invalidate = () => cache.clear();
 
 export const SETTING_KEYS = ["site_name", "site_url", "default_og_image", "twitter_handle", "title_suffix", "org_name", "org_type", "org_phone", "org_email", "org_street", "org_locality", "org_region", "org_postal", "org_country", "org_lat", "org_lng", "org_logo", "org_same_as", "ga4_id", "gtm_id", "gsc_verification", "bing_verification", "head_html", "body_html", "robots_txt", "sitemap_exclude", "sitemap_extra", "blog_title", "blog_description", "blog_author"];
-export const getSettings = (env) => cached("settings", 1500, async () => {
-  const { results } = await env.DB.prepare("SELECT key, value FROM settings").all();
-  return Object.fromEntries(results.map((r) => [r.key, r.value]));
+// Everything a public page needs, fetched in ONE database round trip and shared for ~1.5 s per isolate.
+export const siteData = (env) => cached("site", 1500, async () => {
+  const [s, seo, red, con] = await env.DB.batch([
+    env.DB.prepare("SELECT key, value FROM settings"),
+    env.DB.prepare("SELECT * FROM seo_pages"),
+    env.DB.prepare("SELECT id, source, target, code FROM redirects WHERE enabled = 1"),
+    env.DB.prepare("SELECT path, selector, kind, attr, value FROM content"),
+  ]);
+  const content = new Map();
+  for (const r of con.results) {
+    const byPath = content.get(r.path) || content.set(r.path, new Map()).get(r.path);
+    (byPath.get(r.selector) || byPath.set(r.selector, []).get(r.selector)).push(r);
+  }
+  return { settings: Object.fromEntries(s.results.map((r) => [r.key, r.value])), seo: new Map(seo.results.map((r) => [r.path, r])), redirects: red.results, content };
 });
+export const getSettings = async (env) => (await siteData(env)).settings;
 export async function logAudit(env, action, detail = "") {
   try { await env.DB.prepare("INSERT INTO audit (ts, action, detail) VALUES (?, ?, ?)").bind(now(), action, String(detail).slice(0, 300)).run(); } catch {}
 }

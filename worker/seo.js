@@ -1,16 +1,8 @@
 // SEO + content injection for every HTML page, done at the edge with HTMLRewriter.
-import { getSettings, cached, esc, normPath } from "./db.js";
+import { getSettings, siteData, cached, esc, normPath } from "./db.js";
 
-export const getSeoMap = (env) => cached("seo", 1500, async () => {
-  const { results } = await env.DB.prepare("SELECT * FROM seo_pages").all();
-  return new Map(results.map((r) => [r.path, r]));
-});
-export const getContent = (env, path) => cached("content:" + path, 1500, async () => {
-  const { results } = await env.DB.prepare("SELECT selector, kind, attr, value FROM content WHERE path = ?").bind(path).all();
-  const map = new Map();
-  for (const r of results) (map.get(r.selector) || map.set(r.selector, []).get(r.selector)).push(r);
-  return map;
-});
+export const getSeoMap = async (env) => (await siteData(env)).seo;
+export const getContent = async (env, path) => (await siteData(env)).content.get(path) || new Map();
 export const getPagesList = (env, request) => cached("pages", 60000, async () => {
   try {
     const r = await env.ASSETS.fetch(new URL("/admin/pages.json", request.url));
@@ -143,7 +135,11 @@ export async function transformPage(res, env, request, opts) {
         if (ov) for (const o of ov) {
           if (o.kind === "text") el.setInnerContent(o.value ?? "");
           else if (o.kind === "html") el.setInnerContent(o.value ?? "", { html: true });
-          else if (o.kind === "attr" && o.attr) { if (o.value === null || o.value === "") el.removeAttribute(o.attr); else el.setAttribute(o.attr, o.value); }
+          else if (o.kind === "attr" && o.attr) {
+            let a = o.attr; // images are lazy loaded from data-lazy-src / data-lazy-srcset
+            if ((a === "src" || a === "srcset") && el.hasAttribute("data-lazy-" + a)) a = "data-lazy-" + a;
+            if (o.value === null || o.value === "") el.removeAttribute(a); else el.setAttribute(a, o.value);
+          }
           else if (o.kind === "remove") el.setAttribute("hidden", "").setAttribute("data-removed", "1");
         }
       },
