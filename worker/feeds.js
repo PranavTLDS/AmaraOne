@@ -1,4 +1,4 @@
-import { getSettings, normPath, esc } from "./db.js";
+import { getSettings, siteData, normPath, esc } from "./db.js";
 import { getPagesList, getSeoMap } from "./seo.js";
 import { livePosts } from "./blog.js";
 
@@ -7,12 +7,16 @@ export async function sitemapUrls(env, request) {
   const base = (s.site_url || new URL(request.url).origin).replace(/\/+$/, "");
   const excl = new Set((s.sitemap_exclude || "").split(/\s+/).filter(Boolean).map(normPath));
   const seo = await getSeoMap(env);
+  const { content } = await siteData(env);
+  const contentMax = new Map([...content].map(([pth, m]) => [pth, Math.max(0, ...[...m.values()].flat().map((r) => r.updated_at || 0))]));
+  const iso = (ts) => (ts ? new Date(ts * 1000).toISOString().slice(0, 10) : null);
+  const newest = (...vals) => vals.map((v) => (typeof v === "number" ? iso(v) : v)).filter(Boolean).sort().pop() || null;
   const out = [];
   for (const p of await getPagesList(env, request)) {
     const np = normPath(p.path);
     const row = seo.get(np);
     if (excl.has(np) || (row?.robots || "").includes("noindex")) continue;
-    out.push({ loc: base + (np === "/" ? "/" : np + "/"), lastmod: row?.updated_at ? new Date(row.updated_at * 1000).toISOString().slice(0, 10) : null, path: np });
+    out.push({ loc: base + (np === "/" ? "/" : np + "/"), lastmod: newest(p.lastmod, row?.updated_at, contentMax.get(np)), path: np });
   }
   const posts = await livePosts(env, 500);
   if (posts.length && !excl.has("/blog")) out.push({ loc: base + "/blog/", lastmod: new Date(posts[0].updated_at * 1000).toISOString().slice(0, 10), path: "/blog" });

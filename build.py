@@ -185,7 +185,7 @@ for page in sorted((root / "src/pages").glob("*.html")):
             ttl = re.search(r"<title>(.*?)</title>", text, re.S)
             dsc = re.search(r'<meta name="description" content="(.*?)">', text, re.S)
             url_path = "/" if o == "index.html" else "/" + o[: -len("/index.html")] + "/"
-            PAGES.append({"path": url_path, "file": o, "title": ttl.group(1).strip() if ttl else "", "description": dsc.group(1).strip() if dsc else ""})
+            PAGES.append({"path": url_path, "_text": text, "file": o, "title": ttl.group(1).strip() if ttl else "", "description": dsc.group(1).strip() if dsc else ""})
 
 
 # ---------------------------------------------------------------------------
@@ -245,6 +245,16 @@ def build_shell_markup():
         "window.__AMARA_SHELL = " + json.dumps({"header": header, "footer": footer}, ensure_ascii=False) + ";\n")
 
 (root / "admin").mkdir(exist_ok=True)
+import hashlib
+_lm_file = root / "admin/lastmod.json"
+_lm = json.loads(_lm_file.read_text()) if _lm_file.exists() else {}
+_today = time.strftime("%Y-%m-%d")
+for _p in PAGES:  # lastmod only moves when the page's real content changes (cache busting query strings are ignored)
+    _h = hashlib.sha1(re.sub(r"\?v=\d+", "", _p.pop("_text")).encode()).hexdigest()
+    _e = _lm.get(_p["path"])
+    if not _e or _e["hash"] != _h: _e = _lm[_p["path"]] = {"hash": _h, "date": _today}
+    _p["lastmod"] = _e["date"]
+_lm_file.write_text(json.dumps(_lm, indent=1))
 (root / "admin/pages.json").write_text(json.dumps(PAGES, indent=1))
 print("wrote admin/pages.json (%d pages)" % len(PAGES))
 build_shell()

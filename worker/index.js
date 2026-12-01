@@ -1,7 +1,7 @@
 import { ensureSchema, normPath, now } from "./db.js";
 import { isAuthed } from "./auth.js";
 import { handleApi } from "./api.js";
-import { transformPage } from "./seo.js";
+import { transformPage, getPagesList } from "./seo.js";
 import { getRedirects, matchRedirect, finalTarget } from "./redirects.js";
 import { renderIndex, renderPost, rss } from "./blog.js";
 import { sitemapXml, robotsResponse } from "./feeds.js";
@@ -61,6 +61,15 @@ async function route(request, env, ctx) {
     if (hit.code === 410) return new Response("Gone", { status: 410, headers: { "x-robots-tag": "noindex" } });
     return Response.redirect(finalTarget(hit.to, url), hit.code);
   }
+
+  // Permanent (301) redirects to the one canonical address of every page, so Google consolidates them
+  if (!path.endsWith("/") && !/\.[a-z0-9]+$/i.test(path) || /\.html$/i.test(path)) {
+    const clean = normPath(path.replace(/\.html$/i, "").replace(/\/index$/i, "") || "/");
+    const known = new Set((await getPagesList(env, request)).map((pg) => normPath(pg.path)));
+    if (clean === "/gallery/gallery") return Response.redirect(url.origin + "/gallery/" + url.search, 301);
+    if (clean !== "/" && known.has(clean)) return Response.redirect(url.origin + clean + "/" + url.search, 301);
+  }
+  if (normPath(path) === "/gallery/gallery") return Response.redirect(url.origin + "/gallery/" + url.search, 301);
 
   const authed = await isAuthed(request, env);
   const edit = authed && url.searchParams.get("__edit") === "1";

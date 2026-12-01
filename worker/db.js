@@ -31,7 +31,7 @@ const readSiteData = (env) => env.DB.batch([
     env.DB.prepare("SELECT key, value FROM settings"),
     env.DB.prepare("SELECT * FROM seo_pages"),
     env.DB.prepare("SELECT id, source, target, code FROM redirects WHERE enabled = 1"),
-    env.DB.prepare("SELECT path, selector, kind, attr, value FROM content"),
+    env.DB.prepare("SELECT path, selector, kind, attr, value, updated_at FROM content"),
   ]);
 // A second, colo wide cache (Cache API) sits behind the per isolate one, so a cold isolate rarely has to wait for D1.
 const CACHE_KEY = new Request("https://cache.amara.internal/site-data-v1");

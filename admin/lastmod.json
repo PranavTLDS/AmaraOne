@@ -1,0 +1,34 @@
+{
+ "/about/": {
+  "hash": "caff02330576e2e3c2519eac33d0c2b669318dbd",
+  "date": "2026-12-01"
+ },
+ "/amenities/": {
+  "hash": "0ac9c09da549a7c1939ef845dffa2580d8e2299f",
+  "date": "2026-12-01"
+ },
+ "/contact/": {
+  "hash": "2b48a8d8d58f44f5d616409c8778b90218f3876d",
+  "date": "2026-12-01"
+ },
+ "/gallery/": {
+  "hash": "8fb3924e64b6378f0f3c7ee6574d08ce8684fee1",
+  "date": "2026-12-01"
+ },
+ "/guntur/": {
+  "hash": "250a2fc64a80ee338f0a4c6928adec1daac984cb",
+  "date": "2026-12-01"
+ },
+ "/": {
+  "hash": "3510f026ea4af4b9ae0cdd0751f573cc2fec2dff",
+  "date": "2026-12-01"
+ },
+ "/interior/": {
+  "hash": "a17610f8bc00d955f266669f699cad52ee5a6f18",
+  "date": "2026-12-01"
+ },
+ "/vijayawada/": {
+  "hash": "46388095b1c5d874cdf5c5c0057bf5c8d562c7a1",
+  "date": "2026-12-01"
+ }
+}
