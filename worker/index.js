@@ -28,6 +28,9 @@ async function route(request, env, ctx) {
   let path = url.pathname;
   const method = request.method;
 
+  // plain http always moves to https (production host only, so local dev keeps working)
+  if (url.protocol === "http:" && url.hostname === "sandhatrigroup.com" && method0(request)) return Response.redirect("https://" + url.hostname + url.pathname + url.search, 301);
+
   if (url.hostname.startsWith("www.") && method0(request)) return Response.redirect("https://" + url.hostname.slice(4) + url.pathname + url.search, 301);
 
   if (path.startsWith("/admin-api/")) return handleApi(request, env, ctx);
