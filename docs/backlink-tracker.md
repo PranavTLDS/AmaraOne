@@ -19,6 +19,9 @@ Contact pages were not verified yet; the daily routine opens them and fills in r
 | 2026-12-04 | The South First (thesouthfirst.com) | South India news site; published a Mangalagiri development story in July 2025 | /blog/is-mangalagiri-inside-the-amaravati-capital-region/ | not contacted. Contact page: https://thesouthfirst.com/contact/ . Email seen: editorial@thesouthfirst.com |
 | 2026-12-04 | GharPe (gharpe.com) | Property portal with Vijayawada and Mangalagiri project pages; free listing not confirmed | / | check listing terms. URL: https://gharpe.com/ . No contact page found; email seen on home page: support@gharpe.com |
 | 2026-12-04 | APNRT Society (apnrts.ap.gov.in) | State body for non resident Andhra people, relevant to NRI buyers; a link is unlikely and not confirmed | /blog/buying-an-apartment-in-mangalagiri-from-hyderabad-bengaluru-or-abroad/ | not contacted. Contact page: https://apnrts.ap.gov.in/contact . Email seen on site: support@apnrts.com |
+| 2026-12-06 | Construction World (constructionworld.in) | Construction and real estate magazine that reports Amaravati projects and covered the September 2025 GST rate changes for housing | /blog/gst-stamp-duty-and-registration-charges-on-a-new-flat-in-ap/ | not contacted. URL: https://www.constructionworld.in/latest-construction-news/real-estate-news/amaravati-projects-worth-rs-813.17-billion-proposed/77642 . Contact page: https://www.constructionworld.in/contact-us . Email seen on contact page: info@constructionworld.in |
+| 2026-12-06 | Asianet Newsable (newsable.asianetnews.com) | Published "Real Estate: Mangalagiri Emerges as Andhra Pradesh's Next Cyber City Hub" on 2026-02-13 (author Ajay Joseph) | /blog/why-mangalagiri-is-gaining-attention-near-amaravati/ | not contacted. URL: https://newsable.asianetnews.com/gallery/business/real-estate-mangalagiri-emerges-as-andhra-pradeshs-next-cyber-city-hub-h76ovdc . Contact page: https://newsable.asianetnews.com/about-us . Staff emails appear in the page source but their roles are not shown, so pick the right desk on the about page |
+| 2026-12-06 | Square Yards (squareyards.com) | Property portal whose blog covers Amaravati (rail link story, 2026-11-17) and lists Mangalagiri projects; its post property page says listing is free for property owners, builder terms not shown | /blog/is-mangalagiri-inside-the-amaravati-capital-region/ | check listing terms. Post property page: https://www.squareyards.com/post-property . Contact page: https://www.squareyards.com/contactus . Email seen on blog pages: connect@squareyards.com . Needs your account |
 
 ## Draft email (personalise the first line)
 
@@ -62,10 +65,30 @@ Subject: A buying guide for Andhra families living away
 
 Hello team, we published a plain guide for buyers purchasing an apartment in Mangalagiri from another city or abroad: https://sandhatrigroup.com/blog/buying-an-apartment-in-mangalagiri-from-hyderabad-bengaluru-or-abroad/ If you share resources with non resident members and it meets your guidelines, please feel free to include it. Thank you, <your name>, Sandhatri Group.
 
+## Draft email for Construction World (2026-12-06)
+
+Subject: A sourced buyer explainer on GST and registration costs in Andhra Pradesh
+
+Hello team, I follow your coverage of Amaravati projects and the September 2025 GST changes for housing. We published a plain explainer on when GST applies to a flat, the 1% and 5% rates, and how stamp duty and registration fee are worked out in Andhra Pradesh, with every figure linked to the GST Council, PIB or CAG source: https://sandhatrigroup.com/blog/gst-stamp-duty-and-registration-charges-on-a-new-flat-in-ap/ If it helps a future story on homebuyer costs, you are welcome to reference it. Thank you, <your name>, Sandhatri Group.
+
+## Draft email for Asianet Newsable (2026-12-06)
+
+Subject: Background on Mangalagiri for your real estate coverage
+
+Hello team, I read your February story on Mangalagiri as a growing technology hub. We publish sourced explainers for buyers in the area, including why Mangalagiri is gaining attention near Amaravati: https://sandhatrigroup.com/blog/why-mangalagiri-is-gaining-attention-near-amaravati/ If a follow up piece needs local background, we would be glad to help or to be referenced. Thank you, <your name>, Sandhatri Group.
+
+## Draft email for Square Yards (2026-12-06)
+
+Subject: Listing a Mangalagiri project as a developer
+
+Hello team, we are Sandhatri Group, developer of AMARA ONE on Haailand Road, Mangalagiri. Your post property page says listing is free for owners. Could you tell us whether a developer can list a project, whether there is any cost, and whether the listing can link to https://sandhatrigroup.com/ ? Thank you, <your name>, Sandhatri Group.
+
 ## Unlinked mentions
 2026-12-04: web searches for AMARA ONE Mangalagiri and Sandhatri found no mentions outside our site.
+2026-12-06: searches for "AMARA ONE" Mangalagiri, "Sandhatri Group" and Sandhatri apartments again found no mentions outside our site (results were unrelated brands such as Aparna Amaravati One and Sandhar Group).
 
 ## Search Console links report
 2026-12-02: the Links report said "Processing data, please check again in a day or so", so no linking sites could be noted yet.
 2026-12-03: still "Processing data", no linking sites yet.
 2026-12-04: still "Processing data", no linking sites yet.
+2026-12-06: still "Processing data", no linking sites yet.
