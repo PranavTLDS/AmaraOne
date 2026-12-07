@@ -22,6 +22,9 @@ Contact pages were not verified yet; the daily routine opens them and fills in r
 | 2026-12-06 | Construction World (constructionworld.in) | Construction and real estate magazine that reports Amaravati projects and covered the September 2025 GST rate changes for housing | /blog/gst-stamp-duty-and-registration-charges-on-a-new-flat-in-ap/ | not contacted. URL: https://www.constructionworld.in/latest-construction-news/real-estate-news/amaravati-projects-worth-rs-813.17-billion-proposed/77642 . Contact page: https://www.constructionworld.in/contact-us . Email seen on contact page: info@constructionworld.in |
 | 2026-12-06 | Asianet Newsable (newsable.asianetnews.com) | Published "Real Estate: Mangalagiri Emerges as Andhra Pradesh's Next Cyber City Hub" on 2026-02-13 (author Ajay Joseph) | /blog/why-mangalagiri-is-gaining-attention-near-amaravati/ | not contacted. URL: https://newsable.asianetnews.com/gallery/business/real-estate-mangalagiri-emerges-as-andhra-pradeshs-next-cyber-city-hub-h76ovdc . Contact page: https://newsable.asianetnews.com/about-us . Staff emails appear in the page source but their roles are not shown, so pick the right desk on the about page |
 | 2026-12-06 | Square Yards (squareyards.com) | Property portal whose blog covers Amaravati (rail link story, 2026-11-17) and lists Mangalagiri projects; its post property page says listing is free for property owners, builder terms not shown | /blog/is-mangalagiri-inside-the-amaravati-capital-region/ | check listing terms. Post property page: https://www.squareyards.com/post-property . Contact page: https://www.squareyards.com/contactus . Email seen on blog pages: connect@squareyards.com . Needs your account |
+| 2026-12-07 | Address of Choice (addressofchoice.com) | Property portal with Vijayawada and Mangalagiri pages, for example 3 BHK flats under 80 lakhs in Mangalagiri, and a builders section; listing terms not seen | /blog/tds-on-buying-a-flat-form-141-guide/ | not contacted. URL: https://www.addressofchoice.com/vijayawada/mangalagiri/3-bhk-flats-under-80-lakhs . Contact page: https://www.addressofchoice.com/contact-us . Email seen on contact page: info@addressofchoice.com |
+| 2026-12-07 | Home First Finance blog (homefirstindia.com) | Housing finance company blog with a complete guide to AP RERA; its readers are home loan buyers who also need the TDS rule | /blog/tds-on-buying-a-flat-form-141-guide/ | not contacted. URL: https://homefirstindia.com/blog/article/aprera-andhra-pradesh-real-estate-regulatory-authority-a-complete-guide/ . Contact page: https://homefirstindia.com/contact (form loads by script, no email seen there). Email seen on blog pages: loanfirst@homefirstindia.com |
+| 2026-12-07 | PropertyWala (propertywala.com) | Property portal with a Vijayawada property guide that discusses Mangalagiri and Tadepalli; header says "Advertise Property FREE" and it has a projects section | / | check listing terms. URL: https://propertywala.com/vijayawada_andhra_pradesh . Contact page: https://propertywala.com/contact (form only, no email shown). Needs your account |
 
 ## Draft email (personalise the first line)
 
@@ -83,12 +86,36 @@ Subject: Listing a Mangalagiri project as a developer
 
 Hello team, we are Sandhatri Group, developer of AMARA ONE on Haailand Road, Mangalagiri. Your post property page says listing is free for owners. Could you tell us whether a developer can list a project, whether there is any cost, and whether the listing can link to https://sandhatrigroup.com/ ? Thank you, <your name>, Sandhatri Group.
 
+## Draft email for Address of Choice (2026-12-07)
+
+Subject: A buyer guide for your Mangalagiri flat listings
+
+Hello team, I saw your page on 3 BHK flats in Mangalagiri. Many flats in that range are priced near or above 50 lakh rupees, where the buyer has to deduct 1% TDS and file Form 141. We published a plain guide to that rule, linked to the Income Tax Department sources: https://sandhatrigroup.com/blog/tds-on-buying-a-flat-form-141-guide/ If it helps your buyers, we would be glad if you linked to it. We would also like to know whether a developer can list a project in your builders section. Thank you, <your name>, Sandhatri Group.
+
+## Draft email for Home First Finance (2026-12-07)
+
+Subject: A companion resource to your AP RERA guide
+
+Hello team, I read your complete guide to AP RERA. Home loan customers buying a flat of 50 lakh rupees or more also have to deduct 1% TDS and file the new Form 141, which replaced Form 26QB. We wrote a sourced explainer that walks through the steps: https://sandhatrigroup.com/blog/tds-on-buying-a-flat-form-141-guide/ If it is useful to your readers, you are welcome to reference it. Thank you, <your name>, Sandhatri Group.
+
+## Draft message for PropertyWala contact form (2026-12-07)
+
+Hello team, we are Sandhatri Group, developer of AMARA ONE on Haailand Road, Mangalagiri. Your site offers free property advertising. Could you tell us whether a developer can add a project to your projects section, whether there is any cost, and whether the listing can link to https://sandhatrigroup.com/ ? Thank you, <your name>, Sandhatri Group.
+
 ## Unlinked mentions
 2026-12-04: web searches for AMARA ONE Mangalagiri and Sandhatri found no mentions outside our site.
 2026-12-06: searches for "AMARA ONE" Mangalagiri, "Sandhatri Group" and Sandhatri apartments again found no mentions outside our site (results were unrelated brands such as Aparna Amaravati One and Sandhar Group).
+2026-12-07: searches for "AMARA ONE" Mangalagiri, "Sandhatri Group" and Sandhatri apartments found no mentions outside our site (results were unrelated projects such as Aparna Amaravati One and other Mangalagiri listings).
 
 ## Search Console links report
 2026-12-02: the Links report said "Processing data, please check again in a day or so", so no linking sites could be noted yet.
 2026-12-03: still "Processing data", no linking sites yet.
 2026-12-04: still "Processing data", no linking sites yet.
 2026-12-06: still "Processing data", no linking sites yet.
+2026-12-07: still "Processing data", no linking sites yet.
+
+## Broken link opportunities
+2026-12-07 (Monday): checked outbound links on five AP RERA guides (homefirstindia.com, bajajfinserv.in, tatacapital.com, bb.bankbazaar.com; nobroker.in blocked the request). No link returned 404 or 410 or failed to resolve apart from a bare static asset domain on bankbazaar, which is not an opportunity. Nothing to record.
+
+## Follow ups
+2026-12-07: no entries are marked contacted, so no follow ups are due.
