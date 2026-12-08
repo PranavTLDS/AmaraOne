@@ -51,7 +51,7 @@ export function buildHead(c) {
   if (s.bing_verification) L.push(`<meta name="msvalidate.01" content="${attr(s.bing_verification)}">`);
   L.push(`<link rel="alternate" type="application/rss+xml" title="${attr(s.blog_title || "Journal")}" href="/rss.xml">`);
   const ld = [...(c.jsonld || [])];
-  const AREA = { "/mangalagiri/": "Mangalagiri", "/vijayawada/": "Vijayawada", "/guntur/": "Guntur" }[c.path];
+  const AREA = { "/mangalagiri": "Mangalagiri", "/vijayawada": "Vijayawada", "/guntur": "Guntur" }[c.path.replace(/\/$/, "")];
   if (AREA) ld.push({ ...orgSchema(s, base), areaServed: { "@type": "City", name: AREA }, description: "Real estate developer of AMARA ONE luxury flats on Haailand Road, Mangalagiri, for buyers in " + AREA + "." });
   if (c.path === "/") { ld.push(orgSchema(s, base)); ld.push({ "@context": "https://schema.org", "@type": "WebSite", name: s.site_name || "Sandhatri Amara One", url: base + "/" }); }
   else if (!c.noCrumbs) ld.push({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: base + "/" }, { "@type": "ListItem", position: 2, name: (c.title || "").split(/\s[—|-]\s/)[0], item: c.canonical || base + c.path }] });

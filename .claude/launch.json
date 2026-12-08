@@ -9,6 +9,15 @@
         "8080"
       ],
       "port": 8080
+    },
+    {
+      "name": "amara-alt",
+      "runtimeExecutable": "/opt/homebrew/bin/python3",
+      "runtimeArgs": [
+        "serve.py",
+        "8777"
+      ],
+      "port": 8777
     }
   ]
 }
