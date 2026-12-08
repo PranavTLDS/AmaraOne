@@ -25,6 +25,9 @@ Contact pages were not verified yet; the daily routine opens them and fills in r
 | 2026-12-07 | Address of Choice (addressofchoice.com) | Property portal with Vijayawada and Mangalagiri pages, for example 3 BHK flats under 80 lakhs in Mangalagiri, and a builders section; listing terms not seen | /blog/tds-on-buying-a-flat-form-141-guide/ | not contacted. URL: https://www.addressofchoice.com/vijayawada/mangalagiri/3-bhk-flats-under-80-lakhs . Contact page: https://www.addressofchoice.com/contact-us . Email seen on contact page: info@addressofchoice.com |
 | 2026-12-07 | Home First Finance blog (homefirstindia.com) | Housing finance company blog with a complete guide to AP RERA; its readers are home loan buyers who also need the TDS rule | /blog/tds-on-buying-a-flat-form-141-guide/ | not contacted. URL: https://homefirstindia.com/blog/article/aprera-andhra-pradesh-real-estate-regulatory-authority-a-complete-guide/ . Contact page: https://homefirstindia.com/contact (form loads by script, no email seen there). Email seen on blog pages: loanfirst@homefirstindia.com |
 | 2026-12-07 | PropertyWala (propertywala.com) | Property portal with a Vijayawada property guide that discusses Mangalagiri and Tadepalli; header says "Advertise Property FREE" and it has a projects section | / | check listing terms. URL: https://propertywala.com/vijayawada_andhra_pradesh . Contact page: https://propertywala.com/contact (form only, no email shown). Needs your account |
+| 2026-12-08 | CourtKutchehry (courtkutchehry.com) | Legal guide site with a blog post on carpet area rules under RERA and buyer rights; our new carpet area guide adds the Andhra Pradesh angle | /blog/carpet-area-vs-built-up-area-rera-andhra-pradesh/ | not contacted. Page: https://courtkutchehry.com/blog/carpet-area-rules-under-rera-buyer-rights-guide . Contact page: https://courtkutchehry.com/contact (support@courtkutchehry.com seen there) |
+| 2026-12-08 | The Hans India (thehansindia.com) | Regional daily that reports Amaravati and Vijayawada Guntur real estate, for example "Real estate on deathbed in Amaravati" | /blog/is-mangalagiri-inside-the-amaravati-capital-region/ | not contacted. Page: https://thehansindia.com/business/real-estate-on-deathbed-in-amaravati-596925 . Contact page not found (contact URLs returned 404); find the business desk contact on the site before sending |
+| 2026-12-08 | Maps of India, My India (mapsofindia.com/my-india) | Publishes city opinion pieces including "Amaravati, a dream turning into a nightmare"; footer has Contact Us and Link to Us links | /blog/is-mangalagiri-inside-the-amaravati-capital-region/ | not contacted. Page: https://mapsofindia.com/my-india/cities/amaravati-a-dream-turning-into-a-nightmare . Contact address not verified (contact URLs tried returned 404) |
 
 ## Draft email (personalise the first line)
 
@@ -102,10 +105,29 @@ Hello team, I read your complete guide to AP RERA. Home loan customers buying a 
 
 Hello team, we are Sandhatri Group, developer of AMARA ONE on Haailand Road, Mangalagiri. Your site offers free property advertising. Could you tell us whether a developer can add a project to your projects section, whether there is any cost, and whether the listing can link to https://sandhatrigroup.com/ ? Thank you, <your name>, Sandhatri Group.
 
+## Draft email for CourtKutchehry (2026-12-08)
+
+Subject: An Andhra Pradesh companion to your carpet area guide
+
+Hello team, I read your guide to carpet area rules under RERA. We published a plain explainer for buyers in Andhra Pradesh that quotes section 2(k) and shows how to check the carpet area on the AP RERA portal and in the agreement for sale: https://sandhatrigroup.com/blog/carpet-area-vs-built-up-area-rera-andhra-pradesh/ If it is useful for readers from the state, you are welcome to link to it. Thank you, <your name>, Sandhatri Group.
+
+## Draft email for The Hans India (2026-12-08)
+
+Subject: A sourced explainer on Mangalagiri and the capital region
+
+Hello team, I follow your reporting on Amaravati and the Vijayawada Guntur property market. Readers often ask whether Mangalagiri falls inside the capital region. We wrote a plain explainer with links to the official sources: https://sandhatrigroup.com/blog/is-mangalagiri-inside-the-amaravati-capital-region/ Happy to share background for any future story. Thank you, <your name>, Sandhatri Group.
+
+## Draft email for Maps of India, My India (2026-12-08)
+
+Subject: Background for your Amaravati city pieces
+
+Hello team, I read your piece on Amaravati. For readers trying to understand where Mangalagiri sits in the capital region, we published a sourced explainer: https://sandhatrigroup.com/blog/is-mangalagiri-inside-the-amaravati-capital-region/ If it helps, you are welcome to reference it. Thank you, <your name>, Sandhatri Group.
+
 ## Unlinked mentions
 2026-12-04: web searches for AMARA ONE Mangalagiri and Sandhatri found no mentions outside our site.
 2026-12-06: searches for "AMARA ONE" Mangalagiri, "Sandhatri Group" and Sandhatri apartments again found no mentions outside our site (results were unrelated brands such as Aparna Amaravati One and Sandhar Group).
 2026-12-07: searches for "AMARA ONE" Mangalagiri, "Sandhatri Group" and Sandhatri apartments found no mentions outside our site (results were unrelated projects such as Aparna Amaravati One and other Mangalagiri listings).
+2026-12-08: searches for "AMARA ONE" Mangalagiri, "Sandhatri Group" and Sandhatri apartments found no mentions outside our site (results were unrelated projects such as Aparna Amaravati One, Sattva Amara and Deevyashakti Amara).
 
 ## Search Console links report
 2026-12-02: the Links report said "Processing data, please check again in a day or so", so no linking sites could be noted yet.
@@ -113,9 +135,11 @@ Hello team, we are Sandhatri Group, developer of AMARA ONE on Haailand Road, Man
 2026-12-04: still "Processing data", no linking sites yet.
 2026-12-06: still "Processing data", no linking sites yet.
 2026-12-07: still "Processing data", no linking sites yet.
+2026-12-08: not checked; Claude in Chrome was not connected during the run.
 
 ## Broken link opportunities
 2026-12-07 (Monday): checked outbound links on five AP RERA guides (homefirstindia.com, bajajfinserv.in, tatacapital.com, bb.bankbazaar.com; nobroker.in blocked the request). No link returned 404 or 410 or failed to resolve apart from a bare static asset domain on bankbazaar, which is not an opportunity. Nothing to record.
 
 ## Follow ups
 2026-12-07: no entries are marked contacted, so no follow ups are due.
+2026-12-08: no entries are marked contacted, so no follow ups are due.
