@@ -1,34 +1,38 @@
 {
  "/about/": {
-  "hash": "caff02330576e2e3c2519eac33d0c2b669318dbd",
-  "date": "2026-12-01"
+  "hash": "970167897f8aacda703604a3b9d381c3098cfd20",
+  "date": "2026-12-08"
  },
  "/amenities/": {
-  "hash": "0ac9c09da549a7c1939ef845dffa2580d8e2299f",
-  "date": "2026-12-01"
+  "hash": "3b4ba17f425f2957e4ebfbf18d2e395d6690f709",
+  "date": "2026-12-08"
  },
  "/contact/": {
-  "hash": "2b48a8d8d58f44f5d616409c8778b90218f3876d",
-  "date": "2026-12-01"
+  "hash": "0b4a97aa5ccb988cb5b79036c196f1626e3c1239",
+  "date": "2026-12-08"
  },
  "/gallery/": {
-  "hash": "8fb3924e64b6378f0f3c7ee6574d08ce8684fee1",
-  "date": "2026-12-01"
+  "hash": "9076343fad48c0fbbca6d509db74d43df1c36151",
+  "date": "2026-12-08"
  },
  "/guntur/": {
-  "hash": "250a2fc64a80ee338f0a4c6928adec1daac984cb",
-  "date": "2026-12-01"
+  "hash": "66d1d92b0c27b9bc8c088d035863839675feb2d1",
+  "date": "2026-12-08"
  },
  "/": {
-  "hash": "3510f026ea4af4b9ae0cdd0751f573cc2fec2dff",
-  "date": "2026-12-01"
+  "hash": "ee196ad429d37f8c76c2985ecd564e10bf4b352b",
+  "date": "2026-12-08"
  },
  "/interior/": {
-  "hash": "a17610f8bc00d955f266669f699cad52ee5a6f18",
-  "date": "2026-12-01"
+  "hash": "f4e98db30f2109712a1d4b64daf69a8fc610a416",
+  "date": "2026-12-08"
  },
  "/vijayawada/": {
-  "hash": "46388095b1c5d874cdf5c5c0057bf5c8d562c7a1",
-  "date": "2026-12-01"
+  "hash": "63937164b4fad73b7cf064b3b89cef224cb36e83",
+  "date": "2026-12-08"
+ },
+ "/mangalagiri/": {
+  "hash": "a21e78a6409d7857611649c07b13776f35238fca",
+  "date": "2026-12-08"
  }
 }
