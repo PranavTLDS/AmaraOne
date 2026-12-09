@@ -28,6 +28,7 @@ Contact pages were not verified yet; the daily routine opens them and fills in r
 | 2026-12-08 | CourtKutchehry (courtkutchehry.com) | Legal guide site with a blog post on carpet area rules under RERA and buyer rights; our new carpet area guide adds the Andhra Pradesh angle | /blog/carpet-area-vs-built-up-area-rera-andhra-pradesh/ | not contacted. Page: https://courtkutchehry.com/blog/carpet-area-rules-under-rera-buyer-rights-guide . Contact page: https://courtkutchehry.com/contact (support@courtkutchehry.com seen there) |
 | 2026-12-08 | The Hans India (thehansindia.com) | Regional daily that reports Amaravati and Vijayawada Guntur real estate, for example "Real estate on deathbed in Amaravati" | /blog/is-mangalagiri-inside-the-amaravati-capital-region/ | not contacted. Page: https://thehansindia.com/business/real-estate-on-deathbed-in-amaravati-596925 . Contact page not found (contact URLs returned 404); find the business desk contact on the site before sending |
 | 2026-12-08 | Maps of India, My India (mapsofindia.com/my-india) | Publishes city opinion pieces including "Amaravati, a dream turning into a nightmare"; footer has Contact Us and Link to Us links | /blog/is-mangalagiri-inside-the-amaravati-capital-region/ | not contacted. Page: https://mapsofindia.com/my-india/cities/amaravati-a-dream-turning-into-a-nightmare . Contact address not verified (contact URLs tried returned 404) |
+| 2026-12-09 | Ghar.tv (ghar.tv) | Property portal that already lists many Mangalagiri projects (for example Manjeera Monarch, Suchira Aasritha Paradise, SLV Amaravathi Pride area listings) and offers free listings for owners, agents and developers | / and /mangalagiri/ | not contacted. Free plan page: https://ghar.tv/owner-plans . Contact page: https://www.ghar.tv/contact.php (contact form, support phone shown on site). Paid developer marketing also exists; use only the free listing |
 
 ## Draft email (personalise the first line)
 
@@ -123,11 +124,16 @@ Subject: Background for your Amaravati city pieces
 
 Hello team, I read your piece on Amaravati. For readers trying to understand where Mangalagiri sits in the capital region, we published a sourced explainer: https://sandhatrigroup.com/blog/is-mangalagiri-inside-the-amaravati-capital-region/ If it helps, you are welcome to reference it. Thank you, <your name>, Sandhatri Group.
 
+## Draft message for Ghar.tv contact form (2026-12-09)
+
+Hello Ghar.tv team, we are Sandhatri Group, developer of AMARA ONE on Haailand Road, Mangalagiri. We noticed your site lists several projects in Mangalagiri and offers free listings. Could you tell us how a developer can add a RERA registered project under the free plan, and whether the project page can show a link to our website https://sandhatrigroup.com/ ? We are happy to share verified project details and photos. Thank you, <your name>, Sandhatri Group.
+
 ## Unlinked mentions
 2026-12-04: web searches for AMARA ONE Mangalagiri and Sandhatri found no mentions outside our site.
 2026-12-06: searches for "AMARA ONE" Mangalagiri, "Sandhatri Group" and Sandhatri apartments again found no mentions outside our site (results were unrelated brands such as Aparna Amaravati One and Sandhar Group).
 2026-12-07: searches for "AMARA ONE" Mangalagiri, "Sandhatri Group" and Sandhatri apartments found no mentions outside our site (results were unrelated projects such as Aparna Amaravati One and other Mangalagiri listings).
 2026-12-08: searches for "AMARA ONE" Mangalagiri, "Sandhatri Group" and Sandhatri apartments found no mentions outside our site (results were unrelated projects such as Aparna Amaravati One, Sattva Amara and Deevyashakti Amara).
+2026-12-09: searches for "AMARA ONE" Mangalagiri, "Sandhatri Group" and Sandhatri apartments found no mentions outside our site (results were unrelated projects such as Aparna Amaravati One and SLV Amaravathi Pride).
 
 ## Search Console links report
 2026-12-02: the Links report said "Processing data, please check again in a day or so", so no linking sites could be noted yet.
@@ -136,6 +142,7 @@ Hello team, I read your piece on Amaravati. For readers trying to understand whe
 2026-12-06: still "Processing data", no linking sites yet.
 2026-12-07: still "Processing data", no linking sites yet.
 2026-12-08: not checked; Claude in Chrome was not connected during the run.
+2026-12-09: not checked; Claude in Chrome was not connected during the run.
 
 ## Broken link opportunities
 2026-12-07 (Monday): checked outbound links on five AP RERA guides (homefirstindia.com, bajajfinserv.in, tatacapital.com, bb.bankbazaar.com; nobroker.in blocked the request). No link returned 404 or 410 or failed to resolve apart from a bare static asset domain on bankbazaar, which is not an opportunity. Nothing to record.
@@ -143,3 +150,4 @@ Hello team, I read your piece on Amaravati. For readers trying to understand whe
 ## Follow ups
 2026-12-07: no entries are marked contacted, so no follow ups are due.
 2026-12-08: no entries are marked contacted, so no follow ups are due.
+2026-12-09: no entries are marked contacted, so no follow ups are due.
