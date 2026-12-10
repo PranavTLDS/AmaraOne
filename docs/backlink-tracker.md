@@ -29,6 +29,8 @@ Contact pages were not verified yet; the daily routine opens them and fills in r
 | 2026-12-08 | The Hans India (thehansindia.com) | Regional daily that reports Amaravati and Vijayawada Guntur real estate, for example "Real estate on deathbed in Amaravati" | /blog/is-mangalagiri-inside-the-amaravati-capital-region/ | not contacted. Page: https://thehansindia.com/business/real-estate-on-deathbed-in-amaravati-596925 . Contact page not found (contact URLs returned 404); find the business desk contact on the site before sending |
 | 2026-12-08 | Maps of India, My India (mapsofindia.com/my-india) | Publishes city opinion pieces including "Amaravati, a dream turning into a nightmare"; footer has Contact Us and Link to Us links | /blog/is-mangalagiri-inside-the-amaravati-capital-region/ | not contacted. Page: https://mapsofindia.com/my-india/cities/amaravati-a-dream-turning-into-a-nightmare . Contact address not verified (contact URLs tried returned 404) |
 | 2026-12-09 | Ghar.tv (ghar.tv) | Property portal that already lists many Mangalagiri projects (for example Manjeera Monarch, Suchira Aasritha Paradise, SLV Amaravathi Pride area listings) and offers free listings for owners, agents and developers | / and /mangalagiri/ | not contacted. Free plan page: https://ghar.tv/owner-plans . Contact page: https://www.ghar.tv/contact.php (contact form, support phone shown on site). Paid developer marketing also exists; use only the free listing |
+| 2026-12-10 | indiaemi.com | Free home loan calculator site with a dated page on home loan tax and RBI rule changes; its prepayment and stamp duty tools suit buyers reading our RBI home loan guide | /blog/home-loan-for-under-construction-flat-rbi-rules-andhra-pradesh/ | not contacted. Page: https://indiaemi.com/whats-changed.html . Contact page: https://indiaemi.com/contact.html . Email seen: contactus@indiaemi.com |
+| 2026-12-10 | PropNewz (propnewz.com) | Property news and projects site for Bengaluru and Hyderabad buyers; published "Bank vs HFC Home Loan Rules Compared" on 2026-11-03, relevant to metro buyers looking at Andhra Pradesh | /blog/buying-an-apartment-in-mangalagiri-from-hyderabad-bengaluru-or-abroad/ | not contacted. Page: https://www.propnewz.com/blog/bank-vs-housing-finance-company-home-loan-rbi-rules-compared-ltv-plot-3-years-builder-consent-60-day-exit-nhb-complaints-bengaluru-buyer-2026-11-03 . Contact page: https://www.propnewz.com/contact-us (form). Email seen: contact@propnewz.com |
 
 ## Draft email (personalise the first line)
 
@@ -128,12 +130,25 @@ Hello team, I read your piece on Amaravati. For readers trying to understand whe
 
 Hello Ghar.tv team, we are Sandhatri Group, developer of AMARA ONE on Haailand Road, Mangalagiri. We noticed your site lists several projects in Mangalagiri and offers free listings. Could you tell us how a developer can add a RERA registered project under the free plan, and whether the project page can show a link to our website https://sandhatrigroup.com/ ? We are happy to share verified project details and photos. Thank you, <your name>, Sandhatri Group.
 
+## Draft email for indiaemi.com (2026-12-10)
+
+Subject: A sourced note on RBI home loan rules for under construction flats
+
+Hello team, I found your page that tracks changes to home loan tax and RBI rules by date, and your prepayment tools are genuinely handy. We published a plain guide that quotes the RBI Credit Facilities Directions on loan to value limits, stage wise release for under construction flats and the end of prepayment charges on floating rate loans: https://sandhatrigroup.com/blog/home-loan-for-under-construction-flat-rbi-rules-andhra-pradesh/ If it helps your readers, we would be glad if you referenced it. Thank you, <your name>, Sandhatri Group.
+
+## Draft email for PropNewz (2026-12-10)
+
+Subject: For your readers in Bengaluru and Hyderabad looking at Andhra Pradesh
+
+Hello PropNewz team, I read your comparison of bank and housing finance company home loan rules. Some of your Bengaluru and Hyderabad readers also look at homes near Amaravati, and we wrote a plain guide for buyers doing that from another city or abroad: https://sandhatrigroup.com/blog/buying-an-apartment-in-mangalagiri-from-hyderabad-bengaluru-or-abroad/ If it fits a future piece, we would be glad if you linked to it, and we are happy to answer questions about the Mangalagiri market. Thank you, <your name>, Sandhatri Group.
+
 ## Unlinked mentions
 2026-12-04: web searches for AMARA ONE Mangalagiri and Sandhatri found no mentions outside our site.
 2026-12-06: searches for "AMARA ONE" Mangalagiri, "Sandhatri Group" and Sandhatri apartments again found no mentions outside our site (results were unrelated brands such as Aparna Amaravati One and Sandhar Group).
 2026-12-07: searches for "AMARA ONE" Mangalagiri, "Sandhatri Group" and Sandhatri apartments found no mentions outside our site (results were unrelated projects such as Aparna Amaravati One and other Mangalagiri listings).
 2026-12-08: searches for "AMARA ONE" Mangalagiri, "Sandhatri Group" and Sandhatri apartments found no mentions outside our site (results were unrelated projects such as Aparna Amaravati One, Sattva Amara and Deevyashakti Amara).
 2026-12-09: searches for "AMARA ONE" Mangalagiri, "Sandhatri Group" and Sandhatri apartments found no mentions outside our site (results were unrelated projects such as Aparna Amaravati One and SLV Amaravathi Pride).
+2026-12-10: searches for "AMARA ONE" Mangalagiri, "Sandhatri Group" and Sandhatri apartments found no mentions outside our site (results were unrelated, such as Mangalagiri One in Visakhapatnam and general Mangalagiri listings).
 
 ## Search Console links report
 2026-12-02: the Links report said "Processing data, please check again in a day or so", so no linking sites could be noted yet.
@@ -143,6 +158,7 @@ Hello Ghar.tv team, we are Sandhatri Group, developer of AMARA ONE on Haailand R
 2026-12-07: still "Processing data", no linking sites yet.
 2026-12-08: not checked; Claude in Chrome was not connected during the run.
 2026-12-09: not checked; Claude in Chrome was not connected during the run.
+2026-12-10: still "Processing data", no linking sites yet.
 
 ## Broken link opportunities
 2026-12-07 (Monday): checked outbound links on five AP RERA guides (homefirstindia.com, bajajfinserv.in, tatacapital.com, bb.bankbazaar.com; nobroker.in blocked the request). No link returned 404 or 410 or failed to resolve apart from a bare static asset domain on bankbazaar, which is not an opportunity. Nothing to record.
@@ -151,3 +167,4 @@ Hello Ghar.tv team, we are Sandhatri Group, developer of AMARA ONE on Haailand R
 2026-12-07: no entries are marked contacted, so no follow ups are due.
 2026-12-08: no entries are marked contacted, so no follow ups are due.
 2026-12-09: no entries are marked contacted, so no follow ups are due.
+2026-12-10: no entries are marked contacted, so no follow ups are due.
