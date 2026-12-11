@@ -31,6 +31,7 @@ Contact pages were not verified yet; the daily routine opens them and fills in r
 | 2026-12-09 | Ghar.tv (ghar.tv) | Property portal that already lists many Mangalagiri projects (for example Manjeera Monarch, Suchira Aasritha Paradise, SLV Amaravathi Pride area listings) and offers free listings for owners, agents and developers | / and /mangalagiri/ | not contacted. Free plan page: https://ghar.tv/owner-plans . Contact page: https://www.ghar.tv/contact.php (contact form, support phone shown on site). Paid developer marketing also exists; use only the free listing |
 | 2026-12-10 | indiaemi.com | Free home loan calculator site with a dated page on home loan tax and RBI rule changes; its prepayment and stamp duty tools suit buyers reading our RBI home loan guide | /blog/home-loan-for-under-construction-flat-rbi-rules-andhra-pradesh/ | not contacted. Page: https://indiaemi.com/whats-changed.html . Contact page: https://indiaemi.com/contact.html . Email seen: contactus@indiaemi.com |
 | 2026-12-10 | PropNewz (propnewz.com) | Property news and projects site for Bengaluru and Hyderabad buyers; published "Bank vs HFC Home Loan Rules Compared" on 2026-11-03, relevant to metro buyers looking at Andhra Pradesh | /blog/buying-an-apartment-in-mangalagiri-from-hyderabad-bengaluru-or-abroad/ | not contacted. Page: https://www.propnewz.com/blog/bank-vs-housing-finance-company-home-loan-rbi-rules-compared-ltv-plot-3-years-builder-consent-60-day-exit-nhb-complaints-bengaluru-buyer-2026-11-03 . Contact page: https://www.propnewz.com/contact-us (form). Email seen: contact@propnewz.com |
+| 2026-12-11 | NRI Information (nriinformation.com) | Long running NRI guidance site with an article on builders delaying possession (updated 2026-09-27); its contact page says it does not endorse any business, so propose the guide only as a reader resource | /blog/flat-possession-delay-rera-refund-interest-complaint-andhra-pradesh/ | not contacted. Page: https://nriinformation.com/property/builder-delaying-possession . Contact page: https://nriinformation.com/contact . Email seen on contact page: vkchand@nriinformation.com |
 
 ## Draft email (personalise the first line)
 
@@ -142,6 +143,12 @@ Subject: For your readers in Bengaluru and Hyderabad looking at Andhra Pradesh
 
 Hello PropNewz team, I read your comparison of bank and housing finance company home loan rules. Some of your Bengaluru and Hyderabad readers also look at homes near Amaravati, and we wrote a plain guide for buyers doing that from another city or abroad: https://sandhatrigroup.com/blog/buying-an-apartment-in-mangalagiri-from-hyderabad-bengaluru-or-abroad/ If it fits a future piece, we would be glad if you linked to it, and we are happy to answer questions about the Mangalagiri market. Thank you, <your name>, Sandhatri Group.
 
+## Draft email for NRI Information (2026-12-11)
+
+Subject: An Andhra Pradesh note for your article on delayed possession
+
+Hello V. K. Chand, I read your article on what to do when a builder keeps delaying possession, and the point that the right forum depends on the state stood out. We wrote a plain guide for Andhra Pradesh covering the AP RERA complaint forms, the fee order and the appeal time, with links to the sources: https://sandhatrigroup.com/blog/flat-possession-delay-rera-refund-interest-complaint-andhra-pradesh/ We are a developer in Mangalagiri, so please treat it only as a reference for readers if you find it accurate and useful. Thank you, <your name>, Sandhatri Group.
+
 ## Unlinked mentions
 2026-12-04: web searches for AMARA ONE Mangalagiri and Sandhatri found no mentions outside our site.
 2026-12-06: searches for "AMARA ONE" Mangalagiri, "Sandhatri Group" and Sandhatri apartments again found no mentions outside our site (results were unrelated brands such as Aparna Amaravati One and Sandhar Group).
@@ -149,6 +156,7 @@ Hello PropNewz team, I read your comparison of bank and housing finance company 
 2026-12-08: searches for "AMARA ONE" Mangalagiri, "Sandhatri Group" and Sandhatri apartments found no mentions outside our site (results were unrelated projects such as Aparna Amaravati One, Sattva Amara and Deevyashakti Amara).
 2026-12-09: searches for "AMARA ONE" Mangalagiri, "Sandhatri Group" and Sandhatri apartments found no mentions outside our site (results were unrelated projects such as Aparna Amaravati One and SLV Amaravathi Pride).
 2026-12-10: searches for "AMARA ONE" Mangalagiri, "Sandhatri Group" and Sandhatri apartments found no mentions outside our site (results were unrelated, such as Mangalagiri One in Visakhapatnam and general Mangalagiri listings).
+2026-12-11: a search for AMARA ONE and Sandhatri found no mentions outside our site (results were unrelated projects such as Aparna Amaravati One and SLV Amaravati Pride).
 
 ## Search Console links report
 2026-12-02: the Links report said "Processing data, please check again in a day or so", so no linking sites could be noted yet.
@@ -159,6 +167,7 @@ Hello PropNewz team, I read your comparison of bank and housing finance company 
 2026-12-08: not checked; Claude in Chrome was not connected during the run.
 2026-12-09: not checked; Claude in Chrome was not connected during the run.
 2026-12-10: still "Processing data", no linking sites yet.
+2026-12-11: not checked; the Google account in Chrome has no access to the property and the other account asks for sign in.
 
 ## Broken link opportunities
 2026-12-07 (Monday): checked outbound links on five AP RERA guides (homefirstindia.com, bajajfinserv.in, tatacapital.com, bb.bankbazaar.com; nobroker.in blocked the request). No link returned 404 or 410 or failed to resolve apart from a bare static asset domain on bankbazaar, which is not an opportunity. Nothing to record.
@@ -168,3 +177,4 @@ Hello PropNewz team, I read your comparison of bank and housing finance company 
 2026-12-08: no entries are marked contacted, so no follow ups are due.
 2026-12-09: no entries are marked contacted, so no follow ups are due.
 2026-12-10: no entries are marked contacted, so no follow ups are due.
+2026-12-11: no entries are marked contacted, so no follow ups are due.
