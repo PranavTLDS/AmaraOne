@@ -178,3 +178,4 @@ Hello V. K. Chand, I read your article on what to do when a builder keeps delayi
 2026-12-09: no entries are marked contacted, so no follow ups are due.
 2026-12-10: no entries are marked contacted, so no follow ups are due.
 2026-12-11: no entries are marked contacted, so no follow ups are due.
+2026-12-12: no entries are marked contacted, so no follow ups are due. No new prospects were researched today and the Links report could not be read (Chrome account has no property access).
