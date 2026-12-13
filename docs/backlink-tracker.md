@@ -32,6 +32,8 @@ Contact pages were not verified yet; the daily routine opens them and fills in r
 | 2026-12-10 | indiaemi.com | Free home loan calculator site with a dated page on home loan tax and RBI rule changes; its prepayment and stamp duty tools suit buyers reading our RBI home loan guide | /blog/home-loan-for-under-construction-flat-rbi-rules-andhra-pradesh/ | not contacted. Page: https://indiaemi.com/whats-changed.html . Contact page: https://indiaemi.com/contact.html . Email seen: contactus@indiaemi.com |
 | 2026-12-10 | PropNewz (propnewz.com) | Property news and projects site for Bengaluru and Hyderabad buyers; published "Bank vs HFC Home Loan Rules Compared" on 2026-11-03, relevant to metro buyers looking at Andhra Pradesh | /blog/buying-an-apartment-in-mangalagiri-from-hyderabad-bengaluru-or-abroad/ | not contacted. Page: https://www.propnewz.com/blog/bank-vs-housing-finance-company-home-loan-rbi-rules-compared-ltv-plot-3-years-builder-consent-60-day-exit-nhb-complaints-bengaluru-buyer-2026-11-03 . Contact page: https://www.propnewz.com/contact-us (form). Email seen: contact@propnewz.com |
 | 2026-12-11 | NRI Information (nriinformation.com) | Long running NRI guidance site with an article on builders delaying possession (updated 2026-09-27); its contact page says it does not endorse any business, so propose the guide only as a reader resource | /blog/flat-possession-delay-rera-refund-interest-complaint-andhra-pradesh/ | not contacted. Page: https://nriinformation.com/property/builder-delaying-possession . Contact page: https://nriinformation.com/contact . Email seen on contact page: vkchand@nriinformation.com |
+| 2026-12-13 | ADDA blog (blog.ind.adda.io) | Apartment community software blog; published a March 2026 article on maintenance invoices and association questions | /blog/apartment-maintenance-charges-owners-association-rules-andhra-pradesh/ | not contacted. Page: https://blog.ind.adda.io/2026/03/cam-invoices-apartment-communities-rwa-questions/ . Contact page: https://ind.adda.io/contact-us (no email seen) |
+| 2026-12-13 | CommonFloor (commonfloor.com) | Property portal with a guide to apartment maintenance charges | /blog/apartment-maintenance-charges-owners-association-rules-andhra-pradesh/ | not contacted. Page: https://www.commonfloor.com/blog/maintenance-charge-for-apartments-a-guide-44632.html . Contact page: https://www.commonfloor.com/contactus . Email seen on contact page: support@commonfloor.com |
 
 ## Draft email (personalise the first line)
 
@@ -149,6 +151,16 @@ Subject: An Andhra Pradesh note for your article on delayed possession
 
 Hello V. K. Chand, I read your article on what to do when a builder keeps delaying possession, and the point that the right forum depends on the state stood out. We wrote a plain guide for Andhra Pradesh covering the AP RERA complaint forms, the fee order and the appeal time, with links to the sources: https://sandhatrigroup.com/blog/flat-possession-delay-rera-refund-interest-complaint-andhra-pradesh/ We are a developer in Mangalagiri, so please treat it only as a reference for readers if you find it accurate and useful. Thank you, <your name>, Sandhatri Group.
 
+## Draft message for ADDA blog contact form (2026-12-13)
+
+Hello team, I read your article on maintenance invoices and the questions associations ask. We wrote a plain guide for flat buyers in Andhra Pradesh on what RERA says about maintenance before the association takes over, with the GST limit taken from the official circular: https://sandhatrigroup.com/blog/apartment-maintenance-charges-owners-association-rules-andhra-pradesh/ If it helps your readers, you are welcome to link to it. Thank you, <your name>, Sandhatri Group.
+
+## Draft email for CommonFloor (2026-12-13)
+
+Subject: An Andhra Pradesh companion to your maintenance charge guide
+
+Hello team, I read your guide to apartment maintenance charges. We published a sourced explainer for Andhra Pradesh covering the promoter duty to maintain essential services, the buyer share under RERA and when GST applies: https://sandhatrigroup.com/blog/apartment-maintenance-charges-owners-association-rules-andhra-pradesh/ If it is useful to your readers, we would be glad if you referenced it. Thank you, <your name>, Sandhatri Group.
+
 ## Unlinked mentions
 2026-12-04: web searches for AMARA ONE Mangalagiri and Sandhatri found no mentions outside our site.
 2026-12-06: searches for "AMARA ONE" Mangalagiri, "Sandhatri Group" and Sandhatri apartments again found no mentions outside our site (results were unrelated brands such as Aparna Amaravati One and Sandhar Group).
@@ -157,6 +169,7 @@ Hello V. K. Chand, I read your article on what to do when a builder keeps delayi
 2026-12-09: searches for "AMARA ONE" Mangalagiri, "Sandhatri Group" and Sandhatri apartments found no mentions outside our site (results were unrelated projects such as Aparna Amaravati One and SLV Amaravathi Pride).
 2026-12-10: searches for "AMARA ONE" Mangalagiri, "Sandhatri Group" and Sandhatri apartments found no mentions outside our site (results were unrelated, such as Mangalagiri One in Visakhapatnam and general Mangalagiri listings).
 2026-12-11: a search for AMARA ONE and Sandhatri found no mentions outside our site (results were unrelated projects such as Aparna Amaravati One and SLV Amaravati Pride).
+2026-12-13: a search found no unlinked editorial mention. The only new results were a registry record for SANDHATRI AMARA ONE LLP on leikart.com and our own GitHub repository, neither suited to a link request.
 
 ## Search Console links report
 2026-12-02: the Links report said "Processing data, please check again in a day or so", so no linking sites could be noted yet.
@@ -168,6 +181,7 @@ Hello V. K. Chand, I read your article on what to do when a builder keeps delayi
 2026-12-09: not checked; Claude in Chrome was not connected during the run.
 2026-12-10: still "Processing data", no linking sites yet.
 2026-12-11: not checked; the Google account in Chrome has no access to the property and the other account asks for sign in.
+2026-12-13: the report now loads and shows 0 external links, so no new linking sites.
 
 ## Broken link opportunities
 2026-12-07 (Monday): checked outbound links on five AP RERA guides (homefirstindia.com, bajajfinserv.in, tatacapital.com, bb.bankbazaar.com; nobroker.in blocked the request). No link returned 404 or 410 or failed to resolve apart from a bare static asset domain on bankbazaar, which is not an opportunity. Nothing to record.
@@ -179,3 +193,4 @@ Hello V. K. Chand, I read your article on what to do when a builder keeps delayi
 2026-12-10: no entries are marked contacted, so no follow ups are due.
 2026-12-11: no entries are marked contacted, so no follow ups are due.
 2026-12-12: no entries are marked contacted, so no follow ups are due. No new prospects were researched today and the Links report could not be read (Chrome account has no property access).
+2026-12-13: no entries are marked contacted, so no follow ups are due. Broken link check is Mondays only.
