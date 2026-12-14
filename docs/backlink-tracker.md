@@ -34,6 +34,9 @@ Contact pages were not verified yet; the daily routine opens them and fills in r
 | 2026-12-11 | NRI Information (nriinformation.com) | Long running NRI guidance site with an article on builders delaying possession (updated 2026-09-27); its contact page says it does not endorse any business, so propose the guide only as a reader resource | /blog/flat-possession-delay-rera-refund-interest-complaint-andhra-pradesh/ | not contacted. Page: https://nriinformation.com/property/builder-delaying-possession . Contact page: https://nriinformation.com/contact . Email seen on contact page: vkchand@nriinformation.com |
 | 2026-12-13 | ADDA blog (blog.ind.adda.io) | Apartment community software blog; published a March 2026 article on maintenance invoices and association questions | /blog/apartment-maintenance-charges-owners-association-rules-andhra-pradesh/ | not contacted. Page: https://blog.ind.adda.io/2026/03/cam-invoices-apartment-communities-rwa-questions/ . Contact page: https://ind.adda.io/contact-us (no email seen) |
 | 2026-12-13 | CommonFloor (commonfloor.com) | Property portal with a guide to apartment maintenance charges | /blog/apartment-maintenance-charges-owners-association-rules-andhra-pradesh/ | not contacted. Page: https://www.commonfloor.com/blog/maintenance-charge-for-apartments-a-guide-44632.html . Contact page: https://www.commonfloor.com/contactus . Email seen on contact page: support@commonfloor.com |
+| 2026-12-14 | IndiaFilings (indiafilings.com) | Publishes an Andhra Pradesh occupancy certificate guide | /blog/occupancy-certificate-for-flats-in-andhra-pradesh/ | not contacted. Page: https://www.indiafilings.com/learn/andhra-pradesh-occupancy-certificate . Contact page: https://www.indiafilings.com/contact-us |
+| 2026-12-14 | Landeed (landeed.com) | Property document search service with a Vijayawada page that covers Mangalagiri | /blog/check-property-records-on-ap-igrs-before-buying-a-flat/ | not contacted. Page: https://web.landeed.com/journey/vijayawada . Contact page: https://www.landeed.com/contact |
+| 2026-12-14 | 1acre (1acre.in) | Publishes an Andhra Pradesh land buying guide, which has a dead government link | /blog/check-property-records-on-ap-igrs-before-buying-a-flat/ | no contact page found. Page: https://1acre.in/guides/how-to-buy-land-in-andhra-pradesh |
 
 ## Draft email (personalise the first line)
 
@@ -161,6 +164,18 @@ Subject: An Andhra Pradesh companion to your maintenance charge guide
 
 Hello team, I read your guide to apartment maintenance charges. We published a sourced explainer for Andhra Pradesh covering the promoter duty to maintain essential services, the buyer share under RERA and when GST applies: https://sandhatrigroup.com/blog/apartment-maintenance-charges-owners-association-rules-andhra-pradesh/ If it is useful to your readers, we would be glad if you referenced it. Thank you, <your name>, Sandhatri Group.
 
+## Draft email for IndiaFilings (2026-12-14)
+
+Subject: A companion note to your Andhra Pradesh occupancy certificate page
+
+Hello team, I read your page on the occupancy certificate in Andhra Pradesh. We wrote a short guide for flat buyers that links to the state building rules and the RERA Act and lists what to check before taking the keys: https://sandhatrigroup.com/blog/occupancy-certificate-for-flats-in-andhra-pradesh/ If it helps your readers, you are welcome to link to it. Thank you, <your name>, Sandhatri Group.
+
+## Draft email for Landeed (2026-12-14)
+
+Subject: A plain guide to checking AP property records for flat buyers
+
+Hello team, I saw your Vijayawada page on property document checks. We published a step by step explainer on checking records on the Andhra Pradesh IGRS portal before buying a flat: https://sandhatrigroup.com/blog/check-property-records-on-ap-igrs-before-buying-a-flat/ If it is useful to your users, we would be glad if you referenced it. Thank you, <your name>, Sandhatri Group.
+
 ## Unlinked mentions
 2026-12-04: web searches for AMARA ONE Mangalagiri and Sandhatri found no mentions outside our site.
 2026-12-06: searches for "AMARA ONE" Mangalagiri, "Sandhatri Group" and Sandhatri apartments again found no mentions outside our site (results were unrelated brands such as Aparna Amaravati One and Sandhar Group).
@@ -170,6 +185,8 @@ Hello team, I read your guide to apartment maintenance charges. We published a s
 2026-12-10: searches for "AMARA ONE" Mangalagiri, "Sandhatri Group" and Sandhatri apartments found no mentions outside our site (results were unrelated, such as Mangalagiri One in Visakhapatnam and general Mangalagiri listings).
 2026-12-11: a search for AMARA ONE and Sandhatri found no mentions outside our site (results were unrelated projects such as Aparna Amaravati One and SLV Amaravati Pride).
 2026-12-13: a search found no unlinked editorial mention. The only new results were a registry record for SANDHATRI AMARA ONE LLP on leikart.com and our own GitHub repository, neither suited to a link request.
+
+2026-12-14: searches for Sandhatri and AMARA ONE Mangalagiri found no mentions outside our site.
 
 ## Search Console links report
 2026-12-02: the Links report said "Processing data, please check again in a day or so", so no linking sites could be noted yet.
@@ -183,8 +200,12 @@ Hello team, I read your guide to apartment maintenance charges. We published a s
 2026-12-11: not checked; the Google account in Chrome has no access to the property and the other account asks for sign in.
 2026-12-13: the report now loads and shows 0 external links, so no new linking sites.
 
+2026-12-14: the report shows 0 external links.
+
 ## Broken link opportunities
 2026-12-07 (Monday): checked outbound links on five AP RERA guides (homefirstindia.com, bajajfinserv.in, tatacapital.com, bb.bankbazaar.com; nobroker.in blocked the request). No link returned 404 or 410 or failed to resolve apart from a bare static asset domain on bankbazaar, which is not an opportunity. Nothing to record.
+
+2026-12-14 (Monday): checked five pages (1acre, two IndiaFilings, Landeed, WikiProcedure). Found one dead domain: https://apendowments.in does not resolve, linked from https://1acre.in/guides/how-to-buy-land-in-andhra-pradesh . We have no page on endowment land, so no replacement to suggest, and no contact page was found on 1acre.
 
 ## Follow ups
 2026-12-07: no entries are marked contacted, so no follow ups are due.
@@ -194,3 +215,4 @@ Hello team, I read your guide to apartment maintenance charges. We published a s
 2026-12-11: no entries are marked contacted, so no follow ups are due.
 2026-12-12: no entries are marked contacted, so no follow ups are due. No new prospects were researched today and the Links report could not be read (Chrome account has no property access).
 2026-12-13: no entries are marked contacted, so no follow ups are due. Broken link check is Mondays only.
+2026-12-14: no entries are marked contacted, so no follow ups are due.
