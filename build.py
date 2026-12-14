@@ -20,6 +20,7 @@ def absolutize(html):
     html = re.sub(r'href="index\.html(#[^"]*)?"', lambda m: 'href="/' + (m.group(1) or "") + '"', html)
     html = re.sub(r'href="((?:gallery/)?\w+\.html(?:#[^"]*)?)"', r'href="/\1"', html)
     html = html.replace('src="assets/', 'src="/assets/')
+    html = html.replace('href="blog/', 'href="/blog/')  # relative blog links 404 from any subfolder page
     return html
 
 def clean_links(html):
