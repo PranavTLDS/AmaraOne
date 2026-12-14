@@ -72,6 +72,8 @@ async function route(request, env, ctx) {
     if (clean === "/gallery/gallery") return Response.redirect(url.origin + "/gallery/" + url.search, 301);
     if (clean !== "/" && known.has(clean)) return Response.redirect(url.origin + clean + "/" + url.search, 301);
   }
+  // Old relative links on the location pages pointed at /mangalagiri/blog/... and friends
+  if (/^\/(mangalagiri|vijayawada|guntur)\/blog\//.test(path)) return Response.redirect(url.origin + path.replace(/^\/[a-z]+/, "") + url.search, 301);
   if (path === "/index.html") return Response.redirect(url.origin + "/" + url.search, 301);
   if (normPath(path) === "/gallery/gallery") return Response.redirect(url.origin + "/gallery/" + url.search, 301);
 
