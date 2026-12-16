@@ -39,6 +39,7 @@ Contact pages were not verified yet; the daily routine opens them and fills in r
 | 2026-12-14 | 1acre (1acre.in) | Publishes an Andhra Pradesh land buying guide, which has a dead government link | /blog/check-property-records-on-ap-igrs-before-buying-a-flat/ | no contact page found. Page: https://1acre.in/guides/how-to-buy-land-in-andhra-pradesh |
 | 2026-12-15 | Telugu Times (telugutimes.net) | Telugu newspaper and portal for NRIs in the USA with a real estate section | /blog/nri-buying-a-flat-in-india-fema-payment-repatriation-rules/ | not contacted. Page: https://www.telugutimes.net/en/realestate . Contact page: https://www.telugutimes.net/contact-us . Email seen on home page: subbarow@telugutimes.net |
 | 2026-12-15 | NRI Pulse (nripulse.com) | Indian American family news site; NRI buying rules suit its readers | /blog/nri-buying-a-flat-in-india-fema-payment-repatriation-rules/ | not contacted. Contact page: https://nripulse.com/contact/ . Email seen: editor@nripulse.com |
+| 2026-12-16 | TaxGuru (taxguru.in) | Tax and corporate law article site that publishes RERA pieces, for example a carpet area article at https://taxguru.in/corporate-law/carpet-area-rera.html | /blog/undivided-share-of-land-and-common-areas-in-a-flat/ | not contacted. Contact page: https://taxguru.in/contact/ (email seen: support@taxguru.in). Submit page: https://taxguru.in/submit-post/ (needs a login; submission rules not read) |
 
 ## Draft email (personalise the first line)
 
@@ -178,6 +179,12 @@ Subject: A plain guide to checking AP property records for flat buyers
 
 Hello team, I saw your Vijayawada page on property document checks. We published a step by step explainer on checking records on the Andhra Pradesh IGRS portal before buying a flat: https://sandhatrigroup.com/blog/check-property-records-on-ap-igrs-before-buying-a-flat/ If it is useful to your users, we would be glad if you referenced it. Thank you, <your name>, Sandhatri Group.
 
+## Draft email for TaxGuru (2026-12-16)
+
+Subject: Article idea on common areas and title under the RERA Act
+
+Hello team, you publish practical RERA pieces and we would like to suggest one for flat buyers: who receives title to the land and common areas, and what to read in the draft conveyance deed. Our reference explainer is here: https://sandhatrigroup.com/blog/undivided-share-of-land-and-common-areas-in-a-flat/ We are a developer in Mangalagiri, so we are happy to write a fresh, neutral version if your editors find the topic useful. Thank you.
+
 ## Unlinked mentions
 2026-12-04: web searches for AMARA ONE Mangalagiri and Sandhatri found no mentions outside our site.
 2026-12-06: searches for "AMARA ONE" Mangalagiri, "Sandhatri Group" and Sandhatri apartments again found no mentions outside our site (results were unrelated brands such as Aparna Amaravati One and Sandhar Group).
@@ -189,6 +196,8 @@ Hello team, I saw your Vijayawada page on property document checks. We published
 2026-12-13: a search found no unlinked editorial mention. The only new results were a registry record for SANDHATRI AMARA ONE LLP on leikart.com and our own GitHub repository, neither suited to a link request.
 
 2026-12-14: searches for Sandhatri and AMARA ONE Mangalagiri found no mentions outside our site.
+
+2026-12-16: a web search for AMARA ONE and Sandhatri found no mentions outside our site.
 
 ## Search Console links report
 2026-12-02: the Links report said "Processing data, please check again in a day or so", so no linking sites could be noted yet.
@@ -203,6 +212,8 @@ Hello team, I saw your Vijayawada page on property document checks. We published
 2026-12-13: the report now loads and shows 0 external links, so no new linking sites.
 
 2026-12-14: the report shows 0 external links.
+
+2026-12-16: the report shows 0 external links.
 
 ## Broken link opportunities
 2026-12-07 (Monday): checked outbound links on five AP RERA guides (homefirstindia.com, bajajfinserv.in, tatacapital.com, bb.bankbazaar.com; nobroker.in blocked the request). No link returned 404 or 410 or failed to resolve apart from a bare static asset domain on bankbazaar, which is not an opportunity. Nothing to record.
@@ -230,3 +241,4 @@ Hello team, Telugu Times speaks to many families who want a home back in Andhra 
 Subject: A plain explainer on FEMA rules for buying a home in India
 
 Hello team, for readers thinking of a home in India, we published a short explainer on the Reserve Bank rules for NRI and OCI buyers, including payment routes and the two property limit on residential repatriation: https://sandhatrigroup.com/blog/nri-buying-a-flat-in-india-fema-payment-repatriation-rules/ If it is useful for a future piece, we would be glad to be referenced. Thank you, <your name>, Sandhatri Group.
+2026-12-16: no entries are marked contacted, so no follow ups are due. Broken link check is Mondays only.
