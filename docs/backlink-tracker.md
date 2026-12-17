@@ -242,3 +242,15 @@ Subject: A plain explainer on FEMA rules for buying a home in India
 
 Hello team, for readers thinking of a home in India, we published a short explainer on the Reserve Bank rules for NRI and OCI buyers, including payment routes and the two property limit on residential repatriation: https://sandhatrigroup.com/blog/nri-buying-a-flat-in-india-fema-payment-repatriation-rules/ If it is useful for a future piece, we would be glad to be referenced. Thank you, <your name>, Sandhatri Group.
 2026-12-16: no entries are marked contacted, so no follow ups are due. Broken link check is Mondays only.
+
+## 2026-12-17
+
+Contact details now verified for the CREDAI Andhra Pradesh row of 2026-12-01 (status still check eligibility). Site: https://credaiap.org/ . Contact page: https://credaiap.org/contact-us/index.html . Emails seen there: credaiandhrapradesh2015@gmail.com and ceoapcredai@gmail.com . The site has a City Chapters page and a Members page. Page to propose: / .
+
+### Draft email for CREDAI Andhra Pradesh
+
+Subject: Membership and member listing for a Mangalagiri developer
+
+Hello team, we are Sandhatri Group, developer of AMARA ONE on Haailand Road, Mangalagiri. Could you tell us which city chapter covers Mangalagiri, who is eligible to join, what it costs, and whether your Members page can link to https://sandhatrigroup.com/ ? We would also be glad to share our plain buyer explainer on RERA registration if it helps your public resources: https://sandhatrigroup.com/blog/rera-registered-vs-rera-approved-flat-andhra-pradesh/ Thank you, <your name>, Sandhatri Group.
+
+No other new prospect met the bar today. Unlinked mentions: a web search for AMARA ONE and Sandhatri found none. Search Console Links report: 0 external links. Follow ups: no entries are marked contacted. Broken link check is Mondays only.
