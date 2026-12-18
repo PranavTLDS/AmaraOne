@@ -254,3 +254,7 @@ Subject: Membership and member listing for a Mangalagiri developer
 Hello team, we are Sandhatri Group, developer of AMARA ONE on Haailand Road, Mangalagiri. Could you tell us which city chapter covers Mangalagiri, who is eligible to join, what it costs, and whether your Members page can link to https://sandhatrigroup.com/ ? We would also be glad to share our plain buyer explainer on RERA registration if it helps your public resources: https://sandhatrigroup.com/blog/rera-registered-vs-rera-approved-flat-andhra-pradesh/ Thank you, <your name>, Sandhatri Group.
 
 No other new prospect met the bar today. Unlinked mentions: a web search for AMARA ONE and Sandhatri found none. Search Console Links report: 0 external links. Follow ups: no entries are marked contacted. Broken link check is Mondays only.
+
+## 2026-12-18
+
+No new prospects researched today (time went into the new post). Unlinked mentions: not searched today. Search Console Links report: not checked today. Follow ups: no entries are marked contacted. Broken link check is Mondays only.
