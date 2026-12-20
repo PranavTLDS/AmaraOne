@@ -262,3 +262,19 @@ No new prospects researched today (time went into the new post). Unlinked mentio
 ## 2026-12-19
 
 No new prospects researched today. Unlinked mentions: not searched today. Search Console Links report: not read (Chrome needs a browser choice and the connector quota is used up). Follow ups: no entries are marked contacted. Broken link check is Mondays only.
+
+## 2026-12-20
+
+New listing opportunities. These are free listing forms to fill in by the developer, not emails. Pages returned 200 today; terms and whether a website link is shown were not verified.
+
+| Date | Site | URL | Contact page | Why relevant | Page to propose | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-20 | Justdial | https://www.justdial.com/ | https://www.justdial.com/Free-Listing | Local business listing that buyers use | / | not contacted |
+| 2026-12-20 | IndiaMART | https://www.indiamart.com/ | https://seller.indiamart.com/ | Free seller registration; Mangalagiri developers appear on it | /mangalagiri/ | not contacted |
+| 2026-12-20 | Sulekha | https://www.sulekha.com/ | https://www.sulekha.com/list-your-business | Business listing with enquiry leads | /mangalagiri/ | not contacted |
+
+### Draft listing text (use for all three)
+
+Sandhatri Group, developer of AMARA ONE, a gated community with 3 BHK flats on Haailand Road, Mangalagiri. Buyers can see the project, amenities and contact details at https://sandhatrigroup.com/
+
+Unlinked mentions: web searches for AMARA ONE and Sandhatri found none. Search Console Links report: 0 external links. Follow ups: no entries are marked contacted. Broken link check is Mondays only.
