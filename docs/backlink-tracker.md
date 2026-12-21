@@ -278,3 +278,7 @@ New listing opportunities. These are free listing forms to fill in by the develo
 Sandhatri Group, developer of AMARA ONE, a gated community with 3 BHK flats on Haailand Road, Mangalagiri. Buyers can see the project, amenities and contact details at https://sandhatrigroup.com/
 
 Unlinked mentions: web searches for AMARA ONE and Sandhatri found none. Search Console Links report: 0 external links. Follow ups: no entries are marked contacted. Broken link check is Mondays only.
+
+## 2026-12-21
+
+No new prospects researched today. Unlinked mentions: not searched today. Search Console Links report: not read today. Follow ups: no entries are marked contacted. Broken link check (Monday): not run today.
