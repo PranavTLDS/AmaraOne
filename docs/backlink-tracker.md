@@ -286,3 +286,15 @@ No new prospects researched today. Unlinked mentions: not searched today. Search
 ## 2026-12-22
 
 No new prospects researched today. Search Console website was not readable: Chrome is signed in as a different Google account with no access to the property, and the connector quota is used up. Unlinked mentions, Links report: not checked. Follow ups: no entries are marked contacted. Broken link check (Monday): not run.
+
+## 2026-12-24
+
+Contact details now verified for the NAREDCO row of 2026-12-01 (status: not contacted). Contact page: https://naredco.in/contact-us . The page lists a NAREDCO Andhra Pradesh chapter at D. No. 54-18-10, Plot No. 93, LIC Colony, Opp. Govt. I.T.I. College, Vijayawada 520 008, phone 09581699991, email naredcoap@gmail.com . Why relevant: a real estate trade body with its state chapter in Vijayawada. Page to propose: /vijayawada/ .
+
+### Draft email for NAREDCO Andhra Pradesh
+
+Subject: Membership and member listing for a Mangalagiri developer
+
+Hello team, we are Sandhatri Group, developer of AMARA ONE on Haailand Road, Mangalagiri. Could you tell us who can join the Andhra Pradesh chapter, what it costs, and whether members are listed with a link to their website? Ours is https://sandhatrigroup.com/ . We also write plain guides for flat buyers, such as this one on registering a sale deed, and you are welcome to share it: https://sandhatrigroup.com/blog/flat-sale-deed-registration-in-andhra-pradesh/ Thank you, <your name>, Sandhatri Group.
+
+Unlinked mentions: a web search for AMARA ONE and Sandhatri found none. Search Console Links report: 0 external links. Follow ups: no entries are marked contacted. Broken link check is Mondays only.
